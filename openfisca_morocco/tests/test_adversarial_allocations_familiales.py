@@ -412,13 +412,21 @@ def test_large_vector_override_population():
 
 
 def test_temporal_boundary_prior_to_decree():
-    """Amounts, fixed wage condition and cap start in 1979 (Décret 2-78-622);
-    the 60 % of SMIG/SMAG rule starts with Décret 2-08-358 (2008-07-01). Before
-    1979 the simulation raises ParameterNotFoundError; in 2008-06 it uses 500 DH."""
+    """Amounts and the fixed wage condition start with Décret 2-63-426
+    (1963-11-29: 16 DH, then 24 DH from 1966 under décret royal 1007-65); the
+    cap and the formulas start in 1979 (Décret 2-78-622); the 60 % of SMIG/SMAG rule
+    starts with Décret 2-08-358 (2008-07-01). Before 1979 the simulation raises
+    ParameterNotFoundError; in 2008-06 it uses 500 DH."""
+    cnss = lambda period: (
+        TBS.parameters(period).prestations_sociales.allocations_familiales.cnss
+    )
     with pytest.raises(ParameterNotFoundError):
-        _ = TBS.parameters(
-            "1978-12"
-        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+        _ = cnss("1963-11-28").montant_enfants_1_a_3
+    assert cnss("1963-12").montant_enfants_1_a_3 == 16.0
+    assert cnss("1978-12").montant_enfants_4_a_6 == 24.0
+    assert cnss("1978-12").salaire_minimum_mensuel == 80.0
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("1978-12").plafond_enfants
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "2008-06"

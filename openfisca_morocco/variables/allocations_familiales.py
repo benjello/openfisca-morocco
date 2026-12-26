@@ -18,7 +18,8 @@ Cadre législatif et réglementaire :
     du décret 2-23-715) ;
   * plafond légal de 6 enfants par assuré social.
 - Régime antérieur (décrets 2-78-622 puis 2-79-691 modifié) : montants
-  historisés depuis 1979 (`montant_enfants_*`), condition de salaire en montant
+  historisés depuis 1963 (`montant_enfants_*` : 16 DH, 24 DH en 1966, 36 DH en
+  1979 ; calcul à partir de 1979), condition de salaire en montant
   fixe (`salaire_minimum_mensuel` : 80 DH, puis 500 DH au 21 mars 2002),
   plafond de 6 enfants appliqué depuis 1979 (les 4 enfants non déclarés du
   régime antérieur ne sont pas modélisés).
