@@ -73,12 +73,6 @@ KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
             ],
         },
     ),
-    "prestations_sociales.allocations_familiales.cnss[part_smig_minimale]": (
-        "lacune : condition de salaire AF avant 2008-07 (résorbée par la PR #241 : retirer cette entrée)",
-        {
-            "2007": ["allocations_familiales", "remplit_condition_salaire_af"],
-        },
-    ),
     "prestations_sociales.cotisations.amo.base[employeur]": (
         "lacune : AMO codée seulement depuis 2016 (créée en 2005-2006 : historique à sourcer)",
         {
