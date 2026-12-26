@@ -42,8 +42,8 @@ Conditions d'ouverture du droit modélisées :
   sans distinction de secteur ; depuis, un salaire mensuel au moins égal à
   60 % du SMIG non agricole ou du SMAG agricole (Décret 2-08-358, art. 2),
   modélisé par `remplit_condition_salaire_af` (dispensés : titulaire d'une
-  pension CNSS de vieillesse ou d'invalidité depuis 1983, décret 2-72-541
-  art. 8 rédigé par le décret 2-82-667 ; bénéficiaire de l'IPE depuis
+  pension CNSS de vieillesse ou d'invalidité depuis le 1er avril 1983,
+  décret 2-72-541 art. 8 rédigé par le décret 2-82-667 ; bénéficiaire de l'IPE depuis
   2014-12, dahir 1-72-184 art. 40 rédigé par la loi 03-14 ; rente AT/MP
   ≥ 70 % et ayants cause d'un assuré décédé non modélisés), à partir de `salaire_brut`,
   `secteur_agricole` (`False` par défaut), `code_travail.smig.smig_mensuel`
@@ -178,29 +178,33 @@ class remplit_condition_salaire_af(Variable):
     reference = (
         "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7",
         # Décret 2-08-358, art. 2
-        "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf",
-        # Dahir 1-72-184, art. 40 (loi n° 03-14, IPE) ; décret 2-72-541, art. 8 (décret 2-82-667, pensionnés)
+        "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf#page=11",
+        # Loi n° 03-14, art. 40 (BO 6292, pp. 4085-4086) ; décret 2-72-541,
+        # art. 8 rédigé par le décret 2-82-667, art. 1 p. 196 (effet 1er avril
+        # 1983, art. 2 p. 197, PDF page 9)
+        "https://www.sgg.gov.ma/BO/bo_fr/1983/BO_3670_fr.pdf#page=8",
     )
 
     def formula_1979_01_01(person, period, parameters):
-        """Avant 1983 : montant fixe, sans distinction de secteur.
+        """Avant le 1er avril 1983 : montant fixe, sans distinction de secteur.
 
         80 DH dans le mois (décret 2-78-622, art. 2). La réserve des
         allocataires de 1961 et le salaire moyen des saisonniers ne sont pas
-        modélisés. Aucune dispense pour les pensionnés avant 1983 (rédaction
-        du décret 2-82-667), faute de source sur l'état antérieur.
+        modélisés. Aucune dispense pour les pensionnés avant le 1er avril 1983
+        (rédaction du décret 2-82-667), faute de source sur l'état antérieur.
         """
         return _condition_salaire_forfait(person, period, parameters)
 
-    def formula_1983_01_01(person, period, parameters):
-        """Depuis 1983 : le titulaire d'une pension CNSS est dispensé de la condition.
+    def formula_1983_04_01(person, period, parameters):
+        """Depuis le 1er avril 1983 : le titulaire d'une pension CNSS est dispensé.
 
         Décret 2-72-541, art. 8, rédaction du décret 2-82-667 (BO n° 3670,
-        1983, art. 1) : allocation due pour les enfants de l'assuré titulaire
-        d'une pension d'invalidité ou de vieillesse. Rente AT/MP ≥ 70 % et
-        ayants cause de l'assuré décédé non modélisés. Avant le 1er juillet
-        2008 : montant fixe (80 DH, puis 500 DH au 21 mars 2002, décret
-        2-01-2722) ; ensuite 60 % du SMIG/SMAG (décret 2-08-358, art. 2).
+        1983, art. 1 p. 196 ; effet au 1er avril 1983, art. 2 p. 197) :
+        allocation due pour les enfants de l'assuré titulaire d'une pension
+        d'invalidité ou de vieillesse. Rente AT/MP ≥ 70 % et ayants cause de
+        l'assuré décédé non modélisés. Avant le 1er juillet 2008 : montant fixe
+        (80 DH, puis 500 DH au 21 mars 2002, décret 2-01-2722) ; ensuite 60 %
+        du SMIG/SMAG (décret 2-08-358, art. 2).
         """
         return _titulaire_pension_cnss(person, period) | _condition_salaire_forfait(
             person, period, parameters
