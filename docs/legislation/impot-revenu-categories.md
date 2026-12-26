@@ -196,6 +196,8 @@ marginal rate for the household.
 
 ## Before 2026
 
+Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
+
 - The salarial pipeline uses the historical scales from 2007 (2007–2008, 2009,
   2010–2024), the corresponding professional-expense deduction on gross taxable
   pay before contributions (17 % capped at 24 000 DH in 2007–2008; 20 % capped
@@ -257,6 +259,8 @@ withholding here, which is lost because no restitution is modelled.
    total.
 
 ## Not modelled
+
+Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
 
 - the art. 40-I last paragraph and art. 42 bis: the surplus of service turnover
   above 80,000 DH for a single client, withheld at 30 % (art. 73-II-G-8°); the

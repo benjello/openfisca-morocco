@@ -1,10 +1,15 @@
 # Impôt sur les sociétés (IS) et cotisation minimale (CM)
 
 The package models the corporate income tax and the minimum contribution on
-the `Company` entity for annual periods from **2026-01-01**, under CGI articles
-19 and 144.
+the `Company` entity for annual periods from **2023-01-01** under CGI articles
+19 and 144. The 3,000 DH CM minimum parameter dates from 2014-01-01, but CM
+rates are only encoded from 2023; pre-2023 rates are tracked in #254.
 
 ## IS rates
+
+The table below gives the **2026** step of the 2023–2026 convergence
+trajectory; the parameter tree encodes the dated intermediate rates for each
+band.
 
 | Situation | Rate |
 |---|---|
@@ -88,6 +93,8 @@ is derived and overridable.
 
 ## What is not modelled
 
+Current-law scope and computation gaps are tracked in #261; pre-2023 rate history is tracked in #254.
+
 - reconstruction of the fiscal profit from accounting (depreciation, provisions,
   loss carry-forwards, tax credits' eligibility);
 - the five-year operating-period clock for the microfinance SA exclusion
@@ -110,7 +117,7 @@ is derived and overridable.
 - the CM instalments and the IS withholding/instalment schedule;
 - negative turnover/products are clamped to zero component by component, so a
   negative component cannot offset a positive one;
-- the rate history before 2026.
+- the rate history before 2023 (tracked in #254).
 
 ## Sources
 

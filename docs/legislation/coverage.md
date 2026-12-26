@@ -23,9 +23,12 @@ charges patronales, the contributory **allocations familiales (CNSS)** and
 **aide sociale directe (ASD)** for **monthly** periods, including the September
 school-return allowance and the placement and exceptional allowances. **TVA**
 is declared by an enterprise for **monthly** periods, with dated rates running
-**2004–2026**. **Registration duties and land-conservation fees** on real-estate
-acquisitions and company capital, and the **impôt sur les sociétés (IS)** and
-**cotisation minimale (CM)** on the `Company` entity, start in 2026. The
+**2004–2026**. **Registration duties and land-conservation fees** on
+real-estate acquisitions and company capital start in **2021** (gratuitous
+transmissions from **2026**). The **impôt sur les sociétés (IS)** and
+**cotisation minimale (CM)** on the `Company` entity cover the **2023–2026**
+convergence trajectory (the 3,000 DH CM minimum parameter dates from
+2014-01-01, but CM rates start in 2023). The
 **Code du travail** pay items — seniority bonus, severance, overtime, paid
 leave and the SMIG floor — are modelled for **monthly** (and, for paid leave,
 **annual**) periods from **July 2004**.
@@ -39,7 +42,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions, pension IR), 2008-01-01 (local taxes), 2008-07-01 (family-allowance amounts), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, gratuitous transmissions) |
+| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions, pension IR), 2008-01-01 (local taxes), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -620,32 +623,36 @@ Stated plainly, because they determine what you may conclude from a simulation:
   art. 28 deductions, property gains and foreign income from 2026, but the
   per-client 80,000 DH withholding, the regime option procedures, treaty relief
   and foreign tax credits are not modelled, so this is still not a complete IR.
+  Tracked in #256 (historical depth) and #257 (salary/withholding completeness).
   See [`impot-revenu-categories.md`](impot-revenu-categories.md).
 - **Monthly withholding is a payroll estimate (IR).** The monthly pipeline
   applies the annual barème divided by twelve from 2016, with prorated
   professional expenses and family deductions. For variable pay it does not
   reconcile with the annual assessment: `impot_sur_le_revenu` remains the
   annual tax, and no regularisation or credit for the twelve withholdings is
-  modelled. Before 2016, the AMO parameters are not encoded.
+  modelled. Before 2016, the AMO parameters are not encoded. Tracked in #253
+  (pre-2016) and #257 (reconciliation/credit).
 - **Code du travail approximations.** `salaire_de_base` is the caller's
   article 353 base; the severance reference is the current month's
   `salaire_brut_global`, not the 52-week average; notice pay, abusive-dismissal
   damages, the 100 % staff-representative increase, the retirement exclusion
-  and the loss-of-employment allowance are not modelled. SMAG and part-time
-  SMIG prorating are not modelled either. See
+  and the loss-of-employment allowance are not modelled. Part-time SMIG
+  prorating and the other gaps above are tracked in #259. See
   [`code-travail.md`](code-travail.md).
 - **Historical IR covers salarial income, plus any professional net-réel
   income you supply.** The 2007–2008, 2009 and 2010–2024 scales,
   professional-expense deduction and family-charge deduction are encoded. The
   historical professional-regime deductions and ceilings are not, and rental,
   capital, property and foreign income start in 2026; those categories raise
-  before 2026.
+  before 2026. Tracked in #256.
 - **Historical payroll contributions start in 2016.** The employee and
   employer CNSS/AMO chains need parameters from 2016-01-01. For 2007–2015,
   supply `cotisations_sociales_obligatoires` explicitly; otherwise the
-  contribution layer raises before the IR is calculated. The family-allowance
-  benefit amounts start in 2008-07 (Décret 2-08-358); the 6.40 % employer
-  contribution rate is encoded from 2009-01-01.
+  contribution layer raises before the IR is calculated. The 6.40 % employer
+  contribution rate is encoded from 2009-01-01. Family-allowance amounts and
+  the fixed pre-2008 wage condition are encoded from 1979, including the
+  2008-07 schedule of Décret n° 2-08-358 (see below). Tracked in #252 (AMO)
+  and #253 (monthly withholding).
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
   when at least one `adults`-role member meets both the wage and affiliation
   conditions, and only for `children`-role members with a known birth date who
@@ -654,45 +661,48 @@ Stated plainly, because they determine what you may conclude from a simulation:
   `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
   caller to date from before the applicable age limit) and without income
   (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
-  art. 2 (monthly salary at least 60 % of the SMIG) is modelled by
-  `remplit_condition_salaire_af` from `salaire_brut` and the non-agricultural
-  monthly SMIG; the SMAG and special agricultural schemes are not modelled. The
-  108-day affiliation condition is exposed as the input
+  art. 2 (monthly salary at least 60 % of the SMIG, or SMAG when
+  `secteur_agricole` is true) is modelled by `remplit_condition_salaire_af`
+  from `salaire_brut`; the seasonal agricultural averaging rule is not
+  modelled. The 108-day affiliation condition is exposed as the input
   `remplit_condition_108_jours_af` (true by default) because the model cannot
   infer it from its data. Moroccan residence, the under-12 “charge exclusive et
   effective” condition, the father-income condition of loi n° 07-92 art. 21 for
   a disabled child and the art. 6(e) girl/sister case are not modelled. A child
   without a birth date defaults to 1970 and is excluded from the age-based
   bands; the disability branch can still apply. Dependent adults and disabled
-  children must be placed in the `children` role.
-- **CNSS family-allowance amounts before 2008-07 are not modelled.** The package
-  starts with the 2008-07 schedule fixed by Décret n° 2-08-358 (200 DH for ranks
-  1–3, 36 DH for ranks 4–6, so the 200 DH first-tier amount of that schedule is
-  encoded); the earlier 1972 schedule under Décret n° 2-79-691 is not encoded.
-  The 300 DH amount for ranks 1–3 applies from 2019-07 under Décret n° 2-19-750.
-  The six-child cap is applied from 2008-07, where the modelled series starts;
-  visual verification of BO n° 5266 (pp. 2057–2058) confirmed that Loi n° 17-02
-  (dahir n° 1-04-127 of 4 November 2004) only amended the double-payment
-  prohibition clause in Dahir 1-72-184 art. 40, and that the six-child cap
-  itself predates it in Dahir portant loi n° 1-72-184 (BO n° 3121 of 23 August
-  1972).
+  children must be placed in the `children` role. Tracked in #260.
+- **CNSS family-allowance history starts in 1979.** Amounts and the fixed
+  pre-2008 wage condition are encoded from 1979 (Décret n° 2-78-622 and later
+  revisions) through the 2008-07 schedule of Décret n° 2-08-358 (200 DH for
+  ranks 1–3, 36 DH for ranks 4–6); pre-1979 amounts, the reserve for 1961
+  beneficiaries (Décret n° 2-78-622 art. 2 al. 2) and the older ceiling that
+  distinguished six declared and four undeclared children are not modelled. The 300 DH amount for ranks 1–3 applies
+  from 2019-07 under Décret n° 2-19-750. The six-child cap is applied from 1979,
+  the start of the modelled series; visual verification of BO n° 5266
+  (pp. 2057–2058) confirmed that Loi n° 17-02 (dahir n° 1-04-127 of 4 November
+  2004) only amended the double-payment prohibition clause in Dahir 1-72-184
+  art. 40, and that the six-child cap itself predates it in Dahir portant loi
+  n° 1-72-184 (BO n° 3121 of 23 August 1972). Tracked in #260.
 - **CNSS family-allowance amounts changed in 2023.** The 4th–6th child amount
   is 36 DH/month from 2008-07 to 2022-12 and 100 DH/month from 2023-01-01,
   following the retroactive effect of Décret n° 2-23-715 (BO n° 7453); the
-  maximum for six children is 708 DH/month from 2008-07 and 1,200 DH/month
-  from 2023.
+  maximum for six children is 708 DH/month from 2008-07, 1,008 DH/month from
+  2019-07 and 1,200 DH/month from 2023-01-01.
 - **Professional-expense special categories are not modelled.** Every salaried
   person gets the general 20 % / 35 % / 25 % rate; the art. 59 B/C rates for
   casino staff, journalists, sales representatives, merchant navy and similar
   categories are absent. Benefits in cash or in kind are excluded from the
-  forfait base (art. 59-I-A).
+  forfait base (art. 59-I-A). Tracked in #257.
 - **IR before 2007 is not modelled.** Earlier IGR scales, rates and thresholds
-  are not encoded; an IR simulation for 2006 or before raises an error.
+  are not encoded; an IR simulation for 2006 or before raises an error. Tracked
+  in #256.
 - **IS/CM inputs and caller assertions.** `benefice_fiscal` is supplied, not
   reconstructed; the three-year condition, the 35 % exclusions, the CM start-up
   exemption, the microfinance five-year exclusion and the 4 % IR-profession CM
   rate are not computed. Money is stored as float32, so a profit within a few
-  dirhams of 100,000,000 DH should set `benefice_atteint_100m` explicitly. See
+  dirhams of 100,000,000 DH should set `benefice_atteint_100m` explicitly.
+  Tracked in #261 (scope/computation) and #254 (pre-2023 rates). See
   [`impot-societes.md`](impot-societes.md).
 - **TVA category history is snapshot-scoped.** Articles 91, 92 and 99 support
   exact item IDs for editions 2007, 2010, 2014, 2018, 2021, 2024 and 2026; they
@@ -712,7 +722,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
 - **Registration duties model the 2 % surcharge through a single flag.** The
   deed's stated payment modalities, the bank-credit / article 193-deposit
   carve-outs and the share premium are not modelled; see
-  [`enregistrement.md`](enregistrement.md).
+  [`enregistrement.md`](enregistrement.md). Tracked in #262.
 - **Local taxes model the national framework, not a commune's roll.** The
   TH/TSC/TP rates, scales and floors are the law's; the valeur locative, the
   urban-perimeter classification and the activity class are caller inputs, and
@@ -721,7 +731,8 @@ Stated plainly, because they determine what you may conclude from a simulation:
   caller, and its article 39 exclusions, article 41–42 exemptions and
   collection are not modelled. The permanent exemptions, the roll's issuance,
   penalties and reliefs, and the 2 %/5-year valuation revision are not
-  modelled either. See [`taxes-locales.md`](taxes-locales.md).
+  modelled either. Pre-2008 local taxes are tracked in #255. See
+  [`taxes-locales.md`](taxes-locales.md).
 - **TVA before 2004 is not modelled.** The rate dataset starts on 1 January
   2004; before that date the rate lookup raises.
 - **No import or export VAT.** Domestic VAT is modelled; import/export

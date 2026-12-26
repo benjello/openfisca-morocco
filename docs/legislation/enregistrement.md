@@ -100,6 +100,8 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
 
 ## What is not modelled
 
+Tracked in #262.
+
 - notary fees, mortgage registration and other professional costs;
 - bank-credit and similar specific traceable-payment carve-outs under CGI
   art. 11-II (the caller asserts `paiement_par_moyen_tracable`,
@@ -122,12 +124,13 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
   there is no death duty), the succession scale by kinship (none exists), and
   the civil devolution of the estate (Moudawana), which the model does not
   reconstruct: `valeur_biens_transmis` is the value declared for the act;
-- the rate history before 2026: the 2026 rules apply from 2026-01-01, except the
-  2 % surcharge (acts from 2026-07-01). A lone pre-2026 act date is ignored; the
-  value, type, payment or certificate input triggers the guard. Any pre-2026
-  input for a duty (acquisition value, type, payment method or
-  certificate; capital apport, including exempt cash, for the constitution
-  duty) raises an error;
+- the pre-2021 period: the duties pipeline starts on 2021-01-01, although
+  several acquisition and conservation rates in the parameter tree carry
+  earlier BO dates. A lone pre-2021 act date is ignored; the value, type,
+  payment or certificate input triggers the guard. Any pre-2021 input for a
+  duty (acquisition value, type, payment method or certificate; capital apport,
+  including exempt cash, for the constitution duty) raises an error. The 2026
+  rules apply from 2026-01-01, except the 2 % surcharge (acts from 2026-07-01);
 - the conservation formalities other than the inscription (morcellement,
   bornage, duplicata, etc.).
 
@@ -165,6 +168,6 @@ spouse, sibling), donations to third parties by asset nature, the 100 DH floor
 and an unset kinship;
 `openfisca_morocco/tests/test_enregistrement.py` covers company acquisitions,
 the certificate, the cash exemption, the fixed 1,000 DH band, the 0.5 % band,
-the pre-2026 guards (including the transmission inputs), the 1 July 2026
+the pre-2021 duty guards and pre-2026 transmission guards, the 1 July 2026
 surcharge start, the absence of a threshold for a *fonds de commerce* and the
 300,000 DH boundary.

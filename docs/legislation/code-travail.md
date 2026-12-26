@@ -210,6 +210,8 @@ inputs.
 
 ## Limitations
 
+Missing pay items and prorating gaps are tracked in #259.
+
 - **Article 353 base is caller-built.** The package does not sort salary
   components into the included and excluded categories; `salaire_de_base` is
   the caller's aggregation.
