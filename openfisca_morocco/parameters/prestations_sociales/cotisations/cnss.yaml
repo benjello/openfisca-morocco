@@ -115,6 +115,8 @@ indemnite_perte_emploi:
           - title: Décret n° 2-14-14 du 10 décembre 2014 modifiant l'article 2 du décret n° 2-01-2723, art. 2 (entrant en vigueur à la date d'effet de la loi n° 03-14), BO ar n° 6317 du 15 décembre 2014, p. 8410
             href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6317_Ar.pdf#page=4
     values:
+      2002-04-01:
+        value: 0.0  # pas d'indemnité pour perte d'emploi, donc pas de cotisation, avant la loi 03-14 (au 1er décembre 2014)
       2014-12-01:
         value: 0.0019
   employeur:
@@ -128,6 +130,8 @@ indemnite_perte_emploi:
           - title: Décret n° 2-14-14 du 10 décembre 2014 modifiant l'article 2 du décret n° 2-01-2723, art. 2 (entrant en vigueur à la date d'effet de la loi n° 03-14), BO ar n° 6317 du 15 décembre 2014, p. 8410
             href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6317_Ar.pdf#page=4
     values:
+      2002-04-01:
+        value: 0.0  # pas d'indemnité pour perte d'emploi, donc pas de cotisation, avant la loi 03-14 (au 1er décembre 2014)
       2014-12-01:
         value: 0.0038
 
