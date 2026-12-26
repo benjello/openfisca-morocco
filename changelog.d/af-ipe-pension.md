@@ -1,0 +1,1 @@
+- **Family allowances**: the CNSS wage condition no longer applies to IPE recipients (from 2014-12, dahir 1-72-184 art. 40 as rewritten by law 03-14) nor to CNSS old-age/invalidity pensioners (from 1983, decree 2-72-541 art. 8 as rewritten by decree 2-82-667); AT/MP annuities and survivors are not modelled.
