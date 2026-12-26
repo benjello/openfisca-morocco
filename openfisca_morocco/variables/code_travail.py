@@ -3,8 +3,8 @@
 Règles encodées à partir de la Loi n° 65-99 portant Code du travail
 (BO n° 5167 du 8 décembre 2003, complété par le BO n° 5210). Le Code est entré
 en vigueur le 8 juin 2004, six mois après sa publication (article 589) ; le
-modèle commence en juillet 2004, premier mois complet et début de la série du
-SMIG :
+modèle commence en juillet 2004, premier mois complet et début de la série des
+salaires minima SMIG/SMAG :
 
 - article 350 : prime d'ancienneté de 5 % après deux ans, 10 % après cinq ans,
   15 % après douze ans, 20 % après vingt ans et 25 % après vingt-cinq ans ;
@@ -13,8 +13,10 @@ SMIG :
 - articles 52 et 53 : indemnité de licenciement après six mois d'ancienneté,
   à raison de 96, 144, 192 ou 240 heures de salaire par année ou fraction
   d'année selon la tranche ;
-- article 356 : salaire minimum légal, dont le SMIG non agricole est fixé par
-  décret et calculé sur 191 heures par mois ;
+- articles 356 à 358 : salaire minimum légal ; le SMIG non agricole est fixé
+  par décret et calculé sur 191 heures par mois ; le SMAG agricole est un
+  salaire journalier en espèces (hors avantages en nature, art. 357) converti
+  sur 26 jours ouvrables ;
 - articles 196 à 202 : heures supplémentaires, majorées de 25 % ou 50 % selon
   l'horaire et portées à 50 % ou 100 % le jour du repos hebdomadaire ;
 - décret n° 2-04-570 : plafond annuel de 80 heures supplémentaires, porté à
@@ -54,11 +56,11 @@ _CENTIME_TOLERANCE = 0.005
 
 
 def _check_labor_period(period):
-    """The Code du travail and the SMIG series are modelled from July 2004.
+    """The Code du travail and the SMIG/SMAG series are modelled from July 2004.
 
     The Code entered into force on 8 June 2004, six months after its
     publication (article 589, BO n° 5167); July 2004 is the first full month
-    and the start of the SMIG series.
+    and the start of the SMIG/SMAG series.
     """
     if (period.start.year, period.start.month) < DEBUT_CODE_TRAVAIL:
         raise ValueError("The Code du travail is only modelled from July 2004.")

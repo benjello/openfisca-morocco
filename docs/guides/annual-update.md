@@ -30,7 +30,7 @@ manifest, or when its verification date is older than `latest_finance_law`.
 | CNSS | contribution rates, ceilings, benefit amounts | <https://www.cnss.ma> |
 | ANSS | direct social assistance amounts and eligibility | <https://www.anss.gov.ma> |
 | Ministère de l'Économie et des Finances | the finance law texts and explanatory notes | <https://www.finances.gov.ma> |
-| Emploi | SMIG decrees | <https://www.emploi.gov.ma> |
+| Emploi | SMIG and SMAG decrees | <https://www.emploi.gov.ma> |
 
 ## Procedure when a new finance law is published
 
@@ -38,7 +38,10 @@ manifest, or when its verification date is older than `latest_finance_law`.
    text) and list every article that touches a modelled parameter: IR scale,
    family deduction, professional expenses, IS rates, VAT rates and lists,
    registration duties, CNSS/AMO rates and ceilings, social assistance
-   amounts, SMIG. Legimaroc can locate the issue, article and page; its OCR
+   amounts, SMIG/SMAG. Confirm every instrument's identity (type, number,
+   law/dahir number, BO issue, publication date and page/folio) against the
+   Legimaroc official index/*sommaire* before citing it; Legimaroc can also
+   locate the issue, article and page. Its OCR
    page text is only a finding aid and the published BO PDF controls, so verify
    each value on the official PDF page and record the reading mode when it is
    ambiguous.

@@ -8,8 +8,8 @@
 #   2004, BO n° 5266 du 18 novembre 2004, pp. 2057–2058) n'a modifié que la
 #   clause d'interdiction de double versement de l'article 40 ; le plafond de
 #   six enfants lui est antérieur dans le dahir portant loi n° 1-72-184
-#   (BO n° 3121 du 23 août 1972). Le plafond est appliqué au 2008-07-01, début
-#   de la série modélisée.
+#   (BO n° 3121 du 23 août 1972). Le plafond de six enfants est appliqué
+#   depuis 1979, début de la série modélisée.
 # - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319 du
 #   9 septembre 1996, BO n° 4418 du 3 octobre 1996, p. 635, effet 1er janvier
 #   1996) : âges limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les
@@ -117,14 +117,13 @@ plafond_enfants:
             de la série (1979) ; les quatre enfants non déclarés à l'état civil
             du régime antérieur ne sont pas modélisés
           href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
-      2008-07-01:
         - title: >-
-            Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004, BO n° 5266 du
-            18 novembre 2004, pp. 2057–2058) — vérification visuelle : la loi
-            n° 17-02 n'a modifié que la clause d'interdiction de double
-            versement de l'article 40 ; le plafond de six enfants est antérieur
-            dans le dahir portant loi n° 1-72-184 (BO n° 3121 du 23 août 1972),
-            appliqué au 2008-07-01, début de la série modélisée
+            Vérification visuelle de la loi n° 17-02 (dahir n° 1-04-127 du
+            4 novembre 2004, BO n° 5266 du 18 novembre 2004, pp. 2057–2058) :
+            elle n'a modifié que la clause d'interdiction de double versement
+            de l'article 40 ; le plafond de six enfants reste celui du dahir
+            portant loi n° 1-72-184 (BO n° 3121 du 23 août 1972), appliqué
+            depuis 1979
           href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=7
   values:
     1979-01-01:

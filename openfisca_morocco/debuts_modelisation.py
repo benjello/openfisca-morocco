@@ -100,9 +100,9 @@ DEBUT_TRANSMISSIONS_GRATUITES = 2026
 # --- Code du travail --------------------------------------------------------
 
 DEBUT_CODE_TRAVAIL = (2004, 7)
-"""First month of the Code du travail and of the SMIG series
-(``code_travail.smig``): the code entered into force in June 2004 (article
-589) and July 2004 is the first full month."""
+"""First month of the Code du travail and of the SMIG/SMAG series
+(``code_travail.smig`` and ``code_travail.smag``): the code entered into force
+in June 2004 (article 589) and July 2004 is the first full month."""
 
 # --- TVA -------------------------------------------------------------------
 

@@ -18,15 +18,15 @@ fondé sur les sources primaires officielles (*Bulletin officiel* et CGI).
 
 | Domaine | Périmètre | Depuis | Référence |
 |---|---|---|---|
-| **Impôt sur le revenu (IR)** | Salaires (barème progressif, frais professionnels, charges de famille, retenue mensuelle) ; revenus professionnels (RNR, RNS, CPU, auto-entrepreneur), fonciers, capitaux mobiliers, profits fonciers et pensions | 2010 / 2026 | [Catégories IR](docs/legislation/impot-revenu-categories.md) |
+| **Impôt sur le revenu (IR)** | Salaires (barème progressif, frais professionnels, charges de famille, retenue mensuelle) ; revenus professionnels (RNR, RNS, CPU, auto-entrepreneur), fonciers, capitaux mobiliers, profits fonciers et pensions | 2007 / 2026 | [Catégories IR](docs/legislation/impot-revenu-categories.md) |
 | **Impôt sur les sociétés (IS)** | Taux progressifs et trajectoire de convergence (2023–2026), cotisation minimale | 2023 / 2026 | [IS](docs/legislation/impot-societes.md) |
 | **TVA** | Déclaration mensuelle, taux datés et régimes transitoires, prorata annuel de déduction (art. 104) | 2004 | [Prorata TVA](docs/legislation/tva-prorata.md) |
 | **Cotisations CNSS & AMO** | Parts salariale et patronale, plafonds, coût employeur ; cotisations forfaitaires TNS | 2002 / 2016 | [Couverture](docs/legislation/coverage.md) |
 | **Prestations court terme & AMO** | IJM, indemnité de maternité (IJMat), allocation au décès CNSS ; remboursement AMO plafonné au TNR | 1972 / 2005 | [Matrice de couverture](docs/legislation/coverage-matrix.md) |
-| **Allocations familiales & ASD** | Allocations familiales CNSS (plafond 6 enfants, seuil 60 % SMIG) ; Aide sociale directe (mensuelle, rentrée scolaire, enfants placés, prime exceptionnelle) | 2008 / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
+| **Allocations familiales & ASD** | Allocations familiales CNSS (plafond 6 enfants, seuil 60 % SMIG/SMAG) ; Aide sociale directe (mensuelle, rentrée scolaire, enfants placés, prime exceptionnelle) | 1979 / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
 | **Chômage & retraites** | Indemnité pour perte d'emploi (IPE) ; pensions CNSS (dont loi 02-24) et RCAR régime général | 1972 / 2014 | [IPE](docs/legislation/indemnite-perte-emploi.md) · [Retraite](docs/legislation/retraite.md) |
 | **Taxes locales** | Taxe d'habitation, TSC, taxe professionnelle, TNB, taxe de séjour, taxe sur les débits de boissons | 2008 / 2021 | [Taxes locales](docs/legislation/taxes-locales.md) |
-| **Enregistrement, timbre & accises** | Droits d'enregistrement, conservation foncière, timbre, taxe sur les assurances, TIC et compensation | 2026 | [Enregistrement](docs/legislation/enregistrement.md) · [Autres droits](docs/legislation/autres-droits.md) · [Accises](docs/legislation/accises.md) |
+| **Enregistrement, timbre & accises** | Droits d'enregistrement, conservation foncière, timbre, taxe sur les assurances, TIC et compensation | 2021 / 2026 | [Enregistrement](docs/legislation/enregistrement.md) · [Autres droits](docs/legislation/autres-droits.md) · [Accises](docs/legislation/accises.md) |
 | **Code du travail** | SMIG/SMAG, heures supplémentaires, congé payé, prime d'ancienneté, indemnité de licenciement | 2004 | [Code du travail](docs/legislation/code-travail.md) |
 
 Entités : `Person`, `Household`, `Company`. Consulter la
