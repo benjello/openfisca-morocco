@@ -98,13 +98,16 @@ def test_foreign_income_before_2026_raises():
 
 
 def test_foreign_income_applies_in_2026_and_2027():
-    for year in ("2026", "2027"):
+    # IR on 100 000 DH: 2026 barème (art. 73-I LF 50-25) 2 000 + 4 000 + 6 000
+    # = 12 000; 2027 transitional barème (art. 247-XXXXVII, LF 60-26)
+    # 10 % × 20 000 + 20 % × 20 000 = 6 000.
+    for year, impot in (("2026", 12_000), ("2027", 6_000)):
         simulation = simulate(year, revenus_etrangers_bruts=100_000)
         assert simulation.calculate("revenu_etranger_imposable", year)[
             0
         ] == pytest.approx(100_000)
         assert simulation.calculate("impot_sur_le_revenu", year)[0] == pytest.approx(
-            12_000
+            impot
         )
 
 

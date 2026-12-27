@@ -291,3 +291,61 @@
   output:
     deduction_charges_famille: 3000  # 6 × 500, et non 7 × 500
     impot_sur_le_revenu: 2000
+
+# LF n° 60-26 pour 2027, art. 7 (BO n° 7568 bis du 11 décembre 2026, texte arabe,
+# pp. 9544-9545 et 9554-9555). Salarié type : brut imposable 120 000 DH, sans
+# cotisations, une personne à charge.
+# Frais professionnels (art. 59-I-A) : 45 % × 120 000 = 54 000 → plafonné à 35 000.
+# Net imposable : 120 000 − 35 000 = 85 000.
+- name: 2027 — barème transitoire (art. 247-XXXXVII), frais pro 45 %, déduction 700 DH
+  period: 2027
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 120000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 1
+  output:
+    frais_professionnels: 35000
+    salaire_net_imposable: 85000
+    # 60 001–80 000 à 10 % : 2 000 ; 80 001–85 000 à 20 % : 1 000
+    ir_brut: 3000
+    deduction_charges_famille: 700
+    impot_sur_le_revenu: 2300
+
+- name: 2027 — frais professionnels à 45 % sous le plafond (taux de 25 % abrogé)
+  period: 2027
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 90000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 0
+  output:
+    frais_professionnels: 35000  # 45 % × 90 000 = 40 500, plafonné
+
+- name: 2027 — plafond de 6 personnes à charge (4 200 DH = 6 × 700)
+  period: 2027
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 120000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 7
+  output:
+    deduction_charges_famille: 4200
+    impot_sur_le_revenu: 0  # IR brut 3 000 − 4 200, ramené à 0
+
+- name: 2031 — barème cible de l'art. 73-I modifié (10 % de 60 001 à 150 000)
+  period: 2031
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 120000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 1
+  output:
+    salaire_net_imposable: 85000
+    ir_brut: 2500  # (85 000 − 60 000) × 10 %
+    deduction_charges_famille: 700
+    impot_sur_le_revenu: 1800

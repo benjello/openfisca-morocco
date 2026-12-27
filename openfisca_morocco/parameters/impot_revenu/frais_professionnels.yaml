@@ -12,13 +12,20 @@
 #   - 2010–2022 (LF n° 48-09 pour 2010) : 20 %, plafond 30 000 DH ;
 #   - à partir du 2023-01-01 (LF n° 50-22 pour 2023) : 35 % pour une
 #     rémunération brute annuelle imposable n'excédant pas 78 000 DH, 25 %
-#     au-delà, avec un plafond de 35 000 DH dans les deux cas.
+#     au-delà, avec un plafond de 35 000 DH dans les deux cas ;
+#   - à partir du 2027-01-01 (LF n° 60-26 pour 2027, art. 7, CGI art. 59-I-A,
+#     BO n° 7568 bis p. 9544) : 45 %, plafond de 35 000 DH ; le taux de 25 %
+#     (59-I-B) est abrogé. `taux_basse_remuneration` et
+#     `taux_haute_remuneration` valent tous deux 45 % : la formule
+#     (`where(base <= seuil, basse, haute)`) donne un taux uniforme, sans
+#     toucher au seuil de 78 000 DH, désormais sans effet.
 description: Déduction forfaitaire pour frais professionnels - article 59 du CGI
 documentation: |-
   Frais professionnels forfaitaires (article 59-I-A). Taux général uniforme de
   17 % en 2007–2008 (plafond 24 000 DH), 20 % en 2009 (plafond 28 000 DH),
   20 % de 2010 à 2022 (plafond 30 000 DH), puis 35 % jusqu'à 78 000 DH et 25 %
-  au-delà depuis 2023 (plafond 35 000 DH). L'assiette est le salaire brut
+  au-delà de 2023 à 2026 (plafond 35 000 DH), puis 45 % uniforme depuis 2027
+  (plafond 35 000 DH ; taux de 25 % abrogé). L'assiette est le salaire brut
   imposable (article 59-I), avant les cotisations sociales, qui se déduisent
   séparément (article 59-II). Les dépenses réelles justifiées ne sont pas
   modélisées.
@@ -55,9 +62,15 @@ taux_basse_remuneration:
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (taux de 35 % et seuil de 78 000 DH), p. 2155
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
+      2027-01-01:
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-A), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — taux unique de 45 %
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
   values:
     2023-01-01:
       value: 0.35
+    2027-01-01:
+      value: 0.45
 taux_haute_remuneration:
   description: >-
     Taux applicable depuis 2023 aux rémunérations brutes excédant le seuil
@@ -69,9 +82,15 @@ taux_haute_remuneration:
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (taux de 25 % au-delà de 78 000 DH), p. 2155
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
+      2027-01-01:
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-B abrogé : le taux de 25 % disparaît), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — aligné sur le taux unique de 45 %
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
   values:
     2023-01-01:
       value: 0.25
+    2027-01-01:
+      value: 0.45
 seuil_taux_basse_remuneration:
   description: >-
     Seuil annuel de rémunération brute séparant les deux taux à partir de 2023
@@ -113,6 +132,10 @@ plafond:
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (plafond de 35 000 DH), p. 2155
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
+      2027-01-01:
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-A), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — plafond de 35 000 DH maintenu
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
   values:
     2007-01-01:
       value: 24000.0
@@ -121,4 +144,6 @@ plafond:
     2010-01-01:
       value: 30000.0
     2023-01-01:
+      value: 35000.0
+    2027-01-01:
       value: 35000.0

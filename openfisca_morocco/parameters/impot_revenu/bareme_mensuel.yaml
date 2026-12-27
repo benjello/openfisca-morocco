@@ -6,7 +6,7 @@
 # modélisation : seuils et sommes à déduire divisés par douze, seuils arrondis
 # au centime).
 #
-# Quatre barèmes sont encodés :
+# Sept régimes sont encodés :
 #   - du 2007-01-01 au 2008-12-31 (barème annuel de la Loi de finances n° 43-06
 #     pour 2007, BO n° 5487 bis p. 36, divisé par 12) :
 #       0 % jusqu'à 2 000 DH ; 15 % de 2 000 à 2 500 ;
@@ -25,12 +25,30 @@
 #       20 % de 4 166,67 à 5 000 ; 30 % de 5 000 à 6 666,67 ;
 #       34 % de 6 666,67 à 15 000 ; 38 % au-delà.
 #     (sommes à déduire : 0 / 250 / 666,67 / 1 166,67 / 1 433,33 / 2 033,33)
-#   - à partir du 2025-01-01 (barème annuel de la Loi de finances n° 60-24 pour
+#   - du 2025-01-01 au 2026-12-31 (barème annuel de la Loi de finances n° 60-24 pour
 #     2025, divisé par 12) :
 #       0 % jusqu'à 3 333,33 DH ; 10 % de 3 333,33 à 5 000 ;
 #       20 % de 5 000 à 6 666,67 ; 30 % de 6 666,67 à 8 333,33 ;
 #       34 % de 8 333,33 à 15 000 ; 37 % au-delà.
 #     (sommes à déduire : 0 / 333,33 / 833,33 / 1 500 / 1 833,33 / 2 283,33)
+#   - 2027 à 2030 (barèmes transitoires de l'article 247-XXXXVII, LF n° 60-26,
+#     BO n° 7568 bis p. 9554-9555, divisés par 12 ; la loi ne publie aucune
+#     table mensuelle) :
+#       2027 : 0 % jusqu'à 5 000 DH ; 10 % de 5 000 à 6 666,67 ;
+#              20 % de 6 666,67 à 8 333,33 ; 34 % de 8 333,33 à 15 000 ;
+#              37 % au-delà.
+#       2028 : 0 % jusqu'à 5 000 ; 10 % de 5 000 à 8 333,33 ;
+#              25 % de 8 333,33 à 16 666,67 ; 37 % au-delà.
+#       2029 : 0 % jusqu'à 5 000 ; 10 % de 5 000 à 10 833,33 ;
+#              20 % de 10 833,33 à 16 666,67 ; 35 % au-delà.
+#       2030 : 0 % jusqu'à 5 000 ; 10 % de 5 000 à 12 500 ;
+#              20 % de 12 500 à 16 666,67 ; 30 % au-delà.
+#   - à partir du 2031-01-01 (barème cible de l'article 73-I modifié, LF
+#     n° 60-26, BO n° 7568 bis p. 9544, divisé par 12) :
+#       0 % jusqu'à 5 000 ; 10 % de 5 000 à 12 500 ;
+#       20 % de 12 500 à 41 666,67 ; 30 % au-delà.
+#   Les tranches inutilisées d'un barème plus court sont neutralisées par
+#   `value: null`.
 #
 # Les seuils mensuels sont arrondis au centime. La retenue est calculée sur le
 # salaire net imposable du mois, après cotisations sociales et frais
@@ -43,8 +61,9 @@ metadata:
     Barème mensuel dérivé de la retenue à la source (choix de modélisation :
     barème annuel de l'article 73-I divisé par douze avec seuils arrondis au
     centime ; faute de table mensuelle ou de règle de conversion publiée au
-    Bulletin officiel). Quatre barèmes couvrent 2007–2008, 2009, 2010–2024 et
-    2025 et après. C'est une estimation de paie : la régularisation annuelle
+    Bulletin officiel). Sept régimes couvrent 2007–2008, 2009, 2010–2024,
+    2025–2026, 2027, 2028, 2029, 2030 (barèmes transitoires distincts) et 2031
+    et après. C'est une estimation de paie : la régularisation annuelle
     et le crédit des retenues mensuelles ne sont pas modélisés. Avec un salaire
     constant, les douze retenues totalisent l'impôt annuel ; avec un salaire
     variable, non.
@@ -75,6 +94,18 @@ metadata:
           mensuelle dérivée du barème annuel à partir de 2025 divisé par douze :
           choix de modélisation), BO n° 7362 du 19 décembre 2024, p. 2982
         href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
+    2027-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 247-XXXXVII — table mensuelle dérivée du barème transitoire 2027 divisé par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9554
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=26
+    2028-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 247-XXXXVII — tables mensuelles dérivées des barèmes transitoires 2028–2030 divisés par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9555
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
+    2031-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 73-I modifié, à partir de 2031 — table mensuelle dérivée du barème cible divisé par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
   threshold_unit: currency-MAD
   rate_unit: /1
 brackets:
@@ -87,6 +118,16 @@ brackets:
       value: 0.0
     2025-01-01:
       value: 0.0
+    2027-01-01:
+      value: 0
+    2028-01-01:
+      value: 0
+    2029-01-01:
+      value: 0
+    2030-01-01:
+      value: 0
+    2031-01-01:
+      value: 0
   threshold:
     2007-01-01:
       value: 0.0
@@ -95,6 +136,16 @@ brackets:
     2010-01-01:
       value: 0.0
     2025-01-01:
+      value: 0.0
+    2027-01-01:
+      value: 0.0
+    2028-01-01:
+      value: 0.0
+    2029-01-01:
+      value: 0.0
+    2030-01-01:
+      value: 0.0
+    2031-01-01:
       value: 0.0
 - rate:
     2007-01-01:
@@ -105,6 +156,16 @@ brackets:
       value: 0.10
     2025-01-01:
       value: 0.10
+    2027-01-01:
+      value: 0.1
+    2028-01-01:
+      value: 0.1
+    2029-01-01:
+      value: 0.1
+    2030-01-01:
+      value: 0.1
+    2031-01-01:
+      value: 0.1
   threshold:
     2007-01-01:
       value: 2000.0
@@ -114,6 +175,16 @@ brackets:
       value: 2500.0
     2025-01-01:
       value: 3333.33
+    2027-01-01:
+      value: 5000.0
+    2028-01-01:
+      value: 5000.0
+    2029-01-01:
+      value: 5000.0
+    2030-01-01:
+      value: 5000.0
+    2031-01-01:
+      value: 5000.0
 - rate:
     2007-01-01:
       value: 0.25
@@ -123,6 +194,16 @@ brackets:
       value: 0.20
     2025-01-01:
       value: 0.20
+    2027-01-01:
+      value: 0.2
+    2028-01-01:
+      value: 0.25
+    2029-01-01:
+      value: 0.2
+    2030-01-01:
+      value: 0.2
+    2031-01-01:
+      value: 0.2
   threshold:
     2007-01-01:
       value: 2500.0
@@ -132,6 +213,16 @@ brackets:
       value: 4166.67
     2025-01-01:
       value: 5000.0
+    2027-01-01:
+      value: 6666.67
+    2028-01-01:
+      value: 8333.33
+    2029-01-01:
+      value: 10833.33
+    2030-01-01:
+      value: 12500.0
+    2031-01-01:
+      value: 12500.0
 - rate:
     2007-01-01:
       value: 0.35
@@ -141,6 +232,16 @@ brackets:
       value: 0.30
     2025-01-01:
       value: 0.30
+    2027-01-01:
+      value: 0.34
+    2028-01-01:
+      value: 0.37
+    2029-01-01:
+      value: 0.35
+    2030-01-01:
+      value: 0.3
+    2031-01-01:
+      value: 0.3
   threshold:
     2007-01-01:
       value: 3750.0
@@ -150,6 +251,16 @@ brackets:
       value: 5000.0
     2025-01-01:
       value: 6666.67
+    2027-01-01:
+      value: 8333.33
+    2028-01-01:
+      value: 16666.67
+    2029-01-01:
+      value: 16666.67
+    2030-01-01:
+      value: 16666.67
+    2031-01-01:
+      value: 41666.67
 - rate:
     2007-01-01:
       value: 0.40
@@ -159,6 +270,16 @@ brackets:
       value: 0.34
     2025-01-01:
       value: 0.34
+    2027-01-01:
+      value: 0.37
+    2028-01-01:
+      value: null
+    2029-01-01:
+      value: null
+    2030-01-01:
+      value: null
+    2031-01-01:
+      value: null
   threshold:
     2007-01-01:
       value: 5000.0
@@ -168,6 +289,16 @@ brackets:
       value: 6666.67
     2025-01-01:
       value: 8333.33
+    2027-01-01:
+      value: 15000.0
+    2028-01-01:
+      value: null
+    2029-01-01:
+      value: null
+    2030-01-01:
+      value: null
+    2031-01-01:
+      value: null
 - rate:
     2007-01-01:
       value: 0.42
@@ -177,6 +308,16 @@ brackets:
       value: 0.38
     2025-01-01:
       value: 0.37
+    2027-01-01:
+      value: null
+    2028-01-01:
+      value: null
+    2029-01-01:
+      value: null
+    2030-01-01:
+      value: null
+    2031-01-01:
+      value: null
   threshold:
     2007-01-01:
       value: 10000.0
@@ -186,3 +327,13 @@ brackets:
       value: 15000.0
     2025-01-01:
       value: 15000.0
+    2027-01-01:
+      value: null
+    2028-01-01:
+      value: null
+    2029-01-01:
+      value: null
+    2030-01-01:
+      value: null
+    2031-01-01:
+      value: null
