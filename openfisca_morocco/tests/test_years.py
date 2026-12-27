@@ -22,7 +22,7 @@ OUTSIDE_MODEL: set[str] = set()
 # 2 bis. Known gaps, as a ratchet: {cause: (defect or gap, {year: variables that fail})}. The test fails on a
 #    new error AND on a gap that disappears (then remove it here). Each entry is a debt of the model.
 KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
-    "Monthly IR withholding is only modelled from 2016; the AMO p": (
+    "Monthly IR withholding is only modelled from 2016": (
         "lacune : retenue à la source mensuelle non modélisée avant 2016 (erreur explicite du modèle)",
         {
             "2007": [
@@ -70,50 +70,6 @@ KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
                 "is_net_a_payer",
                 "is_theorique",
                 "taux_is_applique",
-            ],
-        },
-    ),
-    "prestations_sociales.cotisations.amo.base[employeur]": (
-        "lacune : AMO codée seulement depuis 2016 (créée en 2005-2006 : historique à sourcer)",
-        {
-            "2007": [
-                "cotisation_amo_employeur",
-                "cotisations_sociales_employeur",
-                "cout_employeur",
-            ],
-            "2014": [
-                "cotisation_amo_employeur",
-                "cotisations_sociales_employeur",
-                "cout_employeur",
-            ],
-        },
-    ),
-    "prestations_sociales.cotisations.amo.base[salarie]": (
-        "lacune : idem, AMO avant 2016 ; bloque cotisations, IR et revenu net en 2007 et 2014",
-        {
-            "2007": [
-                "complement_cotisation_minimale_ir",
-                "cotisation_amo_salarie",
-                "cotisations_sociales_obligatoires",
-                "cotisations_sociales_salarie",
-                "impot_sur_le_revenu",
-                "impot_sur_le_revenu_menage",
-                "ir_brut",
-                "revenu_global_imposable",
-                "revenu_imposable_apres_deductions",
-                "salaire_net_imposable",
-            ],
-            "2014": [
-                "complement_cotisation_minimale_ir",
-                "cotisation_amo_salarie",
-                "cotisations_sociales_obligatoires",
-                "cotisations_sociales_salarie",
-                "impot_sur_le_revenu",
-                "impot_sur_le_revenu_menage",
-                "ir_brut",
-                "revenu_global_imposable",
-                "revenu_imposable_apres_deductions",
-                "salaire_net_imposable",
             ],
         },
     ),

@@ -29,8 +29,10 @@ DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES = 2023
 (``impot_revenu.frais_professionnels.taux_basse_remuneration``)."""
 
 DEBUT_RETENUE_MENSUELLE = 2016
-"""First year of monthly IR withholding, the first AMO parameters
-(``prestations_sociales.cotisations.amo``)."""
+"""First year of monthly IR withholding: a modelling decision, not a
+parameter date. The monthly barème, prorated expense ceiling and family
+deduction are encoded only from 2016; AMO contributions themselves are
+encoded from 2006."""
 
 DEBUT_REVENUS_FONCIERS = 2026
 """First year of the rental income rules

@@ -103,10 +103,11 @@ Not supported without imputation:
   quantities Article 100 needs.
 - **Any post-2014 analysis.**
 
-There is also a year mismatch: the survey year 2014 predates the encoded
-CNSS/AMO parameters (2016), so even salaried IR cannot be computed from the
-survey without supplying contributions explicitly, and it predates the 2024
-TVA and 2025 IR reforms. Only the TVA side lines up with a modelled year.
+There is also a year mismatch: the survey year 2014 lies within the encoded
+CNSS/AMO parameter history (CNSS from 2002, AMO from 2006), but the public
+files carry no salary, so salaried IR cannot be computed from the survey
+without an earnings imputation; it also predates the 2024 TVA and 2025 IR
+reforms. Only the TVA side lines up with a modelled year.
 
 ## Mapping onto the model
 
@@ -115,7 +116,7 @@ TVA and 2025 IR reforms. Only the TVA side lines up with a modelled year.
 | TVA, monthly `Company` | `DAM_G*` consumption sub-groups | Manual mapping of roughly 600 sub-groups to Article 99 item IDs; the catalogs deliberately do not classify descriptions |
 | Article 100 specific taxes | Alcohol/tobacco expenditure | No physical quantities (hectolitres, grams) |
 | IR, annual `Person` | none | No gross salary or contributions; `salaire_brut_global` and `cotisations_sociales_obligatoires` are required inputs |
-| CNSS/AMO employee and employer | none | No earnings; parameters start in 2016 |
+| CNSS/AMO employee and employer | none | No earnings; parameters start in 2002 (CNSS) and 2006 (AMO) |
 | Family allowances | individual roster | Ages and relationship exist; no earnings to check the modelled 60 % SMIG/SMAG condition, and no affiliation data for `remplit_condition_108_jours_af` |
 | ASD | individual roster | No RSU index; only the administrative conditions could be taken as inputs |
 

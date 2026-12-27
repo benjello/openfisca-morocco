@@ -48,7 +48,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00, Décret 2-01-2723 | Pre-2016 AMO: #252 |
+| CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00 (art. 106, 107, 113, 147), Décret 2-01-2723, Décrets 2-05-734 / 2-07-233 / 2-14-707 | — |
 | Bounded AMO reimbursement (CNSS, TNR, ALD/ALC) | `modeled` | `remboursement_amo`, `reste_a_charge_amo`, `taux_remboursement_amo` | Loi 65-00 (art. 7–9, 12), Décret 2-05-737, Décret 2-05-733 | — |
 | Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41 (art. 40 as amended by Loi 17-02), Décrets 2-72-541 art. 6, 2-78-622, 2-79-691, 2-87-745, 2-91-51, 2-94-529, 2-96-808, 2-01-2722, 2-08-358 arts. 1–3, 2-19-750, 2-23-715 | 1979+; pre-1979 and eligibility: #260 |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |

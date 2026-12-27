@@ -8,9 +8,14 @@ et des textes législatifs et réglementaires suivants :
   à cotisation CNSS à 6 000 DH par mois
 - Loi n° 03-14 et Décret n° 2-14-14 relatifs à l'indemnité pour perte d'emploi (IPE)
 - Loi n° 30-97 relative à la taxe de formation professionnelle (TFP, 1,60 % patronale)
-- Loi n° 65-00 portant Code de la Couverture Médicale de Base (articles 114 et suivants)
-- Décret n° 2-05-734 modifié par Décret n° 2-14-707 (AMO 4,52 % répartie à parts égales,
-  plus participation patronale de solidarité AMO de 1,85 %)
+- Loi n° 65-00 portant Code de la Couverture Médicale de Base (art. 106, 107,
+  113 et 147 : assiette, taux fixé par décret, charge patronale exclusive et
+  entrée en vigueur)
+- Décret n° 2-05-734 du 18 juillet 2005, modifié par Décret n° 2-07-233 du
+  28 juin 2007 et Décret n° 2-14-707 du 10 novembre 2014 (AMO : cotisation de
+  base de 4 % répartie à parts égales en 2006 puis 4,52 % à compter de 2016 ;
+  participation patronale de solidarité de 1 % en 2006, 1,5 % du 1er août 2007
+  au 31 décembre 2015 et 1,85 % à compter du 1er janvier 2016)
 
 Toutes les cotisations sociales sont calculées pour des périodes MENSUELLES (MONTH),
 conformément à la périodicité de paie et de déclaration légale au Maroc.
@@ -79,7 +84,7 @@ class cotisation_amo_salarie(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO salariale mensuelle sans plafond"
-    reference = "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf"  # Loi 65-00, art. 114 ; Décret 2-05-734 mod. 2-14-707
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19"  # Loi 65-00, art. 106, 107 et 147 ; Décrets 2-05-734, 2-07-233 et 2-14-707
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
@@ -143,7 +148,7 @@ class cotisation_amo_employeur(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO patronale mensuelle sans plafond (base + solidarité)"
-    reference = "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf"  # Loi 65-00 ; Décret 2-05-734 mod. 2-14-707
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19"  # Loi 65-00, art. 106, 107, 113 et 147 ; Décrets 2-05-734, 2-07-233 et 2-14-707
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
