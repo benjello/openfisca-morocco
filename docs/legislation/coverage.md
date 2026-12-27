@@ -19,7 +19,8 @@ regimes from 2022, and rental, capital, property and foreign income from 2026
 (see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
-charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01), the contributory **allocations familiales (CNSS)** and
+charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01), the AMO contribution withheld on
+CNSS and RCAR pensions (from 2005-08-18; CMR pensions not modelled), the contributory **allocations familiales (CNSS)** and
 **aide sociale directe (ASD)** for **monthly** periods, including the September
 school-return allowance and the placement and exceptional allowances. **TVA**
 is declared by an enterprise for **monthly** periods, with dated rates running
@@ -42,7 +43,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR), 2008-01-01 (local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2005-08-18 (AMO contribution on CNSS and RCAR pensions), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR), 2008-01-01 (local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled

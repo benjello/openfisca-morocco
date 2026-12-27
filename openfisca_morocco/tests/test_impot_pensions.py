@@ -18,9 +18,15 @@ def simulate(period, **person_inputs):
     return builder.build_from_dict(SYSTEM, situation)
 
 
-def _rcar_base_inputs(year, samcr=240_000, annees=40):
-    """RCAR inputs producing samcr * 2% * annees (default: 192 000 DH/year, within RCAR ceiling)."""
+def _rcar_base_inputs(year, samcr=240_000, annees=40, amo=False):
+    """RCAR inputs producing samcr * 2% * annees (default: 192 000 DH/year, within RCAR ceiling).
+
+    The AMO contribution withheld on the pension (``cotisations_pensions``) is
+    set to 0 unless ``amo`` is true, so that these tests isolate the abatement
+    and IR rules; its deduction is tested in ``test_2024_rcar_amo_deduction``.
+    """
     return {
+        **({} if amo else {"cotisations_pensions": {str(year): 0}}),
         "type_liquidation_rcar": {str(year): "normale"},
         "salaire_annuel_moyen_carriere_rcar": {str(year): samcr},
         "annees_services_valables_rcar": {str(year): annees},
@@ -139,6 +145,21 @@ def test_2014_and_2020_and_2024_historical_abatements():
     ] == pytest.approx(0)
     assert sim_2024.calculate("impot_sur_le_revenu", "2024")[0] == pytest.approx(
         0.30 * 64_800 - 14_000
+    )
+
+
+def test_2024_rcar_amo_deduction():
+    # RCAR pension 192 000 DH/year = 16 000 DH/month -> AMO 2.5 % = 400 DH (ceiling)
+    # -> 4 800 DH/year deducted (CGI art. 59-III): base 187 200.
+    # 2024 abatement: 70 % * 168 000 + 40 % * 19 200 = 125 280 -> net 61 920.
+    # 2010-2024 scale: 30 % * 61 920 - 14 000 = 4 576.
+    sim = simulate("2024", **_rcar_base_inputs(2024, amo=True))
+    assert sim.calculate("cotisations_pensions", "2024")[0] == pytest.approx(4_800)
+    assert sim.calculate("pension_nette_imposable_annuelle", "2024")[
+        0
+    ] == pytest.approx(61_920)
+    assert sim.calculate("impot_sur_le_revenu", "2024")[0] == pytest.approx(
+        0.30 * 61_920 - 14_000, abs=0.01
     )
 
 

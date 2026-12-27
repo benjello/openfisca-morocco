@@ -21,7 +21,7 @@ Toutes les cotisations sociales sont calculées pour des périodes MENSUELLES (M
 conformément à la périodicité de paie et de déclaration légale au Maroc.
 """
 
-from numpy import minimum as min_
+from numpy import clip, minimum as min_, where
 from openfisca_core.holders import set_input_divide_by_period
 from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
@@ -186,4 +186,66 @@ class cout_employeur(Variable):
     def formula(person, period, parameters):
         return person("salaire_brut", period) + person(
             "cotisations_sociales_employeur", period
+        )
+
+
+class cotisation_amo_pension_cnss(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Cotisation AMO mensuelle prélevée sur les pensions CNSS (à la charge du pensionné)"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6"  # Décret 2-05-734, art. 3 ; Décret 2-14-707 ; Loi 65-00, art. 107 et 112
+
+    # Taux × montant global des pensions de base CNSS (vieillesse, invalidité,
+    # survivants), sans plancher ni plafond, due seulement si ce montant atteint
+    # le seuil mensuel. Le seuil agricole (910 DH) s'applique si
+    # secteur_agricole est vrai pour le mois, variable définie pour les salariés
+    # et réutilisée ici comme secteur de la carrière du pensionné.
+    def formula(person, period, parameters):
+        params = parameters(period).prestations_sociales.cotisations.amo.pensions.secteur_prive
+        pensions = (
+            person("pension_vieillesse_cnss", period)
+            + person("pension_invalidite_cnss", period)
+            + person("pension_survivants_cnss", period)
+        )
+        seuil = where(
+            person("secteur_agricole", period),
+            params.seuil_mensuel_agricole,
+            params.seuil_mensuel,
+        )
+        return where(pensions >= seuil, params.taux * pensions, 0.0)
+
+
+class cotisation_amo_pension_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Cotisation AMO mensuelle prélevée sur la pension RCAR (à la charge du pensionné)"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=7"  # Décret 2-05-735, art. 2 ; Loi 65-00, art. 107 et 112
+
+    # 2,5 % de la pension, bornée à 70 DH minimum et 400 DH maximum par mois.
+    # Les pensions de la CMR ne sont pas modélisées : seule la pension RCAR
+    # entre dans l'assiette.
+    def formula(person, period, parameters):
+        params = parameters(period).prestations_sociales.cotisations.amo.pensions.secteur_public
+        pension = person("pension_retraite_rcar", period)
+        cotisation = clip(
+            params.taux * pension, params.minimum_mensuel, params.plafond_mensuel
+        )
+        return where(pension > 0, cotisation, 0.0)
+
+
+class cotisation_amo_pensions(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Cotisation AMO mensuelle totale prélevée sur les pensions (CNSS et RCAR)"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6"  # Décrets 2-05-734 (art. 3) et 2-05-735 (art. 2)
+
+    def formula(person, period, parameters):
+        return person("cotisation_amo_pension_cnss", period) + person(
+            "cotisation_amo_pension_rcar", period
         )

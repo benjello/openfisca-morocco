@@ -165,8 +165,11 @@ modelled from **2007** across three regimes:
 
 `pension_regimes_base_annuelle` sums twelve months of the CNSS old-age and
 RCAR pensions computed in the retirement model; `pension_complementaire_cimr_annuelle`
-and `pension_autre_regime_annuelle` are caller inputs, as are
-`cotisations_pensions` (art. 59-III/IV). Applying the barème (art. 73-I), the
+and `pension_autre_regime_annuelle` are caller inputs.
+`cotisations_pensions` (art. 59-III/IV) is the annual sum of the AMO
+contribution withheld on CNSS and RCAR pensions (`cotisation_amo_pensions`);
+other contributions are the caller's, and the variable can still be supplied
+as an input. CMR pensions are not modelled. Applying the barème (art. 73-I), the
 family deduction (art. 74) and, in 2025, the 50 % base-scheme IR reduction
 gives `retenue_pension_annuelle`; `pension_nette_annuelle` is the pension after
 that withholding (art. 156). `pension_nette_imposable_annuelle` enters the

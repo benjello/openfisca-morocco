@@ -123,6 +123,7 @@ The periods of every variable family are:
 | `salaire_brut_global`, `elements_exoneres` | `MONTH` | Gross remuneration (computed as `salaire_de_base + prime_anciennete_legale` unless supplied directly) and exempt elements, used for IR. |
 | `salaire_brut` | `MONTH` | The salary base subject to CNSS/AMO contributions for that month. |
 | All other variables in `variables/cotisations_sociales.py` | `MONTH` | Monthly employee/employer contributions and employer cost; CNSS ceilings apply separately each month. |
+| `cotisations_pensions` | `YEAR` | Sum of the monthly AMO contributions withheld on CNSS and RCAR pensions (`cotisation_amo_pensions`, CGI art. 59-III), or an explicit input. |
 | `cotisations_sociales_obligatoires` | `YEAR` | Sum of monthly employee contributions, or an explicit annual deduction override (including other mandatory contributions). |
 | `nombre_personnes_a_charge` | `YEAR` | Count of spouse and dependent children used for the annual IR deduction; never divided by twelve. |
 | `salaire_brut_imposable`, `frais_professionnels`, `salaire_net_imposable`, `ir_brut`, `deduction_charges_famille`, `impot_sur_le_revenu` | `YEAR` | Annual IR bases, deductions and tax. |
