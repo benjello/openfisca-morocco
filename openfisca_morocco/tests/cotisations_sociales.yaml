@@ -5,7 +5,78 @@
 # - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988, plafond 6 000 MAD)
 # - Loi n° 03-14 et Décret n° 2-14-14 (IPE)
 # - Loi n° 30-97 (taxe de formation professionnelle)
-# - Loi n° 65-00 et Décret n° 2-05-734 mod. 2-14-707 (AMO)
+# - Loi n° 65-00 (art. 106, 107, 113, 147) ; Décrets n° 2-05-734,
+#   2-07-233 et 2-14-707 (AMO 2006, 2007-08 et 2016)
+
+- name: Salaire mensuel de 4 000 DH en janvier 2006 — AMO 4 % + 1 % de solidarité
+  period: 2006-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut: 4000
+  output:
+    cotisation_cnss_salarie: 171.6  # 4 000 × 4,29 % (0,33 % + 3,96 %, sans IPE avant 2014-12)
+    cotisation_amo_salarie: 80.0  # 4 000 × 2 %
+    cotisations_sociales_salarie: 251.6
+    cotisation_cnss_employeur: 708.0  # 4 000 × 8,6 % + 4 000 × 9,1 %
+    cotisation_amo_employeur: 120.0  # 4 000 × (2 % + 1 %)
+    cotisations_sociales_employeur: 828.0
+    cout_employeur: 4828.0
+
+- name: Salaire mensuel de 4 000 DH en juillet 2007 — solidarité AMO encore à 1 %
+  period: 2007-07
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut: 4000
+  output:
+    cotisation_cnss_salarie: 171.6
+    cotisation_amo_salarie: 80.0
+    cotisations_sociales_salarie: 251.6
+    cotisation_cnss_employeur: 708.0
+    cotisation_amo_employeur: 120.0  # 4 000 × (2 % + 1 %)
+    cotisations_sociales_employeur: 828.0
+    cout_employeur: 4828.0
+
+- name: Salaire mensuel de 4 000 DH en août 2007 — solidarité AMO à 1,5 %
+  period: 2007-08
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut: 4000
+  output:
+    cotisation_cnss_salarie: 171.6
+    cotisation_amo_salarie: 80.0
+    cotisations_sociales_salarie: 251.6
+    cotisation_cnss_employeur: 708.0
+    cotisation_amo_employeur: 140.0  # 4 000 × (2 % + 1,5 %)
+    cotisations_sociales_employeur: 848.0
+    cout_employeur: 4848.0
+
+- name: Salaire mensuel de 10 000 DH en décembre 2015 — avant le relèvement de 2016
+  period: 2015-12
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut: 10000
+  output:
+    cotisation_cnss_salarie: 268.8  # 6 000 × 4,48 % (avec IPE 0,19 %)
+    cotisation_amo_salarie: 200.0  # 10 000 × 2 %
+    cotisations_sociales_salarie: 468.8
+    cotisation_cnss_employeur: 1338.8  # 6 000 × 8,98 % + 10 000 × 8 %
+    cotisation_amo_employeur: 350.0  # 10 000 × (2 % + 1,5 %)
+    cotisations_sociales_employeur: 1688.8
+    cout_employeur: 11688.8
+
+- name: Salaire mensuel de 10 000 DH en janvier 2016 — AMO 4,52 % + 1,85 %
+  period: 2016-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut: 10000
+  output:
+    cotisation_cnss_salarie: 268.8
+    cotisation_amo_salarie: 226.0  # 10 000 × 2,26 %
+    cotisations_sociales_salarie: 494.8
+    cotisation_cnss_employeur: 1338.8
+    cotisation_amo_employeur: 411.0  # 10 000 × (2,26 % + 1,85 %)
+    cotisations_sociales_employeur: 1749.8
+    cout_employeur: 11749.8
 
 - name: Salaire mensuel de 4 000 DH — inférieur au plafond CNSS de 6 000 DH
   period: 2025-01

@@ -1,69 +1,203 @@
 # Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité.
 #
-# Source : textes officiels publiés au Bulletin officiel (Loi n° 65-00 et
-# décrets d'application).
+# Source : textes officiels publiés au Bulletin officiel.
 # Textes légaux de référence :
-# - Loi n° 65-00 portant Code de la Couverture Médicale de Base (articles 114 et suivants)
-# - Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du
-#   4 décembre 2014, p. 4771, art. 1er et 2 — taux de cotisation et solidarité
-#   AMO à compter du 1er janvier 2016). Les taux AMO antérieurs à 2016 ne sont
-#   pas encodés.
+# - Loi n° 65-00 portant Code de la Couverture Médicale de Base, promulguée par
+#   le dahir n° 1-02-296 du 3 octobre 2002 (BO n° 5058 du 21 novembre 2002) :
+#   art. 106 (assiette de la cotisation), art. 107 (taux fixé par décret),
+#   art. 113 (contribution patronale à charge exclusive de l'employeur) et
+#   art. 147 (entrée en vigueur au 1er janvier suivant la publication des
+#   textes d'application). Les décrets n° 2-05-733 à 2-05-741, publiés au
+#   BO n° 5344 du 18 août 2005, rendent l'AMO applicable au 1er janvier 2006.
+# - Décret n° 2-05-734 du 18 juillet 2005 (BO n° 5344 du 18 août 2005) :
+#   art. 1er, cotisation de base de 4 % répartie à parts égales entre salarié
+#   et employeur (2 % chacun) et participation patronale de solidarité de 1 % ;
+#   l'article 6 ne prévoit que la publication, l'application au 1er janvier
+#   2006 résultant de l'article 147 de la loi n° 65-00.
+# - Décret n° 2-07-233 du 28 juin 2007 (BO arabe n° 5542 du 12 juillet 2007) :
+#   art. 1er, participation patronale de solidarité portée à 1,5 % ; art. 2,
+#   entrée en vigueur le premier jour du mois suivant la publication, soit le
+#   1er août 2007. Le BO français n° 5548 du 2 août 2007 publie le décret sans
+#   la clause d'entrée en vigueur de l'article 2 ; l'édition arabe fait foi.
+# - Décret n° 2-14-707 du 10 novembre 2014 (BO arabe n° 6310 du 20 novembre
+#   2014 ; BO français n° 6314 du 4 décembre 2014) : art. 1er, cotisation de
+#   base portée à 4,52 % et répartie à parts égales (2,26 % salarié et 2,26 %
+#   employeur) et participation patronale de solidarité portée à 1,85 %
+#   (« La suite sans modification. ») ; art. 2, entrée en vigueur le 1er
+#   janvier 2016.
+# - Hors périmètre : l'article 1er du décret n° 2-14-707 modifie aussi les
+#   articles 2 à 4 du décret n° 2-05-734 (taux des marins pêcheurs, des
+#   pensionnés et de l'assurance volontaire) ; l'article 1er du décret
+#   n° 2-07-233 modifie aussi le taux des pensionnés ; le décret n° 2-11-464
+#   du 6 septembre 2011 (BO arabe n° 5981 du 26 septembre 2011 ; BO français
+#   n° 5984 du 6 octobre 2011) ne concerne que les titulaires de pensions et
+#   ne change pas le taux des salariés.
 
 description: Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité
 documentation: |-
-  Taux de l'AMO de base (article 114 de la loi 65-00 ; décret 2-05-734 modifié
-  par 2-14-707) : 2,26 % salarié et 2,26 % employeur, plus 1,85 % de solidarité
-  patronale, sans plafond. Les taux sont ceux du secteur privé salarié ; les
-  régimes des indépendants sont dans `independants.yaml` ; celui des
-  retraités n'est pas inclus.
+  Taux de l'AMO des salariés du secteur privé, sans plafond, d'après la
+  Loi n° 65-00 (art. 106, 107, 113 et 147) et le décret n° 2-05-734 modifié :
+  - du 1er janvier 2006 au 31 juillet 2007 : cotisation de base de 4 %
+    répartie à parts égales (2 % salarié, 2 % employeur), plus 1 % de
+    solidarité patronale ;
+  - du 1er août 2007 au 31 décembre 2015 : cotisation de base inchangée
+    (2 % salarié, 2 % employeur), plus 1,5 % de solidarité patronale ;
+  - depuis le 1er janvier 2016 : cotisation de base de 4,52 % répartie à parts
+    égales (2,26 % salarié, 2,26 % employeur), plus 1,85 % de solidarité
+    patronale.
+  Les régimes des indépendants sont dans `independants.yaml`. Les taux des
+  marins pêcheurs, des pensionnés et de l'assurance volontaire, modifiés par
+  les mêmes décrets, ne sont pas inclus.
 
 base:
   description: Cotisation AMO de base sans plafond pour les salariés du secteur privé
   salarie:
-    description: Part salariale AMO de base (2,26 %)
+    description: Part salariale AMO de base (2 % en 2006, 2,26 % depuis 2016)
     unit: /1
     metadata:
       reference:
+        2006-01-01:
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 106,
+              BO n° 5058 du 21 novembre 2002, p. 1346 — assiette de la
+              cotisation
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=18
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 107,
+              BO n° 5058 du 21 novembre 2002, p. 1347 — taux fixé par décret
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 1er, BO n° 5344 du
+              18 août 2005, p. 610 — cotisation de base de 4 % répartie à parts
+              égales (part salariale de 2 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6
         2016-01-01:
           - title: >-
-              Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié
-              par le Décret n° 2-14-707, art. 1er et 2 (effet au 1er janvier
-              2016), BO n° 6314 du 4 décembre 2014, p. 4771 — part salariale
-              AMO (2,26 %)
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              n° 6314 du 4 décembre 2014, p. 4771 — cotisation de base portée à
+              4,52 % et répartie à parts égales (part salariale de 2,26 %) à
+              compter du 1er janvier 2016
             href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
+          - title: >-
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              arabe n° 6310 du 20 novembre 2014, p. 8008 — cotisation de base
+              portée à 4,52 % à compter du 1er janvier 2016
+            href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6310_Ar.pdf#page=12
     values:
+      2006-01-01:
+        value: 0.02
       2016-01-01:
         value: 0.0226
   employeur:
-    description: Part patronale AMO de base (2,26 %)
+    description: Part patronale AMO de base (2 % en 2006, 2,26 % depuis 2016)
     unit: /1
     metadata:
       reference:
+        2006-01-01:
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 106,
+              BO n° 5058 du 21 novembre 2002, p. 1346 — assiette de la
+              cotisation
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=18
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), articles 107
+              et 113, BO n° 5058 du 21 novembre 2002, p. 1347 — taux fixé par
+              décret et contribution patronale à charge exclusive de
+              l'employeur
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 1er, BO n° 5344 du
+              18 août 2005, p. 610 — cotisation de base de 4 % répartie à parts
+              égales (part patronale de 2 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6
         2016-01-01:
           - title: >-
-              Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié
-              par le Décret n° 2-14-707, art. 1er et 2 (effet au 1er janvier
-              2016), BO n° 6314 du 4 décembre 2014, p. 4771 — part patronale
-              AMO (2,26 %)
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              n° 6314 du 4 décembre 2014, p. 4771 — cotisation de base portée à
+              4,52 % et répartie à parts égales (part patronale de 2,26 %) à
+              compter du 1er janvier 2016
             href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
+          - title: >-
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              arabe n° 6310 du 20 novembre 2014, p. 8008 — cotisation de base
+              portée à 4,52 % à compter du 1er janvier 2016
+            href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6310_Ar.pdf#page=12
     values:
+      2006-01-01:
+        value: 0.02
       2016-01-01:
         value: 0.0226
 
 solidarite:
   description: Contribution patronale de solidarité AMO sans plafond
   employeur:
-    description: Part patronale solidarité AMO (1,85 %)
+    description: Part patronale solidarité AMO (1 % en 2006, 1,5 % de 2007 à 2015, 1,85 % depuis 2016)
     unit: /1
     metadata:
       reference:
+        2006-01-01:
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 106,
+              BO n° 5058 du 21 novembre 2002, p. 1346 — assiette de la
+              cotisation
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=18
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), articles 107
+              et 113, BO n° 5058 du 21 novembre 2002, p. 1347 — taux fixé par
+              décret et contribution patronale à charge exclusive de
+              l'employeur
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19
+          - title: >-
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 1er, BO arabe
+              n° 5344 du 18 août 2005, p. 2313 — participation patronale de
+              solidarité de 1 % à la charge exclusive de l'employeur
+            href: https://www.sgg.gov.ma/BO/bo_ar/2005/BO_5344_Ar.pdf#page=7
+        2007-08-01:
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, articles 1er et 2, BO arabe
+              n° 5542 du 12 juillet 2007, p. 2308 — participation patronale de
+              solidarité portée de 1 % à 1,5 %, en vigueur le premier jour du
+              mois suivant la publication (1er août 2007)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2007/BO_5542_Ar.pdf#page=10
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, BO français n° 5548 du 2 août
+              2007, p. 985 — publication française sans la clause d'entrée en
+              vigueur de l'article 2, l'édition arabe faisant foi
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7
         2016-01-01:
           - title: >-
-              Décret n° 2-05-734 tel que modifié par le Décret n° 2-14-707,
-              art. 1er et 2 (effet au 1er janvier 2016), BO n° 6314 du
-              4 décembre 2014, p. 4771 — participation patronale de solidarité
-              AMO (1,85 %)
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              n° 6314 du 4 décembre 2014, p. 4771 — participation patronale de
+              solidarité portée à 1,85 % à compter du 1er janvier 2016
             href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
+          - title: >-
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              arabe n° 6310 du 20 novembre 2014, p. 8008 — participation
+              patronale de solidarité portée à 1,85 % à compter du 1er janvier
+              2016
+            href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6310_Ar.pdf#page=12
     values:
+      2006-01-01:
+        value: 0.01
+      2007-08-01:
+        value: 0.015
       2016-01-01:
         value: 0.0185

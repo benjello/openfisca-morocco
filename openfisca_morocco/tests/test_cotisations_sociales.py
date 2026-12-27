@@ -151,27 +151,97 @@ def test_cotisations_sociales_obligatoires_calculees_annuellement_dans_ir():
     assert pytest.approx(ir_net, rel=1e-4) == 7218.72
 
 
-def test_cnss_chains_start_in_2016_01():
+def test_amo_chain_starts_in_2006_01():
+    """Loi n° 65-00 art. 147 and Décret n° 2-05-734: AMO applies from 2006-01-01."""
+    simulation = simuler_salarie(10_000, "2005-12")
+    with pytest.raises(ParameterNotFoundError, match="amo"):
+        simulation.calculate("cotisation_amo_salarie", "2005-12")
+    with pytest.raises(ParameterNotFoundError, match="amo"):
+        simulation.calculate("cotisations_sociales_salarie", "2005-12")
+    with pytest.raises(ParameterNotFoundError, match="amo"):
+        simulation.calculate("cotisations_sociales_employeur", "2005-12")
+
+    simulation = simuler_salarie(10_000, "2006-01")
+    # AMO 2006: 4 % base split 2 % / 2 %, plus 1 % employer solidarity.
+    assert simulation.calculate("cotisation_amo_salarie", "2006-01")[
+        0
+    ] == pytest.approx(200.00)
+    assert simulation.calculate("cotisations_sociales_salarie", "2006-01")[
+        0
+    ] == pytest.approx(257.40 + 200.00)
+    assert simulation.calculate("cotisation_amo_employeur", "2006-01")[
+        0
+    ] == pytest.approx(300.00)
+    assert simulation.calculate("cotisations_sociales_employeur", "2006-01")[
+        0
+    ] == pytest.approx(1426.00 + 300.00)
+    assert simulation.calculate("cout_employeur", "2006-01")[0] == pytest.approx(
+        11726.00
+    )
+
+
+def test_amo_solidarity_majoration_starts_in_2007_08():
+    """Décret n° 2-07-233 art. 2: 1.5 % from the first day of the month after publication."""
+    simulation = simuler_salarie(10_000, "2007-07")
+    assert simulation.calculate("cotisation_amo_employeur", "2007-07")[
+        0
+    ] == pytest.approx(300.00)  # 2 % base + 1 % solidarity
+    simulation = simuler_salarie(10_000, "2007-08")
+    assert simulation.calculate("cotisation_amo_employeur", "2007-08")[
+        0
+    ] == pytest.approx(350.00)  # 2 % base + 1.5 % solidarity
+
+
+def test_amo_rates_at_2015_12_and_2016_01():
+    """Décret n° 2-14-707 arts. 1–2: 4.52 % base + 1.85 % solidarity from 2016-01-01."""
+    simulation = simuler_salarie(10_000, "2015-12")
+    assert simulation.calculate("cotisations_sociales_salarie", "2015-12")[
+        0
+    ] == pytest.approx(468.80)  # CNSS 268.80 + AMO 200.00
+    assert simulation.calculate("cotisations_sociales_employeur", "2015-12")[
+        0
+    ] == pytest.approx(1688.80)  # CNSS 1338.80 + AMO 350.00
+    assert simulation.calculate("cout_employeur", "2015-12")[0] == pytest.approx(
+        11688.80
+    )
+
     simulation = simuler_salarie(10_000, "2016-01")
     assert simulation.calculate("cotisations_sociales_salarie", "2016-01")[
         0
-    ] == pytest.approx(494.80)
+    ] == pytest.approx(494.80)  # CNSS 268.80 + AMO 226.00
     assert simulation.calculate("cotisations_sociales_employeur", "2016-01")[
         0
-    ] == pytest.approx(1749.80)
+    ] == pytest.approx(1749.80)  # CNSS 1338.80 + AMO 411.00
     assert simulation.calculate("cout_employeur", "2016-01")[0] == pytest.approx(
         11749.80
     )
-
-    simulation = simuler_salarie(10_000, "2015-12")
-    with pytest.raises(ParameterNotFoundError, match="amo"):
-        simulation.calculate("cotisations_sociales_employeur", "2015-12")
 
     for period in ("2019-06", "2019-07"):
         simulation = simuler_salarie(10_000, period)
         assert simulation.calculate("cotisations_sociales_employeur", period)[
             0
         ] == pytest.approx(1749.80)
+
+
+def test_annual_contributions_compute_in_2007_and_2014():
+    """Pre-2016 CNSS/AMO chains feed the annual IR contribution deduction."""
+    for year, expected in (("2007", 5488.80), ("2014", 5500.20)):
+        situation = {
+            "persons": {
+                "Salarie": {
+                    "salaire_brut": {
+                        f"{year}-{month:02d}": 10_000.0 for month in range(1, 13)
+                    },
+                    "salaire_brut_global": {year: 120_000.0},
+                    "elements_exoneres": {year: 0.0},
+                    "nombre_personnes_a_charge": {year: 0},
+                }
+            }
+        }
+        simulation = SimulationBuilder().build_from_dict(TBS, situation)
+        assert simulation.calculate("cotisations_sociales_obligatoires", year)[
+            0
+        ] == pytest.approx(expected, rel=1e-5)
 
 
 def test_decret_2_01_2723_rates_and_ceiling_start_in_2002_04():
@@ -211,23 +281,12 @@ def test_employer_family_allowance_rate_drops_to_6_4_percent_in_2009():
 
 
 def test_cnss_employer_only_is_computable_before_amo():
-    for period in ("2014-12", "2015-12"):
-        simulation = simuler_salarie(10_000, period)
-        assert simulation.calculate("cotisation_cnss_employeur", period)[
-            0
-        ] == pytest.approx(1338.80)
-        with pytest.raises(ParameterNotFoundError, match="amo"):
-            simulation.calculate("cotisations_sociales_employeur", period)
-
-
-def test_employee_amo_chain_starts_in_2016_01():
-    simulation = simuler_salarie(10_000, "2015-12")
-    with pytest.raises(ParameterNotFoundError, match="amo"):
-        simulation.calculate("cotisations_sociales_salarie", "2015-12")
-    simulation = simuler_salarie(10_000, "2016-01")
-    assert simulation.calculate("cotisations_sociales_salarie", "2016-01")[
+    simulation = simuler_salarie(10_000, "2005-12")
+    assert simulation.calculate("cotisation_cnss_employeur", "2005-12")[
         0
-    ] == pytest.approx(494.80)
+    ] == pytest.approx(1426.00)
+    with pytest.raises(ParameterNotFoundError, match="amo"):
+        simulation.calculate("cotisations_sociales_employeur", "2005-12")
 
 
 def test_ipe_employee_chain_starts_in_2014_12():

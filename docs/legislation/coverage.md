@@ -11,15 +11,15 @@ project started from the [OpenFisca Country Template](https://github.com/openfis
 
 The package models the **impôt sur le revenu (IR)** on salarial income for
 **annual** periods from **1 January 2007**, with the historical scales and
-deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform (before 2016, pass
-`cotisations_sociales_obligatoires` explicitly), and the **monthly payroll
-withholding** (*retenue à la source*) from **January 2016**. Professional income under the
+deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform, and the
+**monthly payroll withholding** (*retenue à la source*) from **January 2016**.
+Professional income under the
 net-réel regime is modelled from 2007, the simplified/CPU/auto-entrepreneur
 regimes from 2022, and rental, capital, property and foreign income from 2026
 (see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
-charges patronales, the contributory **allocations familiales (CNSS)** and
+charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01), the contributory **allocations familiales (CNSS)** and
 **aide sociale directe (ASD)** for **monthly** periods, including the September
 school-return allowance and the placement and exceptional allowances. **TVA**
 is declared by an enterprise for **monthly** periods, with dated rates running
@@ -42,7 +42,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions, pension IR), 2008-01-01 (local taxes), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, pension IR), 2008-01-01 (local taxes), 2016-01-01 (monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -107,7 +107,7 @@ linearly; with variable pay they do not.
 |---|---|---|---|---|
 | 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `code_travail.prime_anciennete`, `code_travail.heures_supplementaires` | 2007-01-01 |
 | 57 | Exempt elements of pay | `elements_exoneres` and `indemnite_frais_professionnels` (inputs) | — | 2007-01-01 |
-| 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (input) | — | 2007-01-01 |
+| 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (sum of monthly CNSS/AMO contributions, or an explicit override) | — | 2007-01-01 |
 | 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2007-01-01 |
 | 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2007-01-01 |
 | 58–59 | Net taxable pay (the scale's base) | `salaire_net_imposable` | — | 2007-01-01 |
@@ -598,7 +598,7 @@ names the article it comes from.
 | 2006 LAR Article 101 snapshot | `historical_2006_article101` in the same corpus dataset; the separate package artifact retains all 38 quotes, conditions, deduction flags, PDF and text hashes, source URLs, checked pages, and LAR Articles 212/213 citations. It remains a separate 2006 source and does not extend the Article 99 catalog. |
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
-| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 et Décrets 2-05-734 / 2-14-707 |
+| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
 | Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
@@ -631,7 +631,8 @@ Stated plainly, because they determine what you may conclude from a simulation:
   professional expenses and family deductions. For variable pay it does not
   reconcile with the annual assessment: `impot_sur_le_revenu` remains the
   annual tax, and no regularisation or credit for the twelve withholdings is
-  modelled. Before 2016, the AMO parameters are not encoded. Tracked in #253
+  modelled. The monthly withholding pipeline itself is not encoded before
+  2016 (historical CNSS/AMO contributions remain computable); tracked in #253
   (pre-2016) and #257 (reconciliation/credit).
 - **Code du travail approximations.** `salaire_de_base` is the caller's
   article 353 base; the severance reference is the current month's
@@ -646,14 +647,16 @@ Stated plainly, because they determine what you may conclude from a simulation:
   historical professional-regime deductions and ceilings are not, and rental,
   capital, property and foreign income start in 2026; those categories raise
   before 2026. Tracked in #256.
-- **Historical payroll contributions start in 2016.** The employee and
-  employer CNSS/AMO chains need parameters from 2016-01-01. For 2007–2015,
-  supply `cotisations_sociales_obligatoires` explicitly; otherwise the
-  contribution layer raises before the IR is calculated. The 6.40 % employer
-  contribution rate is encoded from 2009-01-01. Family-allowance amounts and
-  the fixed pre-2008 wage condition are encoded from 1979, including the
-  2008-07 schedule of Décret n° 2-08-358 (see below). Tracked in #252 (AMO)
-  and #253 (monthly withholding).
+- **Historical payroll contributions start in 2002-04 (CNSS) and 2006-01
+  (AMO).** The employee and employer contribution chains need monthly
+  `salaire_brut` and compute from those dates. Before 2006-01 the AMO
+  parameters are absent, so the AMO-based chains raise; supply
+  `cotisations_sociales_obligatoires` explicitly if an annual deduction is
+  needed before AMO. The 6.40 % employer family-allowance rate is encoded from
+  2009-01-01 (7.50 % before) and the IPE rates from 2014-12-01 (0 % before).
+  Family-allowance amounts and the fixed pre-2008 wage condition are encoded
+  from 1979, including the 2008-07 schedule of Décret n° 2-08-358 (see below).
+  Tracked in #253 (monthly withholding).
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
   when at least one `adults`-role member meets both the wage and affiliation
   conditions, and only for `children`-role members with a known birth date who
