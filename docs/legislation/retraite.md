@@ -74,6 +74,8 @@ after the article 60-I abatement, and the withholding is computed in
 
 ## What is not modelled
 
+Tracked in #258.
+
 - **Career reconstruction.** The package does not rebuild a career from
   payroll records. The caller supplies the reference salary and the number of
   valid days or years; the statutes' averaging and validation rules are

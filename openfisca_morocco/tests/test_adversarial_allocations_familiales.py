@@ -6,13 +6,15 @@ Exhaustively verifies:
 3. Float/non-integer values and type coercions.
 4. Household topology edge cases (child-only households, multi-adult/blended families, single adults).
 5. Large vector populations (hundreds of households) benchmarking performance and vectorization.
-6. Temporal boundaries (periods prior to 2008-07-01 raising ParameterNotFoundError, exact boundary, future dates, and annual periodicity).
+6. Temporal boundaries (periods before 1979 raising ParameterNotFoundError for amounts, cap and fixed wage condition; periods before 2008-07-01 for the 60 % share; exact boundaries, future dates, and annual periodicity).
 7. Interoperability with Person variables (cotisations_sociales CNSS/AMO and impot_sur_le_revenu).
 
 Legal references:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
-- Décret n° 2-08-358, article 2 (salaire mensuel au moins égal à 60 % du SMIG),
+- Décrets n° 2-78-622 (barème et condition de salaire fixes à partir de 1979),
+  n° 2-79-691 modifié (dont 2-87-745, 2-91-51, 2-94-529, 2-96-808 et 2-01-2722)
+- Décret n° 2-08-358, article 2 (salaire mensuel au moins égal à 60 % du SMIG/SMAG),
   modifié par les décrets n° 2-19-750 et n° 2-23-715 (300 DH/1-3, 100 DH/4-6 depuis 2023)
 """
 
@@ -411,8 +413,8 @@ def test_large_vector_override_population():
 
 def test_temporal_boundary_prior_to_decree():
     """Amounts, fixed wage condition and cap start in 1979 (Décret 2-78-622);
-    the 60 % of SMIG rule starts with Décret 2-08-358 (2008-07-01). Before 1979
-    the simulation raises ParameterNotFoundError; in 2008-06 it uses 500 DH."""
+    the 60 % of SMIG/SMAG rule starts with Décret 2-08-358 (2008-07-01). Before
+    1979 the simulation raises ParameterNotFoundError; in 2008-06 it uses 500 DH."""
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "1978-12"

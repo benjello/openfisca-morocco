@@ -205,7 +205,7 @@
         nombre_enfants: 1
         allocations_familiales: 0.0
 
-- name: Salaire égal au SMIG (60 % du SMIG dépassé) — allocation versée
+- name: Salaire égal au SMIG (60 % du SMIG/SMAG dépassé) — allocation versée
   period: 2025-01
   input:
     persons:
