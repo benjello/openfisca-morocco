@@ -1,7 +1,8 @@
 # Retenue à la source mensuelle sur les salaires (CGI arts. 73-I et 74).
 # Le barème mensuel est le barème annuel divisé par douze ; les frais
 # professionnels et la déduction pour charges de famille sont proratisés.
-# Cas vérifiés à la main contre les sommes à déduire publiées.
+# Cas vérifiés à la main ; les seuils mensuels sont ceux du barème annuel
+# divisé par douze, arrondis au centime (choix de modélisation).
 
 - name: 2025 — salaire sous le seuil mensuel de 0 %
   period: 2025-01
@@ -63,6 +64,85 @@
     ir_brut_mensuel: 5887.50
     deduction_charges_famille_mensuelle: 125
     ir_prelevement_source_mensuel: 5762.50
+
+- name: 2007 — barème mensuel 2007–2008, sans personne à charge
+  period: 2007-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut_global: 6000
+    elements_exoneres: 0
+    salaire_brut: 0
+    nombre_personnes_a_charge:
+      2007: 0
+  output:
+    frais_professionnels_mensuel: 1020
+    salaire_net_imposable_mensuel: 4980
+    ir_brut_mensuel: 818
+    deduction_charges_famille_mensuelle: 0
+    ir_prelevement_source_mensuel: 818
+
+- name: 2007 — cotisations CNSS/AMO et salaire net à payer
+  period: 2007-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut_global: 6000
+    elements_exoneres: 0
+    salaire_brut: 6000
+    nombre_personnes_a_charge:
+      2007: 0
+  output:
+    cotisations_sociales_salarie: 377.40
+    salaire_net_imposable_mensuel: 4602.60
+    ir_prelevement_source_mensuel: 685.91
+    salaire_net_a_payer: 4936.69
+
+- name: 2009 — barème mensuel 2009, deux personnes à charge
+  period: 2009-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut_global: 6000
+    elements_exoneres: 0
+    salaire_brut: 0
+    nombre_personnes_a_charge:
+      2009: 2
+  output:
+    frais_professionnels_mensuel: 1200
+    salaire_net_imposable_mensuel: 4800
+    ir_brut_mensuel: 535.33
+    deduction_charges_famille_mensuelle: 60
+    ir_prelevement_source_mensuel: 475.33
+
+- name: 2014 — barème mensuel 2010–2024, deux personnes à charge
+  period: 2014-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut_global: 6000
+    elements_exoneres: 0
+    salaire_brut: 0
+    nombre_personnes_a_charge:
+      2014: 2
+  output:
+    frais_professionnels_mensuel: 1200
+    salaire_net_imposable_mensuel: 4800
+    ir_brut_mensuel: 293.33
+    deduction_charges_famille_mensuelle: 60
+    ir_prelevement_source_mensuel: 233.33
+
+- name: 2015-12 — dernier mois avant le relèvement AMO de 2016
+  period: 2015-12
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut_global: 6000
+    elements_exoneres: 0
+    salaire_brut: 6000
+    nombre_personnes_a_charge:
+      2015: 0
+  output:
+    cotisations_sociales_salarie: 388.80
+    salaire_net_imposable_mensuel: 4411.20
+    ir_brut_mensuel: 215.57
+    ir_prelevement_source_mensuel: 215.57
+    salaire_net_a_payer: 5395.63
 
 - name: 2016 — barème mensuel 2010–2024, deux personnes à charge
   period: 2016-01

@@ -22,23 +22,6 @@ OUTSIDE_MODEL: set[str] = set()
 # 2 bis. Known gaps, as a ratchet: {cause: (defect or gap, {year: variables that fail})}. The test fails on a
 #    new error AND on a gap that disappears (then remove it here). Each entry is a debt of the model.
 KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
-    "Monthly IR withholding is only modelled from 2016": (
-        "lacune : retenue à la source mensuelle non modélisée avant 2016 (erreur explicite du modèle)",
-        {
-            "2007": [
-                "ir_brut_mensuel",
-                "ir_prelevement_source_mensuel",
-                "salaire_net_a_payer",
-                "salaire_net_imposable_mensuel",
-            ],
-            "2014": [
-                "ir_brut_mensuel",
-                "ir_prelevement_source_mensuel",
-                "salaire_net_a_payer",
-                "salaire_net_imposable_mensuel",
-            ],
-        },
-    ),
     "impot_societes.cotisation_minimale[taux_produits_reduits]": (
         "lacune : taux réduit de la cotisation minimale IS codé seulement depuis 2023",
         {

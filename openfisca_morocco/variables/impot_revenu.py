@@ -23,8 +23,8 @@ income pipeline, contribution deduction and family-dependent count remain
 annual: the CGI scale is applied once to the year's income, not month by month.
 
 The monthly withholding pipeline (`salaire_net_imposable_mensuel` onwards)
-applies the same articles for **monthly** periods from 2016 (a modelling
-decision: the annual barème and deductions are prorated to the month). It is
+applies the same articles for **monthly** periods from 2007 (a modelling
+choice: the annual barème and deductions are prorated to the month). It is
 a payroll estimate and does not replace the annual assessment: only constant
 pay makes the twelve withholdings add up to the annual tax, and no annual
 regularisation is modelled.
@@ -588,7 +588,7 @@ class salaire_net_imposable_mensuel(Variable):
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_RETENUE_MENSUELLE:
-            raise ValueError("Monthly IR withholding is only modelled from 2016.")
+            raise ValueError("Monthly IR withholding is only modelled from 2007.")
         assiette = (
             person("salaire_brut_imposable_mensuel", period)
             - person("cotisations_sociales_salarie", period)
@@ -653,7 +653,7 @@ class salaire_net_a_payer(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, articles 56 à 74
 
     def formula(person, period, parameters):
-        # Evaluate the withholding first so that a pre-2016 period raises the
+        # Evaluate the withholding first so that a pre-2007 period raises the
         # pipeline's explicit ValueError.
         withholding = person("ir_prelevement_source_mensuel", period)
         return max_(

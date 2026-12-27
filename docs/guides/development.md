@@ -98,7 +98,7 @@ print(simulation.calculate("salaire_brut_global", "2025-01"))  # [10000.]
 print(simulation.calculate_add("salaire_brut_global", "2025"))  # [120000.]
 print(simulation.calculate("impot_sur_le_revenu", "2025").round(2))  # [7218.72]
 
-# Payroll withholding for one month (from 2016)
+# Payroll withholding for one month (from 2007)
 print(
     simulation.calculate("ir_prelevement_source_mensuel", "2025-01").round(2)
 )  # [601.56]
@@ -126,7 +126,7 @@ The periods of every variable family are:
 | `cotisations_sociales_obligatoires` | `YEAR` | Sum of monthly employee contributions, or an explicit annual deduction override (including other mandatory contributions). |
 | `nombre_personnes_a_charge` | `YEAR` | Count of spouse and dependent children used for the annual IR deduction; never divided by twelve. |
 | `salaire_brut_imposable`, `frais_professionnels`, `salaire_net_imposable`, `ir_brut`, `deduction_charges_famille`, `impot_sur_le_revenu` | `YEAR` | Annual IR bases, deductions and tax. |
-| `salaire_brut_imposable_mensuel`, `frais_professionnels_mensuel`, `salaire_net_imposable_mensuel`, `ir_brut_mensuel`, `deduction_charges_famille_mensuelle`, `ir_prelevement_source_mensuel`, `salaire_net_a_payer` | `MONTH` | Payroll withholding from 2016: the annual barème, expense ceiling and family amount are prorated to the month. |
+| `salaire_brut_imposable_mensuel`, `frais_professionnels_mensuel`, `salaire_net_imposable_mensuel`, `ir_brut_mensuel`, `deduction_charges_famille_mensuelle`, `ir_prelevement_source_mensuel`, `salaire_net_a_payer` | `MONTH` | Payroll withholding from 2007: the monthly scale is the annual barème divided by twelve (modelling choice), and the expense ceiling and family amount are prorated to the month. |
 | `salaire_de_base`, `anciennete_annees`, `licenciement_sans_faute` | `MONTH` | Labour-code inputs: article 353 base, seniority in years and non-fault dismissal flag. |
 | `prime_anciennete_legale`, `indemnite_licenciement_legale`, `salaire_conforme_smig`, `salaire_conforme_smag` | `MONTH` | Labour-code outputs from July 2004: seniority bonus, statutory severance and SMIG/SMAG compliance (set `secteur_agricole` for SMAG). |
 | `nombre_enfants`, `allocations_familiales` | `MONTH` | Eligible child count and monthly allowance; paid only if at least one adult meets both the wage condition (fixed pre-2008 threshold, then 60 % SMIG/SMAG) and the 108-day affiliation input. |

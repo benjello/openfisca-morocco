@@ -20,7 +20,7 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C categories and withholding completeness: #257; historical depth: #256 |
-| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2016+) | CGI arts. 73-I, 74 | Pre-2016: #253; reconciliation/credit: #257 |
+| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2007+) | CGI arts. 73-I, 74 (monthly scale derived from the annual barème divided by twelve) | reconciliation/credit: #257 |
 | Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | Art. 59 B/C categories: #257 |
 | Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | Pre-2026: #256; per-payer/refund: #257 |
 | Capital and investment income (liberatory) | `modeled` | `impot_capitaux_mobiliers`, `impot_sur_le_revenu_menage` | CGI | 2026+; pre-2026: #256 |

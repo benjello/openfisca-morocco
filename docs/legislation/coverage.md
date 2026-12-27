@@ -12,7 +12,7 @@ project started from the [OpenFisca Country Template](https://github.com/openfis
 The package models the **impôt sur le revenu (IR)** on salarial income for
 **annual** periods from **1 January 2007**, with the historical scales and
 deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform, and the
-**monthly payroll withholding** (*retenue à la source*) from **January 2016**.
+**monthly payroll withholding** (*retenue à la source*) from **January 2007**.
 Professional income under the
 net-réel regime is modelled from 2007, the simplified/CPU/auto-entrepreneur
 regimes from 2022, and rental, capital, property and foreign income from 2026
@@ -42,7 +42,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, pension IR), 2008-01-01 (local taxes), 2016-01-01 (monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR), 2008-01-01 (local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-01-01 (IS/CM convergence trajectory and CM rates; the 3,000 DH minimum parameter dates from 2014-01-01), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -77,7 +77,7 @@ outside this barème; `impot_capitaux_mobiliers` reports them and
 ### Monthly withholding
 
 Payroll withholding applies the same articles month by month from **January
-2016**:
+2007**:
 
 ```
 salaire_brut_global − elements_exoneres                 (arts. 56–57)
@@ -93,13 +93,16 @@ salaire_net_a_payer = salaire_brut − cotisations_sociales_salarie
 ```
 
 The monthly scale is the annual art. 73-I scale divided by twelve, with the
-published centime thresholds. The professional-expense ceiling and the 78 000
-DH switch are prorated to the month, and the family deduction is the annual
-amount divided by twelve. This is a payroll estimate: the annual
-`impot_sur_le_revenu` remains the reference, and no annual regularisation or
-credit for the twelve withholdings is modelled. With constant pay the twelve
-withholdings add up to the annual tax, because every base is prorated
-linearly; with variable pay they do not.
+thresholds rounded to the centime, using the 2007–2008, 2009, 2010–2024 and
+2025 scales. Neither a distinct monthly table nor a conversion rule is
+published in the *Bulletin officiel*: CGI art. 156 requires withholding on
+each payment, and the monthly division is a modelling choice. The
+professional-expense ceiling and the 78 000 DH switch are prorated to the
+month, and the family deduction is the annual amount divided by twelve. This
+is a payroll estimate: the annual `impot_sur_le_revenu` remains the
+reference, and no annual regularisation or credit for the twelve withholdings
+is modelled. With constant pay the twelve withholdings add up to the annual
+tax, because every base is prorated linearly; with variable pay they do not.
 
 ### Coverage table
 
@@ -114,13 +117,13 @@ linearly; with variable pay they do not.
 | 73-I | Progressive annual scale | `ir_brut` | `impot_revenu.bareme` | 2007-01-01 |
 | 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
 | 74 | Net income tax payable | `impot_sur_le_revenu` | — | 2007-01-01 |
-| 56–58 | Monthly gross taxable pay | `salaire_brut_imposable_mensuel` | — | 2016-01-01 |
-| 59 | Monthly professional-expense deduction | `frais_professionnels_mensuel` | `impot_revenu.frais_professionnels` | 2016-01-01 |
-| 58–59 | Monthly net taxable pay | `salaire_net_imposable_mensuel` | — | 2016-01-01 |
-| 73-I | Monthly progressive scale | `ir_brut_mensuel` | `impot_revenu.bareme_mensuel` | 2016-01-01 |
-| 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deduction_charges_famille` | 2016-01-01 |
-| 73-I–74 | Monthly withholding | `ir_prelevement_source_mensuel` | — | 2016-01-01 |
-| 56–74 | Monthly net pay | `salaire_net_a_payer` | — | 2016-01-01 |
+| 56–58 | Monthly gross taxable pay | `salaire_brut_imposable_mensuel` | — | 2007-01-01 |
+| 59 | Monthly professional-expense deduction | `frais_professionnels_mensuel` | `impot_revenu.frais_professionnels` | 2007-01-01 |
+| 58–59 | Monthly net taxable pay | `salaire_net_imposable_mensuel` | — | 2007-01-01 |
+| 73-I | Monthly progressive scale | `ir_brut_mensuel` | `impot_revenu.bareme_mensuel` | 2007-01-01 |
+| 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
+| 73-I–74 | Monthly withholding | `ir_prelevement_source_mensuel` | — | 2007-01-01 |
+| 56–74 | Monthly net pay | `salaire_net_a_payer` | — | 2007-01-01 |
 
 The figures, for reference:
 
@@ -627,13 +630,15 @@ Stated plainly, because they determine what you may conclude from a simulation:
   Tracked in #256 (historical depth) and #257 (salary/withholding completeness).
   See [`impot-revenu-categories.md`](impot-revenu-categories.md).
 - **Monthly withholding is a payroll estimate (IR).** The monthly pipeline
-  applies the annual barème divided by twelve from 2016, with prorated
-  professional expenses and family deductions. For variable pay it does not
-  reconcile with the annual assessment: `impot_sur_le_revenu` remains the
-  annual tax, and no regularisation or credit for the twelve withholdings is
-  modelled. The monthly withholding pipeline itself is not encoded before
-  2016 (historical CNSS/AMO contributions remain computable); tracked in #253
-  (pre-2016) and #257 (reconciliation/credit).
+  applies the annual barème divided by twelve from 2007 (2007–2008, 2009,
+  2010–2024 and 2025 scales, thresholds rounded to the centime), with prorated
+  professional expenses and family deductions. No distinct monthly table or
+  conversion rule is published in the *Bulletin officiel*; the division by
+  twelve is a modelling choice. For variable pay it does not reconcile with
+  the annual assessment: `impot_sur_le_revenu` remains the annual tax, and no
+  regularisation or credit for the twelve withholdings is modelled. Before
+  2007 the monthly withholding formulas (`salaire_net_imposable_mensuel`
+  onward) raise; reconciliation and credit are tracked in #257.
 - **Code du travail approximations.** `salaire_de_base` is the caller's
   article 353 base; the severance reference is the current month's
   `salaire_brut_global`, not the 52-week average; notice pay, abusive-dismissal
@@ -656,7 +661,6 @@ Stated plainly, because they determine what you may conclude from a simulation:
   2009-01-01 (7.50 % before) and the IPE rates from 2014-12-01 (0 % before).
   Family-allowance amounts and the fixed pre-2008 wage condition are encoded
   from 1979, including the 2008-07 schedule of Décret n° 2-08-358 (see below).
-  Tracked in #253 (monthly withholding).
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
   when at least one `adults`-role member meets both the wage and affiliation
   conditions, and only for `children`-role members with a known birth date who
