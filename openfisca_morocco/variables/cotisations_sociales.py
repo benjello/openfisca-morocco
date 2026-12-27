@@ -203,7 +203,9 @@ class cotisation_amo_pension_cnss(Variable):
     # secteur_agricole est vrai pour le mois, variable définie pour les salariés
     # et réutilisée ici comme secteur de la carrière du pensionné.
     def formula(person, period, parameters):
-        params = parameters(period).prestations_sociales.cotisations.amo.pensions.secteur_prive
+        params = parameters(
+            period
+        ).prestations_sociales.cotisations.amo.pensions.secteur_prive
         pensions = (
             person("pension_vieillesse_cnss", period)
             + person("pension_invalidite_cnss", period)
@@ -229,7 +231,9 @@ class cotisation_amo_pension_rcar(Variable):
     # Les pensions de la CMR ne sont pas modélisées : seule la pension RCAR
     # entre dans l'assiette.
     def formula(person, period, parameters):
-        params = parameters(period).prestations_sociales.cotisations.amo.pensions.secteur_public
+        params = parameters(
+            period
+        ).prestations_sociales.cotisations.amo.pensions.secteur_public
         pension = person("pension_retraite_rcar", period)
         cotisation = clip(
             params.taux * pension, params.minimum_mensuel, params.plafond_mensuel
