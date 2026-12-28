@@ -140,3 +140,159 @@
   output:
     heures_supplementaires_annuelles: 81
     heures_supplementaires_conformes: false
+
+# --- Indemnité de licenciement : moyenne des 52 semaines et art. 57-58 ------
+
+- name: Moyenne des 52 semaines — paie variable sur douze mois
+  period: 2025-01
+  absolute_error_margin: 0.05
+  input:
+    salaire_brut_global:
+      2024-01: 6000
+      2024-02: 6000
+      2024-03: 6000
+      2024-04: 6000
+      2024-05: 6000
+      2024-06: 12000
+      2024-07: 6000
+      2024-08: 6000
+      2024-09: 6000
+      2024-10: 6000
+      2024-11: 6000
+      2024-12: 6000
+      2025-01: 18000
+    anciennete_annees: 1
+    licenciement_sans_faute: true
+  output:
+    salaire_moyen_52_semaines: 6500
+    indemnite_licenciement_legale: 3267.02
+
+- name: Délégué des salariés — majoration de 100 % et indemnités de l'article 59
+  period: 2025-01
+  absolute_error_margin: 0.05
+  input:
+    salaire_brut_global: 6000
+    anciennete_annees: 3
+    licenciement_sans_faute: true
+    preavis_respecte: false
+    salarie_cadre: false
+    licenciement_abusif: true
+    representant_salaries_en_mandat: true
+  output:
+    indemnite_preavis: 6000
+    dommages_interets_licenciement_abusif: 27000
+    indemnite_licenciement_legale: 18094.24
+
+- name: Article 60 — retraite exclut préavis et dommages mais pas l'indemnité de licenciement
+  period: 2025-01
+  absolute_error_margin: 0.05
+  input:
+    salaire_brut_global: 6000
+    anciennete_annees: 3
+    licenciement_sans_faute: true
+    preavis_respecte: false
+    licenciement_abusif: true
+    droit_pension_vieillesse_art526: true
+  output:
+    exclusion_article_60: true
+    indemnite_preavis: 0
+    dommages_interets_licenciement_abusif: 0
+    indemnite_licenciement_legale: 9047.12
+
+- name: Ancienneté reconstruite depuis la date d'embauche et périodes assimilées
+  period: 2025-01
+  absolute_error_margin: 0.05
+  input:
+    salaire_de_base: 6000
+    date_embauche: 2020-01-01
+    periodes_assimilees_anciennete_annees: 0.5
+  output:
+    anciennete_annees: 5.5
+    prime_anciennete_legale: 600
+
+# --- Congé annuel payé : jours pris, indemnité et solde --------------------
+
+- name: Congé payé — solde annuel après jours pris
+  period: 2026
+  input:
+    salaire_brut_global:
+      2026-01: 6000
+    anciennete_annees:
+      2026-01: 3
+    jours_conges_pris:
+      2026-01: 6
+  output:
+    conges_jours_acquis: 18
+    jours_conges_pris_annee: 6
+    conges_jours_restants: 12
+
+- name: Congé payé — indemnité de congé et solde de fin de contrat
+  period: 2026-01
+  absolute_error_margin: 0.05
+  input:
+    salaire_brut_global: 6000
+    anciennete_annees: 3
+    jours_conges_pris: 6
+    fin_contrat: true
+  output:
+    indemnite_conges_payes: 1384.62
+    # Janvier : 18 jours annuels proratisés à 1 mois (1,5) moins 6 jours pris.
+    indemnite_conges_payes_solde_contrat: 0
+
+- name: Congé payé — solde de fin d'année après jours pris
+  period: 2026-12
+  absolute_error_margin: 0.05
+  input:
+    salaire_brut_global: 6000
+    date_embauche: 2023-01-01
+    jours_conges_pris:
+      2026-01: 6
+    fin_contrat: true
+  output:
+    indemnite_conges_payes_solde_contrat: 2769.23
+
+# --- Temps partiel et mesures agricoles ------------------------------------
+
+- name: SMIG proraté au temps partiel — 95,5 heures en janvier 2025
+  period: 2025-01
+  input:
+    salaire_brut_global: 1633.05
+    heures_travail_mensuelles: 95.5
+  output:
+    salaire_conforme_smig: true
+
+- name: SMIG proraté au temps partiel — un centime sous le minimum
+  period: 2025-01
+  input:
+    salaire_brut_global: 1633.04
+    heures_travail_mensuelles: 95.5
+  output:
+    salaire_conforme_smig: false
+
+- name: Heures supplémentaires agricoles — base de 208 heures par mois
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    assiette_heures_supplementaires: 5200
+    heures_supplementaires_jour: 8
+    heures_supplementaires_nuit: 4
+    heures_supplementaires_repos_jour: 2
+    heures_supplementaires_repos_nuit: 1
+    secteur_agricole: true
+  output:
+    taux_horaire_heures_supplementaires: 25
+    majoration_heures_supplementaires: 150
+    remuneration_heures_supplementaires: 525
+
+- name: Heures supplémentaires — plafond annuel appliqué à la rémunération
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    assiette_heures_supplementaires: 4775
+    heures_supplementaires_jour: 90
+  output:
+    heures_supplementaires_mensuelles: 90
+    heures_supplementaires_excedees: 10
+    heures_supplementaires_retenues: 80
+    majoration_heures_supplementaires: 500
+    remuneration_heures_supplementaires: 2500

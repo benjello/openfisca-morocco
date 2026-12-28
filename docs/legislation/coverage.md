@@ -35,9 +35,10 @@ rate history (flat, reduced, proportional and progressive IS schedules;
 CM normal/reduced rates and the 1,500/3,000 DH minimum), the art. 16 forfait,
 dated CM start-up exemption, temporary cessation, split 35 % exclusions,
 microfinance five-year clock and credit-imputation residuals. The
-**Code du travail** pay items — seniority bonus, severance, overtime, paid
-leave and the SMIG/SMAG floors — are modelled for **monthly** (and, for paid
-leave, **annual**) periods from **July 2004**. **Local taxes** cover the
+**Code du travail** pay items — seniority bonus, severance, termination pay
+(notice, abusive-dismissal damages, article 58/60/61), overtime, paid leave
+and the SMIG/SMAG floors — are modelled for **monthly** (and, for paid
+leave, **annual**) periods from **July 2004** (notice from January 2005). **Local taxes** cover the
 **2008–2026** loi n° 47-06 regime and its predecessors: the taxe urbaine and
 taxe d'édilité from **1990**, the taxe sur les débits de boissons from **1990**,
 the taxe de séjour from **1991** (first full annual exercise after its June
@@ -182,40 +183,55 @@ build on them.
 ## What is modelled — Code du travail
 
 The statutory payroll items on the `Person` entity, for **monthly** periods
-from July 2004 (paid-leave accrual is annual):
+from July 2004 (paid-leave accrual is annual; notice periods from January
+2005):
 
 ```
 salaire_de_base × taux d'ancienneté                   (arts. 350, 353)
     = prime_anciennete_legale
-assiette (art. 202) / 191 h × heures × (1 + majoration)  (art. 201)
-    = remuneration_heures_supplementaires
+anciennete_annees = mois depuis date_embauche / 12
+                  + periodes_assimilees_anciennete_annees    (arts. 351, 352)
+assiette (art. 202) / 191 h (ou 208 h en agriculture) × heures × (1 + majoration)
+    = remuneration_heures_supplementaires                (arts. 201, 202, 238)
 salaire_brut_global = salaire_de_base + prime_anciennete_legale
                    + remuneration_heures_supplementaires
                    + avantages_en_nature + indemnite_frais_professionnels
-heures (art. 53) × max(salaire_brut_global, SMIG) / 191
-    = indemnite_licenciement_legale
-salaire_brut_global >= smig_mensuel
-    = salaire_conforme_smig                            (art. 356)
+heures (art. 53) × max(salaire_moyen_52_semaines, minimum légal proraté)
+    / heures mensuelles (191 ou 208)
+    = indemnite_licenciement_legale                      (arts. 52–58)
+durée de préavis × salaire_brut_global                   (arts. 43, 51, décret 2-04-469)
+    = indemnite_preavis
+1,5 mois × années (fraction comptée) × salaire, plafonné à 36 mois
+    = dommages_interets_licenciement_abusif              (art. 41)
+salaire_brut_global >= smig_horaire × heures proratées
+    = salaire_conforme_smig                              (arts. 356, 358)
 jours acquis = 1,5 (ou 2) × 12 + 1,5 × périodes de 5 ans, ≤ 30
-    = conges_jours_acquis                              (arts. 231, 232)
+    = conges_jours_acquis                                (arts. 231, 232)
+jours pris × assiette / 26 = indemnite_conges_payes      (arts. 238, 249, 250)
 ```
 
 | Labour Code article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
 | 350, 353 | Seniority bonus and its base | `prime_anciennete_legale`, `salaire_de_base` (input) | `code_travail.prime_anciennete` | 2004-07-01 |
-| 52–53 | Severance after six months, 96/144/192/240 hours per year | `indemnite_licenciement_legale`, `anciennete_annees` and `licenciement_sans_faute` (inputs) | `code_travail.indemnite_licenciement` | 2004-07-01 |
-| 356 | SMIG floor and compliance check | `salaire_conforme_smig` | `code_travail.smig` | 2004-07-01 |
-| 356–358 | SMAG floor and compliance check (daily cash wage, benefits in kind excluded; 26-day monthly reference) | `salaire_conforme_smag`, `secteur_agricole` | `code_travail.smag` | 2004-07-01 |
-| 196–202 | Overtime increases by band, article 202 base | `heures_supplementaires_*`, `taux_horaire_heures_supplementaires`, `majoration_heures_supplementaires`, `remuneration_heures_supplementaires`, `assiette_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
-| Décret 2-04-570, art. 2 | Annual overtime cap, 80 h or 100 h with the delegates' agreement | `heures_supplementaires_annuelles`, `heures_supplementaires_conformes`, `accord_delegues_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
-| 231, 232, 238 | Paid-leave accrual, five-year increase, 30-day cap | `conges_jours_acquis`, `anciennete_annees` and `birth` (inputs) | `code_travail.conge_paye` | 2004-07-01 |
+| 351, 352 | Seniority reconstruction from hire date and assimilated periods | `anciennete_annees` (formula or input), `date_embauche`, `periodes_assimilees_anciennete_annees` | — | 2004-07-01 |
+| 52–53, 55–57 | Severance after six months, 96/144/192/240 hours per year, 52-week average approximated by 12 months, article 57 base, statutory minimum floor | `indemnite_licenciement_legale`, `assiette_indemnite_licenciement`, `salaire_moyen_52_semaines`, `licenciement_sans_faute` (inputs) | `code_travail.indemnite_licenciement` | 2004-07-01 |
+| 58 | 100 % severance increase for staff delegates and union representatives during their mandate | `representant_salaries_en_mandat` (input), `indemnite_licenciement_legale` | `code_travail.indemnite_licenciement.majoration_representant_salaires` | 2004-07-01 |
+| 41, 60, 61 | Abusive-dismissal damages (1.5 months per year/fraction, 36-month cap), retirement exclusion, gross-misconduct exclusion | `dommages_interets_licenciement_abusif`, `licenciement_abusif`, `exclusion_article_60`, `droit_pension_vieillesse_art526`, `regime_plus_favorable_art60` | `code_travail.dommages_interets` | 2004-07-01 |
+| 43, 51 ; décret 2-04-469 | Notice indemnity and notice periods (8 days to 3 months) | `indemnite_preavis`, `salarie_cadre`, `preavis_respecte` (inputs) | `code_travail.preavis` | 2005-01-01 |
+| 59 | Loss-of-employment allowance (not quantified by the Code; served by the CNSS IPE under loi 03-14) | `eligible_ipe`, `indemnite_perte_emploi_mensuelle` in [`indemnite-perte-emploi.md`](indemnite-perte-emploi.md) | `indemnite_perte_emploi` | 2014-12-01 |
+| 356–358 | SMIG floor, compliance check and part-time prorating | `salaire_conforme_smig`, `heures_travail_mensuelles` | `code_travail.smig` | 2004-07-01 |
+| 356–358 | SMAG floor, compliance check and part-time prorating (daily cash wage, benefits in kind excluded; 26-day monthly reference) | `salaire_conforme_smag`, `secteur_agricole`, `jours_travail_mensuels` | `code_travail.smag` | 2004-07-01 |
+| 196–202 | Overtime increases by band (including agricultural bands), article 202 base, 191 h/208 h divisor | `heures_supplementaires_*`, `taux_horaire_heures_supplementaires`, `majoration_heures_supplementaires`, `remuneration_heures_supplementaires`, `assiette_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
+| Décret 2-04-570, art. 2 | Annual overtime cap (80 h or 100 h with delegates) enforced on retained hours from 2005-01-01 and reported; no cap enforced before 2005 | `heures_supplementaires_annuelles`, `heures_supplementaires_excedees`, `heures_supplementaires_retenues`, `heures_supplementaires_conformes`, `accord_delegues_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2005-01-01 |
+| 231, 232, 238, 249–252, 254 | Paid-leave accrual, five-year increase, 30-day cap, days taken, leave indemnity and end-of-contract balance | `conges_jours_acquis`, `jours_conges_pris`, `jours_conges_pris_annee`, `conges_jours_restants`, `assiette_indemnite_conges_payes`, `indemnite_conges_payes`, `indemnite_conges_payes_solde_contrat`, `fin_contrat`, `date_embauche` and `birth` (inputs) | `code_travail.conge_paye` | 2004-07-01 |
 
 The bonus, overtime pay, benefits in kind and the expense allowance are
 included in `salaire_brut_global` unless the caller supplies that variable
-directly. The severance reference is the month's gross salary, floored at the
-SMIG; the 52-week average of article 55 is approximated by that month.
-See [`code-travail.md`](code-travail.md) for the rates, the hour schedule and
-the limits.
+directly. Severance uses the average of the 12 prior months (approximating
+the 52 weeks of article 55) on the article 57 base, floored at the prorated
+legal minimum; notice, damages, representation, retirement and gross-misconduct
+rules follow articles 41, 51, 58, 60 and 61. See
+[`code-travail.md`](code-travail.md) for the rates, tables and limitations.
 
 ## What is modelled — TVA
 
@@ -690,12 +706,15 @@ Stated plainly, because they determine what you may conclude from a simulation:
   2007 the monthly withholding formulas (`salaire_net_imposable_mensuel`
   onward) raise; reconciliation and credit are tracked in #257.
 - **Code du travail approximations.** `salaire_de_base` is the caller's
-  article 353 base; the severance reference is the current month's
-  `salaire_brut_global`, not the 52-week average; notice pay, abusive-dismissal
-  damages, the 100 % staff-representative increase, the retirement exclusion
-  and the loss-of-employment allowance are not modelled. Part-time SMIG
-  prorating and the other gaps above are tracked in #259. See
-  [`code-travail.md`](code-travail.md).
+  article 353 base; the 52-week severance average is approximated by the 12
+  prior calendar months on the article 57 base (with benefits in kind and
+  expense allowances removed by default); the article 59 loss-of-employment
+  allowance is the CNSS IPE modelled separately and not automatically summed;
+  article 255 offset is not applied; the pre-2005 notice schedule and overtime
+  cap (cap *point à vérifier* before 2005), prior-year paid-leave carryover
+  and the modelling choices for part-time prorating, agricultural overtime
+  band classification, pro-rata cap retention and the 2005-01 dates are
+  documented in [`code-travail.md`](code-travail.md).
 - **Historical IR covers salarial income, plus any professional net-réel
   income you supply.** The 2007–2008, 2009, 2010–2024 and 2025–2026 scales,
   the 2027–2030 transitional schedules, the 2031 target schedule, the

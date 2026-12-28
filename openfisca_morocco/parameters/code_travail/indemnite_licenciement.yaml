@@ -1,21 +1,33 @@
-# Indemnité de licenciement — articles 52 et 53 du Code du travail (Loi n° 65-99,
-# BO n° 5167 du 8 décembre 2003, p. 3992). Entrée en vigueur statutaire le
-# 8 juin 2004 (article 589, p. 4135) ; la date 2004-07-01 est un choix de
-# modélisation correspondant au premier mois complet (voir `debuts_modelisation.py`).
+# Indemnité de licenciement — articles 52, 53, 55, 56, 57 et 58 du Code du
+# travail (Loi n° 65-99, BO n° 5167 du 8 décembre 2003, p. 3992-3994). Entrée
+# en vigueur statutaire le 8 juin 2004 (article 589, p. 4135) ; la date
+# 2004-07-01 est un choix de modélisation correspondant au premier mois complet
+# (voir `debuts_modelisation.py`).
 #
 # Le salarié lié par un CDI a droit à une indemnité en cas de licenciement
 # après six mois de travail dans la même entreprise (art. 52). Pour chaque
 # année ou fraction d'année de travail effectif, l'indemnité est égale à
 # 96 heures de salaire pour les cinq premières années, 144 heures pour les
 # années 6 à 10, 192 heures pour les années 11 à 15 et 240 heures au-delà
-# (art. 53). Une fraction d'année compte comme une année entière.
-description: Indemnité légale de licenciement - articles 52 et 53 du Code du travail
+# (art. 53). Une fraction d'année compte comme une année entière. La moyenne
+# porte sur les 52 semaines précédant la rupture (art. 55, approximée par les
+# douze mois précédents dans le modèle) et ne peut être inférieure au minimum
+# légal (art. 56). L'assiette comprend salaire et accessoires, hors avantages
+# en nature et remboursements de frais (art. 57). L'indemnité des délégués des
+# salariés et représentants syndicaux licenciés pendant leur mandat est majorée
+# de 100 % (art. 58).
+description: Indemnité légale de licenciement - articles 52, 53 et 55 à 58 du Code du travail
 documentation: |-
   Indemnité légale de licenciement du Code du travail (loi n° 65-99).
   L'ancienneté ouvre le droit après le minimum de l'article 52 ; l'indemnité est
   comptée en heures de salaire par année, selon la tranche d'ancienneté de
-  l'article 53. Le modèle applique ces paramètres à `salaire_de_base` ; les usages
-  conventionnels plus favorables ne sont pas inclus.
+  l'article 53, sur la moyenne des douze mois précédant la rupture (approximation
+  des 52 semaines de l'article 55) et avec un plancher au minimum légal
+  (article 56). L'assiette retire par défaut les avantages en nature et
+  l'indemnité de frais professionnels (article 57) ; la majoration de 100 % de
+  l'article 58 s'applique aux délégués des salariés et représentants syndicaux
+  licenciés pendant leur mandat. Les usages conventionnels plus favorables ne
+  sont pas inclus.
 anciennete_minimale_mois:
   description: Ancienneté minimale ouvrant droit à l'indemnité
   unit: month
@@ -86,3 +98,19 @@ heures_par_annee_16_plus:
   values:
     2004-07-01:
       value: 240
+majoration_representant_salaries:
+  description: >-
+    Majoration de l'indemnité de licenciement des délégués des salariés et
+    représentants syndicaux licenciés pendant leur mandat (100 %)
+  unit: /1
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail, article 58 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 3994 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=28
+  values:
+    2004-07-01:
+      value: 1.0

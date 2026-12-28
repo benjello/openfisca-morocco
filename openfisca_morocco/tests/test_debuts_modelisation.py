@@ -107,6 +107,11 @@ LIES_A_UN_PARAMETRE = [
     ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
+    ("DEBUT_PREAVIS", "code_travail.preavis.cadre_moins_1_an"),
+    (
+        "DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES",
+        "code_travail.heures_supplementaires.plafond_annuel",
+    ),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
     (
         "DEBUT_TAXE_URBAINE",
