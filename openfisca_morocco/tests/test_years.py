@@ -22,53 +22,9 @@ OUTSIDE_MODEL: set[str] = set()
 # 2 bis. Known gaps, as a ratchet: {cause: (defect or gap, {year: variables that fail})}. The test fails on a
 #    new error AND on a gap that disappears (then remove it here). Each entry is a debt of the model.
 KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
-    "taxes_locales.taxe_debits_boissons[taux_minimum]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taxe_debits_boissons"],
-        },
-    ),
-    "taxes_locales.taxe_habitation[abattement_residence_principale]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taxe_habitation", "taxe_services_communaux"],
-        },
-    ),
-    "taxes_locales.taxe_professionnelle[taux_classe_1]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taxe_professionnelle"],
-        },
-    ),
-    "taxes_locales.taxe_sejour.tarif_communal.luxe[minimum]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taxe_sejour"],
-        },
-    ),
-    "taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble[maximum]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taux_tub_legal_maximum"],
-        },
-    ),
-    "taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble[minimum]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": [
-                "taux_communal_tub_dans_intervalle_legal",
-                "taux_tub_legal_minimum",
-            ],
-        },
-    ),
-    "taxes_locales.taxe_terrains_urbains_non_batis[franchise]": (
-        "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
-        {
-            "2007": ["taxe_terrains_urbains_non_batis"],
-        },
-    ),
+    # Aucune lacune connue : la fiscalité locale antérieure à 2008 (#255) est
+    # modélisée à partir des textes abrogés par la loi n° 47-06.
 }
-
 # 3. One mode: the model has no net-to-gross inversion.
 MODES = {"direct": {}}
 

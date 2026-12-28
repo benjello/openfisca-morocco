@@ -25,7 +25,7 @@ benefit system, grounded in primary legal sources (*Bulletin officiel* and CGI).
 | **Short-term & health benefits** | CNSS IJM, maternity allowance (IJMat), death grant; bounded AMO reimbursement (TNR) | 1972 / 2005 | [Coverage matrix](docs/legislation/coverage-matrix.md) |
 | **Family allowances & ASD** | CNSS family allowances (6-child cap, 60 % SMIG/SMAG condition); Direct Social Assistance (monthly, school-return, placement, exceptional) | 1979 / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
 | **Unemployment & pensions** | Unemployment benefit (IPE); CNSS old-age (incl. Loi 02-24), invalidity & survivor pensions; RCAR general scheme | 1972 / 2014 | [IPE](docs/legislation/indemnite-perte-emploi.md) · [Retirement](docs/legislation/retraite.md) |
-| **Local taxes** | *Taxe d'habitation*, *taxe de services communaux*, *taxe professionnelle*, TNB, *taxe de séjour*, *taxe sur les débits de boissons* | 2008 / 2021 | [Local taxes](docs/legislation/taxes-locales.md) |
+| **Local taxes** | *Taxe d'habitation* (taxe urbaine before 2008), *taxe de services communaux* (taxe d'édilité before 2008), *taxe professionnelle* (impôt des patentes before 2008), TNB, *taxe de séjour*, *taxe sur les débits de boissons* | 1976 / 2021 | [Local taxes](docs/legislation/taxes-locales.md) |
 | **Registration, stamp & excises** | Registration duties, land conservation fees, stamp duty, insurance tax, TIC & price compensation | 2021 / 2026 | [Registration](docs/legislation/enregistrement.md) · [Other taxes](docs/legislation/autres-droits.md) · [Excises](docs/legislation/accises.md) |
 | **Labour code** | SMIG/SMAG floors, overtime, paid leave, seniority bonus, severance pay | 2004 | [Labour code](docs/legislation/code-travail.md) |
 

@@ -108,6 +108,30 @@ LIES_A_UN_PARAMETRE = [
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
+    (
+        "DEBUT_TAXE_URBAINE",
+        "taxes_locales.taxe_habitation.bareme_taxe_urbaine",
+    ),
+    (
+        "DEBUT_TAXE_EDILITE",
+        "taxes_locales.taxe_services_communaux.taux_urbain",
+    ),
+    (
+        "DEBUT_TAXE_DEBITS_BOISSONS",
+        "taxes_locales.taxe_debits_boissons.taux_maximum",
+    ),
+    (
+        "DEBUT_TAXE_SEJOUR",
+        "taxes_locales.taxe_sejour.tarif_communal",
+    ),
+    (
+        "DEBUT_TAXE_TERRAINS_URBAINS_NON_BATIS",
+        "taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum",
+    ),
+    (
+        "DEBUT_PATENTE",
+        "taxes_locales.patente.taux.tableau_a_hors_classe",
+    ),
 ]
 
 # Modelling decisions: no parameter starts at that date. The completeness

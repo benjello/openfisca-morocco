@@ -31,7 +31,13 @@ rate history (flat, reduced, proportional and progressive IS schedules;
 CM normal/reduced rates and the 1,500/3,000 DH minimum). The
 **Code du travail** pay items — seniority bonus, severance, overtime, paid
 leave and the SMIG/SMAG floors — are modelled for **monthly** (and, for paid
-leave, **annual**) periods from **July 2004**.
+leave, **annual**) periods from **July 2004**. **Local taxes** cover the
+**2008–2026** loi n° 47-06 regime and its predecessors: the taxe urbaine and
+taxe d'édilité from **1990**, the taxe sur les débits de boissons from **1990**,
+the taxe de séjour from **1991** (first full annual exercise after its June
+1990 entry into force), the taxe sur les terrains urbains non bâtis from
+**1992** and the impôt des patentes rates from **1976** (the 1964 droit minimum
+parameters keep their 1964 date).
 
 ASD eligibility inputs and registry limitations are documented in
 [`aide-sociale-directe.md`](aide-sociale-directe.md).
@@ -42,7 +48,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1979-01-01 (family-allowance amounts and fixed wage condition), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (family-allowance amounts and fixed wage condition), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -530,10 +536,19 @@ should only contain quantities the caller has determined fall under Article
 
 ## What is modelled — local taxes
 
-Four taxes of the loi n° 47-06, for **annual** periods from 1 January 2008:
-the taxe d'habitation (TH), the taxe de services communaux (TSC) and the taxe
-professionnelle (TP) on the `Household` and `Company` entities, and the taxe sur
-les terrains urbains non bâtis (TUB) on the `Household` entity.
+The four taxes of the loi n° 47-06, for **annual** periods from 1 January
+2008: the taxe d'habitation (TH), the taxe de services communaux (TSC) and the
+taxe professionnelle (TP) on the `Household` and `Company` entities, and the
+taxe sur les terrains urbains non bâtis (TUB) on the `Household` entity. Before
+2008 (loi n° 47-06 arts. 176-I, 177 and 178-I, which abrogated the earlier texts
+from 1 January 2008 while keeping them applicable to earlier periods), the same
+variables compute the taxe urbaine (loi n° 37-89, 1990–2007), the taxe
+d'édilité (loi n° 30-89 arts. 26–29, 1990–2007), the impôt des patentes (dahir
+n° 1-61-442, rates 1976–2007, droit minimum dated 1964) and the pre-2008 TUB
+(loi n° 30-89 arts. 86–93, 1992–2007). The two indirect local taxes —
+`taxe_debits_boissons` and `taxe_sejour` on `Company` — also run from 1990
+(loi n° 30-89 arts. 49–54 and 119–125; the taxe de séjour's 1990 annual
+exercise is zero because it entered into force on 6 June 1990).
 
 The law fixes the rates, scales, floors and franchises throughout Morocco; the
 communes only value the property and delimit their urban perimeter. The package
@@ -576,6 +591,14 @@ superficie_terrain_urbain_non_bati (m², rounded up)       (art. 43)
 | 39 | TUB scope: unbuilt urban land; the taxable surface is an input | `superficie_terrain_urbain_non_bati` (input) | — | 2008-01-01 |
 | 43 | TUB base: whole square metres | `taxe_terrains_urbains_non_batis` | — | 2008-01-01 |
 | 45 | TUB commune tariff within the legal bounds | `zone_tub`, `taux_communal_tub` (inputs), `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 2008-01-01 |
+| 37-89 art. 12, 13 | Pre-2008 taxe urbaine: 75 % abatement, 7-bracket marginal scale (0/10/16/20/24/28/30 %) | `taxe_habitation` | `taxe_habitation.bareme_taxe_urbaine`, `abattement_residence_principale` | 1990-01-01 |
+| 37-89 art. 4, 13 | Pre-2008 five-year new-construction exemption; cotisations < 10 DH not collected | `annees_depuis_achevement_construction` (input), `immeuble_ex_province_tanger` (input) | `taxe_habitation.duree_exoneration_construction_neuve`, `reduction_ex_province_tanger`, `franchise` | 1990-01-01 |
+| 30-89 arts. 26–28 | Pre-2008 taxe d'édilité: only properties temporarily exempt from taxe urbaine, rates 10 % / 6 % | `taxe_services_communaux`, `annees_depuis_achevement_construction` (input), `bien_situe_zone_peripherique` (input) | `taxe_services_communaux.taux_urbain`, `taux_peripherie` | 1990-01-01 |
+| 1-61-442 art. 5 | Pre-2008 patente rates by Tableau A/B class (30 % to 5 %) | `classe_patente` (input), `taxe_professionnelle` | `patente.taux.*` | 1976-01-01 |
+| 1-61-442 arts. 9, 9 bis, 10-II-3° | Pre-2008 droit minimum by class and commune size; < 10 DH not collected; 7th-class physical persons exempt | `categorie_commune_patente`, `patente_personne_physique_7e_classe` (inputs), `taxe_professionnelle` | `patente.droit_minimum.*`, `patente.seuil_non_recouvrement` | 1976-01-01 (parameter dates 1964-01-01) |
+| 30-89 arts. 86–93 | Pre-2008 TUB: raw m² × communal tariff (max 2/4 DH), 200 DH inclusive franchise | `taxe_terrains_urbains_non_batis`, `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 1992-01-01 |
+| 30-89 arts. 49–54 | Pre-2008 taxe sur les débits de boissons: base recettes brutes, max 10 %, no statutory minimum | `taxe_debits_boissons`, `recettes_boissons_hors_tva`, `taux_communal_debits_boissons` (inputs) | `taxe_debits_boissons.taux_minimum`, `taux_maximum` | 1990-01-01 |
+| 30-89 arts. 119–125 | Pre-2008 taxe de séjour: maximum tariffs, no minimum, 10 % nightly-price cap for luxe/5★, children < 10 exempt, motel in 3★ class | `taxe_sejour`, `taux_communal_sejour`, `prix_nuitee_par_personne`, `nuitees_enfants_moins_10_ans`, `categorie_etablissement_sejour` (inputs) | `taxe_sejour.tarif_communal.*` | 1990-06-06 (1991 first annual exercise) |
 
 The commune-rate gap is explicit: no commune rate, no sample valeur locative
 and no reference commune is embedded. See
@@ -604,7 +627,8 @@ names the article it comes from.
 | Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
 | Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
-| Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
+| Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». Pre-2008: loi n° 37-89 (BO n° 4027 du 3 janvier 1990, p. 29–30), dahir n° 1-63-339 (BO n° 2670, p. 2019), loi n° 30-89 (BO n° 4023 du 6 décembre 1989, pp. 368, 372–374), dahir n° 1-61-442 (BO n° 2566 bis), LF 1976 n° 1-75-464 (BO n° 3295 bis, p. 1546) and dahir royal n° 370-65 (BO n° 2751, p. 926). The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
+| Indirect local taxes (taxe sur les débits de boissons, taxe de séjour) | Loi n° 47-06 arts. 64–76, BO n° 5584 du 6 décembre 2007, p. 1273-1274; loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1194–1197 (riads from 2021); pre-2008 loi n° 30-89 arts. 49–54 and 119–125, BO n° 4023 du 6 décembre 1989, pp. 369–370 and 374 (entry into force art. 211, pp. 378–379). The communal rate/tariff is a caller input clamped to the legal bounds; the 2007 taxe de séjour nightly-price cap uses `prix_nuitee_par_personne` |
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–358 (BO n° 5167 (8 décembre 2003)); SMIG/SMAG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
 | IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward) |
@@ -745,8 +769,19 @@ Stated plainly, because they determine what you may conclude from a simulation:
   caller, and its article 39 exclusions, article 41–42 exemptions and
   collection are not modelled. The permanent exemptions, the roll's issuance,
   penalties and reliefs, and the 2 %/5-year valuation revision are not
-  modelled either. Pre-2008 local taxes are tracked in #255. See
-  [`taxes-locales.md`](taxes-locales.md).
+  modelled either. Pre-2008 regimes are modelled from 1976 (patente rates),
+  1990 (taxe urbaine, taxe d'édilité, débits de boissons; taxe de séjour from
+  the 1991 exercise) and 1992 (pre-2008 TUB). Pre-2008 limitations:
+  the 2007 status of the Tanger half-reduction is a `point à vérifier` (and
+  applying it with the 75 % abatement remains a modelling choice because no
+  non-cumul text was found); the pre-2008 TUB retains fractional square metres
+  because the 1989 text has no rounding rule; patente 6th/7th-class minima,
+  the décime additionnel and the twelve centimes additionnels are unverified
+  `points à vérifier`; the drinking-establishment droit fixe at opening (loi
+  n° 30-89 art. 50-a/51-a), the regional 5–10 % surtax on the taxe d'édilité
+  and the TVA treatment of pre-2008 drinking-establishment receipts are not
+  modelled.
+  See [`taxes-locales.md`](taxes-locales.md).
 - **TVA before 2004 is not modelled.** The rate dataset starts on 1 January
   2004; before that date the rate lookup raises.
 - **No import or export VAT.** Domestic VAT is modelled; import/export
