@@ -166,13 +166,14 @@
   output:
     pension_regimes_base_annuelle: 192000
     pension_exoneree_annuelle: 0
-    abattement_pension_annuel: 127200  # 168 000 × 70 % + 24 000 × 40 %
-    pension_nette_imposable_annuelle: 64800
-    ir_brut: 2960  # 20 % × 64 800 − 10 000
-    reduction_ir_pensions_regimes_base: 1480  # 50 % × 2 960
-    retenue_pension_annuelle: 1480
-    impot_sur_le_revenu: 1480
-    pension_nette_annuelle: 190520
+    cotisations_pensions: 4800  # AMO RCAR : 2,5 % × 16 000 = 400 DH/mois (plafond) × 12
+    abattement_pension_annuel: 125280  # (192 000 − 4 800) : 168 000 × 70 % + 19 200 × 40 %
+    pension_nette_imposable_annuelle: 61920
+    ir_brut: 2384  # 20 % × 61 920 − 10 000
+    reduction_ir_pensions_regimes_base: 1192  # 50 % × 2 384
+    retenue_pension_annuelle: 1192
+    impot_sur_le_revenu: 1192
+    pension_nette_annuelle: 190808  # 192 000 − 1 192 (retenue d'IR seule)
 
 - name: Pension de groupe CIMR en 2025, pleinement imposable (hors réduction 50 %)
   period: 2025

@@ -274,14 +274,18 @@ salaire_annuel_moyen_regime_initial:
       value: 9000
 
 revalorisation:
-  description: Taux annuel de revalorisation du régime
+  description: Taux annuel de revalorisation de la pension RCAR (calculé par taux_revalorisation_annuel_rcar)
   documentation: |-
     Le taux est égal aux deux tiers du taux d'évolution du salaire annuel
     moyen du régime, plafonné par l'évolution de l'indice des prix à la
-    consommation, sans pouvoir être négatif (décret 2-20-935, article 35).
-    Il n'est pas appliqué par les formules : les séries annuelles du régime et
-    de l'IPC ne sont pas des données publiques du package, et le SAMCR fourni
-    par l'appelant est déjà revalorisé.
+    consommation, sans pouvoir être négatif (décret 2-20-935, article 35,
+    BO n° 7036 p. 2170 / PDF p. 60). Il est calculé par la variable
+    `taux_revalorisation_annuel_rcar` à partir des taux de croissance saisis
+    par l'appelant. Les séries officielles annuelles du régime et de l'IPC ne
+    sont pas des données publiques du package : le SAMCR fourni par l'appelant
+    est déjà revalorisé par défaut, et l'application optionnelle d'un taux
+    annuel au SAMCR ne remplace pas la correction complète d'une carrière
+    année par année.
   fraction_salaire:
     description: Fraction du taux d'évolution du salaire annuel moyen retenue (2/3)
     unit: /1
@@ -289,9 +293,10 @@ revalorisation:
       reference:
         2021-08-19:
           - title: >-
-              Décret n° 2-20-935 du 27 juillet 2021, articles 2 et 4,
-              BO n° 7036 du 4 novembre 2021, p. 2170 (en vigueur à la
-              publication de l'édition générale arabe BO n° 7014 du 19 août 2021)
+              Décret n° 2-20-935 du 27 juillet 2021, article 2 (nouvel
+              article 35, 2° du décret n° 2-77-551) et article 4, BO n° 7036 du
+              4 novembre 2021, p. 2170 (en vigueur à la publication de l'édition
+              générale arabe BO n° 7014 du 19 août 2021)
             href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=60
     values:
       2021-08-19:
@@ -303,9 +308,10 @@ revalorisation:
       reference:
         2021-08-19:
           - title: >-
-              Décret n° 2-20-935 du 27 juillet 2021, articles 2 et 4,
-              BO n° 7036 du 4 novembre 2021, p. 2170 (en vigueur à la
-              publication de l'édition générale arabe BO n° 7014 du 19 août 2021)
+              Décret n° 2-20-935 du 27 juillet 2021, article 2 (nouvel
+              article 35, 2° du décret n° 2-77-551) et article 4, BO n° 7036 du
+              4 novembre 2021, p. 2170 (en vigueur à la publication de l'édition
+              générale arabe BO n° 7014 du 19 août 2021)
             href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=60
     values:
       2021-08-19:

@@ -451,6 +451,11 @@ inputs.
   sanctions, administrative authorisation and compensatory rest are not
   modelled. Before January 2005 no cap is enforced (earlier regime: *point à
   vérifier*), and the excess is retained pro rata across bands.
+- **Seasonal family-allowance averages are explicit inputs.** The package
+  models SMAG and the agricultural CNSS family-allowance floor, but does not
+  reconstruct seasonal averages from payroll history: eligibility requires
+  explicit `travailleur_saisonnier_af` and average inputs
+  (`salaire_moyen_saisonnier_12_mois_af`, `salaire_moyen_saisonnier_6_mois_af`).
 - **Benefits in kind and allowances are inputs.** `avantages_en_nature` is the
   employer's real-value assessment (art. 58-I); `indemnite_frais_professionnels`
   must contain only the justified fraction. The package cannot verify either.

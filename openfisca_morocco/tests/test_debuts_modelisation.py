@@ -137,6 +137,14 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_PATENTE",
         "taxes_locales.patente.taux.tableau_a_hors_classe",
     ),
+    (
+        "DEBUT_REVALORISATION_CNSS_2002",
+        "prestations_sociales.retraites.cnss.revalorisation_2002",
+    ),
+    (
+        "DEBUT_REVALORISATION_CNSS_2020",
+        "prestations_sociales.retraites.cnss.revalorisation_2020",
+    ),
 ]
 
 # Modelling decisions: no parameter starts at that date. The completeness
@@ -148,6 +156,7 @@ SANS_PARAMETRE = {
     "DEBUT_IS_TAUX_PROPORTIONNELS_2022",
     "DEBUT_CESSATION_TEMPORAIRE_CM",
     "DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS",
+    "DEBUT_TAUX_REVALORISATION_RCAR",
 }
 
 # A period start compared with a number is a start guard that bypasses
