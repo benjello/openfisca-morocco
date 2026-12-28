@@ -117,6 +117,18 @@ DEBUT_CM_TAUX_REDUIT_RESULTAT_POSITIF = 2022
 """First year of the 0.40 % reduced CM rate for a positive current result
 (``impot_societes.cotisation_minimale.taux_reduit_resultat_positif``)."""
 
+DEBUT_CESSATION_TEMPORAIRE_CM = 2018
+"""First year of the temporary-cessation waiver of the CM minimum
+(art. 144-I-C-3° inserted by LF n° 68-17 pour 2018, applicable to exercises
+opened from 2018-01-01). No parameter starts in 2018: the minimum and rates
+continue their earlier leaves."""
+
+DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS = 2024
+"""First year of the art. 19-I-B final-paragraph carve-out for a 100,000,000 DH
+threshold crossing caused by art. 9-I-C-1° non-current disposal gains
+(LF n° 55-23 pour 2024, applicable from 2024-01-01). No parameter starts in
+2024: the threshold continues its 2023 leaf."""
+
 # --- Régimes professionnels et indépendants ---------------------------------
 
 DEBUT_REGIMES_PROFESSIONNELS = 2022
