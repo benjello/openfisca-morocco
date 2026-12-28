@@ -102,7 +102,7 @@ Tracked in #258.
 ## Parameters and dates
 
 Every parameter file is dated in `openfisca_morocco/data/parameter_vintage.json`.
-The CNSS rules start on 27 July 1972, the RCAR rules on 4 October 1977, the
+The CNSS pension rules start on 27 July 1972, the RCAR rules on 4 October 1977, the
 minimum pension in 1996 (raised in 2002), the RCAR revision on 27 July 2021 and
 the CNSS 2020 revalorisation with effect from 1 January 2020. Simulating a
 period before the first encoded date raises `ParameterNotFoundError` instead of

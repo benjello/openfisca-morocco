@@ -19,7 +19,9 @@ regimes from 2022, and rental, capital, property and foreign income from 2026
 (see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
-charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01), the contributory **allocations familiales (CNSS)** and
+charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01; the CNSS
+family-allowance contribution-rate parameter is dated from 1961-04-01), the
+contributory **allocations familiales (CNSS)** and
 **aide sociale directe (ASD)** for **monthly** periods, including the September
 school-return allowance and the placement and exceptional allowances. **TVA**
 is declared by an enterprise for **monthly** periods, with dated rates running
@@ -50,7 +52,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (family-allowance amounts and fixed wage condition), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1961-04-01 (CNSS family-allowance contribution-rate parameter only), 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (family-allowance amounts and fixed wage condition), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -626,7 +628,7 @@ names the article it comes from.
 | 2006 LAR Article 101 snapshot | `historical_2006_article101` in the same corpus dataset; the separate package artifact retains all 38 quotes, conditions, deduction flags, PDF and text hashes, source URLs, checked pages, and LAR Articles 212/213 citations. It remains a separate 2006 source and does not extend the Article 99 catalog. |
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
-| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
+| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-59-148 (art. 20, 85), Décrets 2-60-312, 1008-65, 2-72-543 and 2-78-623 (family-allowance rate history), Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
 | Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». Pre-2008: loi n° 37-89 (BO n° 4027 du 3 janvier 1990, p. 29–30), dahir n° 1-63-339 (BO n° 2670, p. 2019), loi n° 30-89 (BO n° 4023 du 6 décembre 1989, pp. 368, 372–374), dahir n° 1-61-442 (BO n° 2566 bis), LF 1976 n° 1-75-464 (BO n° 3295 bis, p. 1546) and dahir royal n° 370-65 (BO n° 2751, p. 926). The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
@@ -679,14 +681,21 @@ Stated plainly, because they determine what you may conclude from a simulation:
   capital, property and foreign income start in 2026; those categories raise
   before 2026. Tracked in #256.
 - **Historical payroll contributions start in 2002-04 (CNSS) and 2006-01
-  (AMO).** The employee and employer contribution chains need monthly
-  `salaire_brut` and compute from those dates. Before 2006-01 the AMO
-  parameters are absent, so the AMO-based chains raise; supply
-  `cotisations_sociales_obligatoires` explicitly if an annual deduction is
-  needed before AMO. The 6.40 % employer family-allowance rate is encoded from
-  2009-01-01 (7.50 % before) and the IPE rates from 2014-12-01 (0 % before).
-  Family-allowance amounts and the fixed pre-2008 wage condition are encoded
-  from 1979, including the 2008-07 schedule of Décret n° 2-08-358 (see below).
+  (AMO), except the family-allowance rate.** The employee and employer
+  contribution chains need monthly `salaire_brut` and compute from those
+  dates. Before 2006-01 the AMO parameters are absent, so the AMO-based chains
+  raise; supply `cotisations_sociales_obligatoires` explicitly if an annual
+  deduction is needed before AMO. The employer family-allowance rate parameter
+  is dated from 1961-04-01: 8 % (allocations familiales and maternity) with a
+  50 000-franc monthly ceiling from 1961-04-01 to 1965-12-31 (the ceiling and
+  the 9 % transitional rate of Décret n° 2-60-312 art. 3, abrogated by Décret
+  n° 2-62-221, are not modelled), 8 % uncapped (allocations familiales and
+  maternity) from 1966-01-01, 9.80 % from 1973-01-01, 10 % from 1979-01-01
+  (no intermediate text between 1979 and 2002 was verified), 7.50 % from
+  2002-04-01 and 6.40 % from 2009-01-01. The IPE rates start 2014-12-01 (0 %
+  before). Family-allowance amounts and the fixed pre-2008 wage condition are
+  encoded from 1979, including the 2008-07 schedule of Décret n° 2-08-358
+  (see below).
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
   when at least one `adults`-role member meets both the wage and affiliation
   conditions, and only for `children`-role members with a known birth date who
@@ -706,7 +715,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
   without a birth date defaults to 1970 and is excluded from the age-based
   bands; the disability branch can still apply. Dependent adults and disabled
   children must be placed in the `children` role. Tracked in #260.
-- **CNSS family-allowance history starts in 1979.** Amounts and the fixed
+- **CNSS family-allowance amount history starts in 1979.** Amounts and the fixed
   pre-2008 wage condition are encoded from 1979 (Décret n° 2-78-622 and later
   revisions) through the 2008-07 schedule of Décret n° 2-08-358 (200 DH for
   ranks 1–3, 36 DH for ranks 4–6); pre-1979 amounts, the reserve for 1961

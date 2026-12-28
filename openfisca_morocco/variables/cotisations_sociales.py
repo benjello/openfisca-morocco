@@ -2,6 +2,11 @@
 
 Pipeline encodé à partir des textes officiels (Bulletin officiel)
 et des textes législatifs et réglementaires suivants :
+- Dahir n° 1-59-148 du 31 décembre 1959 (BO n° 2465) et décrets n° 2-60-312
+  (BO n° 2495), n° 1008-65 (BO n° 2778), n° 2-72-543 (BO n° 3140) et n° 2-78-623
+  (BO n° 3469) : historique du taux patronal allocations familiales (1961-2001,
+  paramètres seuls ; plafond de 1961-1965 et taux transitoire de 9 % (1961-1962)
+  non modélisés)
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale
   (prestations familiales, court terme, long terme)
 - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988) fixant le plafond des rémunérations soumises
