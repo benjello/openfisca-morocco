@@ -52,7 +52,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (family-allowance amounts and fixed wage condition), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1963-11-29 (CNSS family-allowance amounts and fixed 80 DH wage condition, Décret n° 2-63-426, dated from publication; 24 DH from 1966-01-01), 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (CNSS family-allowance calculations and six-child cap), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -644,7 +644,7 @@ names the article it comes from.
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
 | Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
-| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
+| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41 ; article 40 modifié par la Loi n° 17-02, dahir n° 1-04-127, puis par la Loi n° 03-14, BO n° 6292 du 18 septembre 2014), Décret n° 2-72-541 art. 6 (âges) et art. 8 (rédaction du décret n° 2-82-667, BO n° 3670 du 2 mars 1983, dispense de salaire pour les pensionnés), Décrets n° 2-63-426 (16 DH et 80 DH en 1963), n° 1007-65 (24 DH au 1er janvier 1966), n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». Pre-2008: loi n° 37-89 (BO n° 4027 du 3 janvier 1990, p. 29–30), dahir n° 1-63-339 (BO n° 2670, p. 2019), loi n° 30-89 (BO n° 4023 du 6 décembre 1989, pp. 368, 372–374), dahir n° 1-61-442 (BO n° 2566 bis), LF 1976 n° 1-75-464 (BO n° 3295 bis, p. 1546) and dahir royal n° 370-65 (BO n° 2751, p. 926). The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Indirect local taxes (taxe sur les débits de boissons, taxe de séjour) | Loi n° 47-06 arts. 64–76, BO n° 5584 du 6 décembre 2007, p. 1273-1274; loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1194–1197 (riads from 2021); pre-2008 loi n° 30-89 arts. 49–54 and 119–125, BO n° 4023 du 6 décembre 1989, pp. 369–370 and 374 (entry into force art. 211, pp. 378–379). The communal rate/tariff is a caller input clamped to the legal bounds; the 2007 taxe de séjour nightly-price cap uses `prix_nuitee_par_personne` |
@@ -708,20 +708,26 @@ Stated plainly, because they determine what you may conclude from a simulation:
   `cotisations_sociales_obligatoires` explicitly if an annual deduction is
   needed before AMO. The 6.40 % employer family-allowance rate is encoded from
   2009-01-01 (7.50 % before) and the IPE rates from 2014-12-01 (0 % before).
-  Family-allowance amounts and the fixed pre-2008 wage condition are encoded
-  from 1979, including the 2008-07 schedule of Décret n° 2-08-358 (see below).
+  Family-allowance amounts and the fixed pre-2008 wage condition are
+  parameterised from 1963-11-29 through the 2008-07 schedule of Décret
+  n° 2-08-358 (see below); the allowance calculations and six-child cap start
+  in 1979.
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
-  when at least one `adults`-role member meets both the wage and affiliation
-  conditions, and only for `children`-role members with a known birth date who
-  are under 12; 12–20 and declared `enfant_scolarise_cnss` (or its subset
-  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared
-  `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
-  caller to date from before the applicable age limit) and without income
-  (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
-  art. 2 (monthly salary at least 60 % of the SMIG, or SMAG when
-  `secteur_agricole` is true) is modelled by `remplit_condition_salaire_af`
-  from `salaire_brut`; the seasonal agricultural averaging rule is not
-  modelled. The 108-day affiliation condition is exposed as the input
+  when at least one `adults`-role member meets both the wage/waiver and
+  affiliation conditions, and only for `children`-role members with a known
+  birth date who are under 12; 12–20 and declared `enfant_scolarise_cnss` (or
+  its subset `enfant_etudes_superieures_cnss`, a study variant); 12–17 and
+  declared `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`,
+  asserted by the caller to date from before the applicable age limit) and
+  without income (`enfant_handicape_sans_revenu_cnss`). The wage condition of
+  Décret n° 2-08-358 art. 2 (monthly salary at least 60 % of the SMIG, or
+  SMAG when `secteur_agricole` is true) is modelled by
+  `remplit_condition_salaire_af` from `salaire_brut`; it is waived from
+  1983-04-01 for a CNSS old-age or invalidity pensioner (Décret n° 2-72-541
+  art. 8 as rewritten by Décret n° 2-82-667) and from 2014-12-01 for an IPE
+  recipient (Dahir n° 1-72-184 art. 40 as rewritten by Loi n° 03-14). The
+  seasonal agricultural averaging rule, AT/MP annuities of at least 70 % and
+  survivors' beneficiaries are not modelled. The 108-day affiliation condition is exposed as the input
   `remplit_condition_108_jours_af` (true by default) because the model cannot
   infer it from its data. Moroccan residence, the under-12 “charge exclusive et
   effective” condition, the father-income condition of loi n° 07-92 art. 21 for
@@ -729,27 +735,39 @@ Stated plainly, because they determine what you may conclude from a simulation:
   without a birth date defaults to 1970 and is excluded from the age-based
   bands; the disability branch can still apply. Dependent adults and disabled
   children must be placed in the `children` role. Tracked in #260.
-- **CNSS family-allowance history starts in 1979.** Amounts and the fixed
-  pre-2008 wage condition are encoded from 1979 (Décret n° 2-78-622 and later
-  revisions) through the 2008-07 schedule of Décret n° 2-08-358 (200 DH for
-  ranks 1–3, 36 DH for ranks 4–6); pre-1979 amounts, the reserve for 1961
-  beneficiaries (Décret n° 2-78-622 art. 2 al. 2) and the older ceiling that
-  distinguished six declared and four undeclared children are not modelled. The 300 DH amount for ranks 1–3 applies
-  from 2019-07 under Décret n° 2-19-750. The six-child cap is applied from 1979,
-  the start of the modelled series; visual verification of BO n° 5266
-  (pp. 2057–2058) confirmed that Loi n° 17-02 (dahir n° 1-04-127 of 4 November
-  2004) only amended the double-payment prohibition clause in Dahir 1-72-184
-  art. 40, and that the six-child cap itself predates it in Dahir portant loi
-  n° 1-72-184 (BO n° 3121 of 23 August 1972). Tracked in #260.
+- **CNSS family-allowance values start in 1963; calculations start in 1979.**
+  Amounts and the fixed wage condition are parameterised from 1963-11-29:
+  16 DH per child and a minimum salary of 80 DH in the month under Décret
+  n° 2-63-426 (11 November 1963, art. 1 and 2, BO n° 2666 of 29 November 1963,
+  p. 1849); the decree fixes no effective date, so that date is a modelling
+  choice taken from publication. Décret royal n° 1007-65 (31 December 1965,
+  art. 1 and 2, BO n° 2778 of 26 January 1966, p. 112) raised the amount to
+  24 DH with effect from 1 January 1966. No amending text was identified
+  between 1966 and Décret n° 2-78-622 (36 DH and 80 DH from 1979-01-01);
+  later revisions continue through the 2008-07 schedule of Décret n° 2-08-358
+  (200 DH for ranks 1–3, 36 DH for ranks 4–6). The allowance formulas and the
+  six-child cap start in 1979, so `allocations_familiales` is not simulated
+  before 1979. The age rules pre-dating Décret n° 2-72-541, the reserve for
+  1961 beneficiaries (Décret n° 2-63-426 art. 2 al. 2, carried by Décret
+  n° 2-78-622 art. 2 al. 2) and the older ceiling that distinguished six
+  declared and four undeclared children are not modelled. The 300 DH amount
+  for ranks 1–3 applies from 2019-07 under Décret n° 2-19-750. Visual
+  verification of BO n° 5266 (pp. 2057–2058) confirmed that Loi n° 17-02
+  (dahir n° 1-04-127 of 4 November 2004) only amended the double-payment
+  prohibition clause in Dahir 1-72-184 art. 40, and that the six-child cap
+  itself predates it in Dahir portant loi n° 1-72-184 (BO n° 3121 of
+  23 August 1972). Tracked in #260.
 - **CNSS family-allowance amounts changed in 2023.** The 1st–3rd child
-  amount rose from 36 DH in 1979 to 54 DH in 1988, 80 DH in 1991, 100 DH in
-  July 1994, 150 DH in July 1996 and 200 DH in July 2008, then 300 DH from
-  2019-07 (Décret n° 2-19-750). The 4th–6th child amount stayed at 36 DH/month
-  from 1979 to 2022-12 and is 100 DH/month from 2023-01-01, following the
-  retroactive effect of Décret n° 2-23-715 (BO n° 7453). The maximum for six
-  children is therefore 216 DH/month in 1979, 270 in 1988, 348 in 1991, 408
-  from July 1994, 558 from July 1996, 708 from July 2008, 1,008 from July 2019
-  and 1,200 from 2023-01-01.
+  amount was 16 DH in 1963, 24 DH in 1966 and 36 DH in 1979; it rose to 54 DH
+  in 1988, 80 DH in 1991, 100 DH in July 1994, 150 DH in July 1996 and 200 DH
+  in July 2008, then 300 DH from 2019-07 (Décret n° 2-19-750). The 4th–6th
+  child amount was 16 DH in 1963, 24 DH in 1966 and 36 DH/month from 1979 to
+  2022-12, and is 100 DH/month from 2023-01-01, following the retroactive
+  effect of Décret n° 2-23-715 (BO n° 7453). For six children the parameter
+  values give 96 DH/month in 1963 and 144 DH/month in 1966 (not simulated
+  before 1979), then 216 DH/month in 1979, 270 in 1988, 348 in 1991, 408 from
+  July 1994, 558 from July 1996, 708 from July 2008, 1,008 from July 2019 and
+  1,200 from 2023-01-01.
 - **Professional-expense special categories are not modelled.** Every salaried
   person gets the general forfait rate (20 % from 2010 to 2022, 35 %/25 % from
   2023 to 2026, flat 45 % from 2027); the art. 59 B/C rates for casino staff,
