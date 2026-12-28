@@ -1,0 +1,882 @@
+# Impôt des patentes (dahir n° 1-61-442 du 22 rejeb 1381 / 30 décembre 1961),
+# régime applicable jusqu'au 31 décembre 2007 avant son abrogation par la loi
+# n° 47-06 (article 176-I, applicable au 1er janvier 2008 ; article 178-I
+# maintient les textes abrogés pour la période antérieure).
+#
+# Sources :
+# - dahir n° 1-61-442 portant réglementation de l'impôt des patentes,
+#   BO n° 2566 bis du 30 décembre 1961 ;
+# - article 5 (taux par tableau et classe) tel que modifié par le dahir portant
+#   loi de finances n° 1-75-464, article 2, BO n° 3295 bis du 29 décembre 1975,
+#   p. 1546, applicable au 1er janvier 1976 (article 5 de ce dahir) ;
+# - article 9 (droit minimum par classe et catégorie de commune) et article
+#   9 bis (droits inférieurs à 10 DH non mis en recouvrement) tels qu'insérés
+#   par le dahir royal n° 370-65, articles 8-II et 9, BO n° 2751 du 21 juillet
+#   1965, p. 926, applicables au 1er janvier 1964 (article 11) ;
+# - abrogation par la loi n° 47-06, BO n° 5584 du 6 décembre 2007, articles
+#   176-I, 177 et 178-I, p. 1288.
+#
+# Le tableau imprimé de l'article 9 (BO n° 2751, p. 926) omet les 6e et 7e
+# classes du tableau A, alors que le tableau antérieur du dahir n° 1-63-353
+# (BO n° 2670, p. 2020) les mentionnait. Aucun droit minimum imprimé pour la
+# 6e classe n'a été retrouvé dans le texte de 1965 : point à vérifier, aucun
+# plancher n'est encodé pour les 6e et 7e classes. Les personnes physiques
+# exerçant une profession de la 7e classe du tableau A sont exonérées (article
+# 10-II-3°, même source).
+#
+# Ne sont pas modélisés, faute de base chiffrée vérifiée dans le texte lu :
+# - le décime additionnel de la loi n° 22-97 (article 1, BO n° 4522 du
+#   2 octobre 1997, p. 902) : le texte dit « un décime additionnel » sans
+#   imprimer de pourcentage, point à vérifier ;
+# - les douze centimes additionnels ajoutés par la loi n° 45-95, article
+#   20-II (BO n° 4339 bis du 31 décembre 1995, p. 937), point à vérifier ;
+# - l'exonération de cinq ans de l'article 10 bis (loi n° 45-95, article
+#   20-III), faute d'horizon de début d'activité dans le modèle.
+#
+# La valeur locative professionnelle est une entrée de l'utilisateur
+# (valeur_locative_professionnelle), déterminée selon l'article 6 du dahir
+# n° 1-61-442 ; aucune valeur nationale n'est embarquée.
+
+description: Impôt des patentes (régime antérieur à 2008)
+documentation: |-
+  Taux proportionnels par tableau et classe de l'article 5 du dahir n° 1-61-442
+  (0,30 à 0,05 selon la classe) et droit minimum par établissement de
+  l'article 9 selon la classe et la taille de la commune ; droits inférieurs à
+  10 DH non recouvrés (article 9 bis). Les 6e et 7e classes n'ont pas de droit
+  minimum encodé (point à vérifier) ; les personnes physiques de la 7e classe
+  sont exonérées (article 10-II-3°).
+taux:
+  description: >-
+    Taux proportionnels de l'impôt des patentes par tableau et classe
+    (fraction de la valeur locative)
+  tableau_a_hors_classe:
+    description: Tableau A, hors classe (30 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau A, hors classe, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.30
+  tableau_a_1re_classe:
+    description: Tableau A, 1re classe (25 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau A, 1re classe, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.25
+  tableau_a_2e_3e_4e_classe:
+    description: Tableau A, 2e, 3e et 4e classes (15 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau A, 2e, 3e et 4e classes, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.15
+  tableau_a_5e_6e_classe:
+    description: Tableau A, 5e et 6e classes (10 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau A, 5e et 6e classes, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.10
+  tableau_a_7e_classe:
+    description: Tableau A, 7e classe (5 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau A, 7e classe, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.05
+  tableau_b_1re_classe:
+    description: Tableau B, 1re classe (20 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau B, 1re classe, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.20
+  tableau_b_2e_classe:
+    description: Tableau B, 2e classe (10 DH pour 100 DH de valeur locative)
+    unit: /1
+    metadata:
+      reference:
+        1976-01-01:
+          - title: >-
+              Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+              réglementation de l'impôt des patentes, article 5 tel que modifié par le
+              dahir portant loi de finances n° 1-75-464, article 2, BO n° 3295 bis du
+              29 décembre 1975, tableau B, 2e classe, p. 1546
+            href: https://www.sgg.gov.ma/BO/bo_fr/1975/bo_3295-bis_fr.pdf#page=2
+    values:
+      1976-01-01:
+        value: 0.10
+droit_minimum:
+  description: >-
+    Droit minimum annuel par établissement ou centre d'affaires autonome
+    (article 9), avant abrogation de 2008
+  tableau_a_hors_classe:
+    description: >-
+      Droit minimum — Tableau A, hors classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, hors classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, hors classe (commune urbaine de plus de 150 000 habitants :
+                750 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 750.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, hors classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, hors classe (commune urbaine de 50 000 à 150 000 habitants :
+                625 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 625.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, hors classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, hors classe (commune urbaine de 20 000 à 50 000 habitants :
+                500 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 500.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, hors classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, hors classe (commune urbaine de moins de 20 000 habitants :
+                375 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 375.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, hors classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, hors classe (commune rurale : 250 DH), p. 926, applicable au
+                1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 250.0
+  tableau_a_1re_classe:
+    description: >-
+      Droit minimum — Tableau A, 1re classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, 1re classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 1re classe (commune urbaine de plus de 150 000 habitants :
+                500 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 500.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, 1re classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 1re classe (commune urbaine de 50 000 à 150 000 habitants :
+                425 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 425.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, 1re classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 1re classe (commune urbaine de 20 000 à 50 000 habitants :
+                350 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 350.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, 1re classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 1re classe (commune urbaine de moins de 20 000 habitants :
+                275 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 275.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, 1re classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 1re classe (commune rurale : 200 DH), p. 926, applicable au
+                1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 200.0
+  tableau_a_2e_classe:
+    description: >-
+      Droit minimum — Tableau A, 2e classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, 2e classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 2e classe (commune urbaine de plus de 150 000 habitants : 250
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 250.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, 2e classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 2e classe (commune urbaine de 50 000 à 150 000 habitants :
+                200 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 200.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, 2e classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 2e classe (commune urbaine de 20 000 à 50 000 habitants : 150
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 150.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, 2e classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 2e classe (commune urbaine de moins de 20 000 habitants : 120
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 120.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, 2e classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 2e classe (commune rurale : 90 DH), p. 926, applicable au 1er
+                janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 90.0
+  tableau_a_3e_classe:
+    description: >-
+      Droit minimum — Tableau A, 3e classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, 3e classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 3e classe (commune urbaine de plus de 150 000 habitants : 180
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 180.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, 3e classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 3e classe (commune urbaine de 50 000 à 150 000 habitants :
+                150 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 150.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, 3e classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 3e classe (commune urbaine de 20 000 à 50 000 habitants : 120
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 120.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, 3e classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 3e classe (commune urbaine de moins de 20 000 habitants : 100
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 100.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, 3e classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 3e classe (commune rurale : 75 DH), p. 926, applicable au 1er
+                janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 75.0
+  tableau_a_4e_classe:
+    description: >-
+      Droit minimum — Tableau A, 4e classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, 4e classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 4e classe (commune urbaine de plus de 150 000 habitants : 120
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 120.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, 4e classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 4e classe (commune urbaine de 50 000 à 150 000 habitants :
+                100 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 100.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, 4e classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 4e classe (commune urbaine de 20 000 à 50 000 habitants : 80
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 80.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, 4e classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 4e classe (commune urbaine de moins de 20 000 habitants : 70
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 70.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, 4e classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 4e classe (commune rurale : 50 DH), p. 926, applicable au 1er
+                janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 50.0
+  tableau_a_5e_classe:
+    description: >-
+      Droit minimum — Tableau A, 5e classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau A, 5e classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 5e classe (commune urbaine de plus de 150 000 habitants : 60
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 60.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau A, 5e classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 5e classe (commune urbaine de 50 000 à 150 000 habitants : 50
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 50.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau A, 5e classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 5e classe (commune urbaine de 20 000 à 50 000 habitants : 40
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 40.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau A, 5e classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 5e classe (commune urbaine de moins de 20 000 habitants : 35
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 35.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau A, 5e classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau A, 5e classe (commune rurale : 25 DH), p. 926, applicable au 1er
+                janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 25.0
+  tableau_b_1re_classe:
+    description: >-
+      Droit minimum — Tableau B, 1re classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau B, 1re classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 1re classe (commune urbaine de plus de 150 000 habitants :
+                750 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 750.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau B, 1re classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 1re classe (commune urbaine de 50 000 à 150 000 habitants :
+                625 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 625.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau B, 1re classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 1re classe (commune urbaine de 20 000 à 50 000 habitants :
+                500 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 500.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau B, 1re classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 1re classe (commune urbaine de moins de 20 000 habitants :
+                425 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 425.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau B, 1re classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 1re classe (commune rurale : 350 DH), p. 926, applicable au
+                1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 350.0
+  tableau_b_2e_classe:
+    description: >-
+      Droit minimum — Tableau B, 2e classe
+    commune_urbaine_plus_150k:
+      description: >-
+        Droit minimum — Tableau B, 2e classe, commune urbaine de plus de 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 2e classe (commune urbaine de plus de 150 000 habitants : 500
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 500.0
+    commune_urbaine_50k_150k:
+      description: >-
+        Droit minimum — Tableau B, 2e classe, commune urbaine de 50 000 à 150 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 2e classe (commune urbaine de 50 000 à 150 000 habitants :
+                400 DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 400.0
+    commune_urbaine_20k_50k:
+      description: >-
+        Droit minimum — Tableau B, 2e classe, commune urbaine de 20 000 à 50 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 2e classe (commune urbaine de 20 000 à 50 000 habitants : 300
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 300.0
+    commune_urbaine_moins_20k:
+      description: >-
+        Droit minimum — Tableau B, 2e classe, commune urbaine de moins de 20 000 habitants
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 2e classe (commune urbaine de moins de 20 000 habitants : 200
+                DH), p. 926, applicable au 1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 200.0
+    commune_rurale:
+      description: >-
+        Droit minimum — Tableau B, 2e classe, commune rurale
+      unit: currency-MAD
+      metadata:
+        reference:
+          1964-01-01:
+            - title: >-
+                Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+                réglementation de l'impôt des patentes, article 9 tel qu'inséré par le
+                dahir royal n° 370-65, article 8-II, BO n° 2751 du 21 juillet 1965,
+                tableau B, 2e classe (commune rurale : 100 DH), p. 926, applicable au
+                1er janvier 1964 (article 11)
+              href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+      values:
+        1964-01-01:
+          value: 100.0
+seuil_non_recouvrement:
+  description: >-
+    Montant des droits en dessous duquel l'impôt des patentes n'est pas mis en
+    recouvrement
+  unit: currency-MAD
+  metadata:
+    reference:
+      1964-01-01:
+        - title: >-
+            Dahir n° 1-61-442 du 22 rejeb 1381 (30 décembre 1961) portant
+            réglementation de l'impôt des patentes, article 9 bis inséré par le
+            dahir royal n° 370-65, article 9, BO n° 2751 du 21 juillet 1965
+            (droits inférieurs à 10 DH non mis en recouvrement), p. 926,
+            applicable au 1er janvier 1964 (article 11)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1965/bo_2751_fr.pdf#page=4
+  values:
+    1964-01-01:
+      value: 10.0

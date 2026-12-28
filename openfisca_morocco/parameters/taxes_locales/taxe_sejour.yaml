@@ -1,11 +1,31 @@
 # Taxe de séjour (loi n° 47-06 relative à la fiscalité des collectivités
-# territoriales, articles 70 à 76).
+# territoriales, articles 70 à 76) et, avant 2008, loi n° 30-89, articles 119
+# à 125.
 #
 # Sources :
+# - loi n° 30-89 relative à la fiscalité des collectivités locales et de leurs
+#   groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989, articles
+#   6-II (pouvoir tarifaire local), 119 à 121 (catégories, taux maximums,
+#   plafond de 10 % du prix de la nuitée pour les catégories a) et b),
+#   exonération des enfants de moins de dix ans), p. 365 et 374 ; entrée en
+#   vigueur le 6 juin 1990, six mois après la publication (article 211-II) ;
 # - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
 #   articles 70 à 76, p. 1273-1274 ;
 # - loi n° 07-20, BO n° 7014 du 19 août 2021, articles 70, 71 et 73,
 #   p. 1194 et 1197, en vigueur le 1er janvier 2021 (article 6, p. 1199).
+#
+# Avant 2008, la loi n° 30-89 ne fixe que des taux maximums par personne et par
+# nuitée : luxe 30 DH ; hôtels 5 étoiles et clubs privés 25 DH ; hôtels
+# 4 étoiles et villages de vacances 7 DH ; hôtels 3 étoiles, résidences
+# touristiques et motels 5 DH ; hôtels 2 et 1 étoiles 3 DH. Aucun minimum
+# statutaire n'est fixé ; le tarif effectif relève de l'arrêté local pris après
+# délibération du conseil communal (article 6-II) et reste une entrée de
+# l'utilisateur. Pour les catégories luxe et 5 étoiles/clubs privés, le taux ne
+# peut excéder 10 % du prix de la nuitée par personne (article 120, deuxième
+# alinéa). Les enfants de moins de dix ans sont exonérés (article 121).
+# La taxe étant modélisée à l'année, l'exercice 1990 (entrée en vigueur en
+# cours d'année) renvoie zéro : le premier exercice modélisé est 1991 (choix de
+# modélisation).
 #
 # Depuis 2021 (loi n° 07-20), l'article 73 compte sept catégories : a) maisons
 # d'hôtes, centres et palais de congrès, hôtels de luxe ; b) [alinéa imprimé en
@@ -24,10 +44,14 @@
 description: Taxe de séjour
 documentation: |-
   Fourchettes légales du tarif communal par personne et par nuitée selon la
-  catégorie de l'établissement d'hébergement touristique (article 73).
-  Jusqu'en 2020, sont exonérés les hôtels non classés, pensions,
-  camping-caravanings, auberges de jeunesse et les enfants de moins de 12 ans ;
-  depuis 2021, seuls les enfants de moins de 12 ans (article 71).
+  catégorie de l'établissement d'hébergement touristique (article 73 de la loi
+  n° 47-06). Avant 2008, la loi n° 30-89, article 120, ne fixait que des taux
+  maximums (aucun minimum) ; les enfants de moins de dix ans étaient exonérés
+  (article 121) et le tarif des catégories luxe et 5 étoiles/clubs privés était
+  plafonné à 10 % du prix de la nuitée par personne. De 2008 à 2020, sont
+  exonérés les hôtels non classés, pensions, camping-caravanings, auberges de
+  jeunesse et les enfants de moins de 12 ans ; depuis 2021, seuls les enfants
+  de moins de 12 ans (article 71).
 
 tarif_communal:
   description: >-
@@ -39,6 +63,17 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 6-II (tarif fixé par arrêté local), p. 365
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=59
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements, BO n° 4023 du 6 décembre 1989, article 120
+                (taux maximums seulement ; aucun minimum statutaire), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -50,6 +85,8 @@ tarif_communal:
                 du 19 août 2021, article 73-a, p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 0.0
         2008-01-01:
           value: 15.0
     maximum:
@@ -57,6 +94,12 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 120-a (hôtels de luxe, maximum 30 DH), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -68,6 +111,8 @@ tarif_communal:
                 du 19 août 2021, article 73-a, p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 30.0
         2008-01-01:
           value: 30.0
   hotel_5_etoiles:
@@ -77,6 +122,17 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 6-II (tarif fixé par arrêté local), p. 365
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=59
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements, BO n° 4023 du 6 décembre 1989, article 120
+                (taux maximums seulement ; aucun minimum statutaire), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -88,6 +144,8 @@ tarif_communal:
                 du 19 août 2021, article 73-c (clubs hôteliers), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 0.0
         2008-01-01:
           value: 10.0
     maximum:
@@ -95,6 +153,13 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 120-b (hôtels 5 étoiles et clubs privés, maximum
+                25 DH), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -106,6 +171,8 @@ tarif_communal:
                 du 19 août 2021, article 73-c (clubs hôteliers), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 25.0
         2008-01-01:
           value: 25.0
   hotel_4_etoiles:
@@ -115,6 +182,17 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 6-II (tarif fixé par arrêté local), p. 365
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=59
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements, BO n° 4023 du 6 décembre 1989, article 120
+                (taux maximums seulement ; aucun minimum statutaire), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -126,6 +204,8 @@ tarif_communal:
                 du 19 août 2021, article 73-e (villages de vacances), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 0.0
         2008-01-01:
           value: 5.0
     maximum:
@@ -133,6 +213,13 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 120-c (hôtels 4 étoiles et villages de vacances,
+                maximum 7 DH), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -144,6 +231,8 @@ tarif_communal:
                 du 19 août 2021, article 73-e (villages de vacances), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 7.0
         2008-01-01:
           value: 10.0
   hotel_3_etoiles:
@@ -153,6 +242,17 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 6-II (tarif fixé par arrêté local), p. 365
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=59
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements, BO n° 4023 du 6 décembre 1989, article 120
+                (taux maximums seulement ; aucun minimum statutaire), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -164,6 +264,8 @@ tarif_communal:
                 du 19 août 2021, article 73-f (résidences touristiques), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 0.0
         2008-01-01:
           value: 3.0
     maximum:
@@ -171,6 +273,13 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 120-d (hôtels 3 étoiles, résidences touristiques et
+                motels, maximum 5 DH), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -182,6 +291,8 @@ tarif_communal:
                 du 19 août 2021, article 73-f (résidences touristiques), p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 5.0
         2008-01-01:
           value: 7.0
   hotel_1_2_etoiles:
@@ -193,6 +304,17 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 6-II (tarif fixé par arrêté local), p. 365
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=59
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements, BO n° 4023 du 6 décembre 1989, article 120
+                (taux maximums seulement ; aucun minimum statutaire), p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -204,6 +326,8 @@ tarif_communal:
                 du 19 août 2021, article 73-g, p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 0.0
         2008-01-01:
           value: 2.0
     maximum:
@@ -211,6 +335,13 @@ tarif_communal:
       unit: currency-MAD
       metadata:
         reference:
+          1990-06-06:
+            - title: >-
+                Loi n° 30-89 relative à la fiscalité des collectivités locales et
+                de leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre
+                1989, article 120-e (hôtels 2 étoiles et 1 étoile, maximum 3 DH),
+                p. 374
+              href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=68
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
@@ -222,6 +353,8 @@ tarif_communal:
                 du 19 août 2021, article 73-g, p. 1194
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
+        1990-06-06:
+          value: 3.0
         2008-01-01:
           value: 5.0
 

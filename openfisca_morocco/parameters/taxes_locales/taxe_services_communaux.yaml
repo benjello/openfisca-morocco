@@ -1,21 +1,40 @@
-# Taxe de services communaux (loi n° 47-06, articles 33 à 38).
+# Taxe de services communaux (loi n° 47-06, articles 33 à 38) et, avant 2008,
+# taxe d'édilité (loi n° 30-89, articles 26 à 29).
 #
-# Sources : loi n° 47-06 relative à la fiscalité des collectivités
-# territoriales, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195), articles
-# 35 (base) et 36 (taux), p. 1269.
+# Sources :
+# - loi n° 30-89 relative à la fiscalité des collectivités locales et de leurs
+#   groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989, articles
+#   26 (champ d'application), 27 (base, modifié par la loi n° 40-89, BO n° 4027
+#   du 3 janvier 1990, p. 33) et 28 (taux de 10 % et 6 %), p. 368 ;
+# - loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+#   BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195), articles 35 (base) et 36
+#   (taux de 10,5 % et 6,5 %), p. 1269.
 #
-# La base est la valeur locative servant au calcul de la taxe d'habitation ou
-# de la taxe professionnelle (article 35). L'abattement de 75 % de l'habitation
-# principale s'y applique aussi (brochure DGI « Taxe d'habitation et taxe de
-# services communaux »). Les taux sont nationaux : la commune ne fixe pas le
-# taux de cette taxe.
+# Avant 2008, la taxe d'édilité ne frappe que les immeubles, machines et
+# appareils situés dans le champ de la taxe urbaine et temporairement exonérés
+# de celle-ci (loi n° 30-89, article 26) ; pour les personnes physiques, la
+# base est la valeur locative retenue en matière de taxe urbaine (article 27),
+# soit la valeur locative après l'abattement de 75 % de l'habitation principale
+# prévu par la loi n° 37-89, article 12. Les taux sont alors de 10 % dans les
+# périmètres des communes urbaines et centres délimités et de 6 % dans les
+# zones périphériques (article 28). La taxe additionnelle régionale de 5 à 10 %
+# créée par la loi n° 47-96, article 68, n'est pas modélisée.
+#
+# Depuis 2008, la base est la valeur locative servant au calcul de la taxe
+# d'habitation ou de la taxe professionnelle (article 35 de la loi n° 47-06).
+# L'abattement de 75 % de l'habitation principale s'y applique aussi (brochure
+# DGI « Taxe d'habitation et taxe de services communaux »). Les taux sont
+# nationaux : la commune ne fixe pas le taux de cette taxe.
 
-description: Taxe de services communaux
+description: Taxe de services communaux (et taxe d'édilité avant 2008)
 documentation: |-
   Taux proportionnels appliqués à la même valeur locative que la taxe
   d'habitation, y compris pour les immeubles exonérés de celle-ci
-  (article 35) : 10,5 % dans les périmètres urbains, centres délimités et
-  stations, 6,5 % dans les zones périphériques des communes urbaines.
+  (article 35 de la loi n° 47-06) : 10,5 % dans les périmètres urbains,
+  centres délimités et stations, 6,5 % dans les zones périphériques des
+  communes urbaines. Avant 2008, la taxe d'édilité (loi n° 30-89, articles 26
+  à 28) s'applique aux seuls biens temporairement exonérés de taxe urbaine,
+  aux taux de 10 % et 6 %.
 
 taux_urbain:
   description: >-
@@ -24,12 +43,20 @@ taux_urbain:
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 30-89 relative à la fiscalité des collectivités locales et de
+            leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989,
+            article 28 (taxe d'édilité, taux de 10 %), p. 368
+          href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=62
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 36, p. 1269
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=15
   values:
+    1990-01-01:
+      value: 0.10
     2008-01-01:
       value: 0.105
 
@@ -38,11 +65,19 @@ taux_peripherie:
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 30-89 relative à la fiscalité des collectivités locales et de
+            leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989,
+            article 28 (taxe d'édilité, taux de 6 %), p. 368
+          href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=62
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 36, p. 1269
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=15
   values:
+    1990-01-01:
+      value: 0.06
     2008-01-01:
       value: 0.065

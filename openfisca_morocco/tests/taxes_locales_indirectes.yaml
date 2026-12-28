@@ -158,3 +158,196 @@
         taxe_sejour: 2000   # 100 x 20 DH
       riad_haut:
         taxe_sejour: 2500   # 100 x 25 DH (maximum légal)
+
+# Fiscalité locale antérieure à la loi n° 47-06 (applicable jusqu'au
+# 31 décembre 2007) et frontière 2007/2008.
+
+- name: Taxe sur les débits de boissons 2007 — taux de 1 % admis, sans minimum statutaire
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      cafe:
+        membres: [gerant]
+        recettes_boissons_hors_tva: {2007: 100000}
+        taux_communal_debits_boissons: {2007: 0.01}
+  output:
+    companies:
+      cafe:
+        # Loi n° 30-89, article 51-b : taux maximum de 10 %, aucun minimum.
+        taxe_debits_boissons: 1000
+
+- name: Taxe sur les débits de boissons 2008 — même taux de 1 % relevé au minimum de 2 %
+  period: 2008
+  input:
+    persons:
+      gerant: {}
+    companies:
+      cafe:
+        membres: [gerant]
+        recettes_boissons_hors_tva: {2008: 100000}
+        taux_communal_debits_boissons: {2008: 0.01}
+  output:
+    companies:
+      cafe:
+        taxe_debits_boissons: 2000
+
+- name: Taxe sur les débits de boissons 2007 — taux de 15 % plafonné à 10 %
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      bar:
+        membres: [gerant]
+        recettes_boissons_hors_tva: {2007: 100000}
+        taux_communal_debits_boissons: {2007: 0.15}
+  output:
+    companies:
+      bar:
+        taxe_debits_boissons: 10000
+
+- name: Taxe de séjour 2007 — enfants de moins de 10 ans exonérés, enfants de 10 à 11 ans imposés
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      luxe:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2007: luxe}
+        nuitees_totales: {2007: 100}
+        nuitees_enfants_moins_10_ans: {2007: 20}
+        nuitees_enfants_moins_12_ans: {2007: 50}
+        taux_communal_sejour: {2007: 25}
+  output:
+    companies:
+      luxe:
+        # 80 nuitées imposables (100 - 20) au tarif de 25 DH.
+        taxe_sejour: 2000
+
+- name: Taxe de séjour 2008 — enfants de moins de 12 ans exonérés
+  period: 2008
+  input:
+    persons:
+      gerant: {}
+    companies:
+      luxe:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2008: luxe}
+        nuitees_totales: {2008: 100}
+        nuitees_enfants_moins_10_ans: {2008: 20}
+        nuitees_enfants_moins_12_ans: {2008: 50}
+        taux_communal_sejour: {2008: 25}
+  output:
+    companies:
+      luxe:
+        # 50 nuitées imposables (100 - 50) au tarif de 25 DH.
+        taxe_sejour: 1250
+
+- name: Taxe de séjour 2007 — plafond de 10 % du prix de la nuitée par personne
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      luxe_plafonne:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2007: luxe}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 100}
+        prix_nuitee_par_personne: {2007: 100}
+      cinq_etoiles_sous_plafond:
+        categorie_etablissement_sejour: {2007: hotel_5_etoiles}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 40}
+        prix_nuitee_par_personne: {2007: 300}
+  output:
+    companies:
+      luxe_plafonne:
+        # Plafond de 10 % de 100 = 10 DH, inférieur au maximum de 30 DH.
+        taxe_sejour: 1000
+      cinq_etoiles_sous_plafond:
+        # 10 % de 300 = 30 DH, supérieur au maximum de 25 DH : 25 DH.
+        taxe_sejour: 2500
+
+- name: Taxe de séjour 2007 — taux maximums par catégorie
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      luxe:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2007: luxe}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 50}
+      cinq_etoiles:
+        categorie_etablissement_sejour: {2007: hotel_5_etoiles}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 50}
+      quatre_etoiles:
+        categorie_etablissement_sejour: {2007: hotel_4_etoiles}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 10}
+      trois_etoiles:
+        categorie_etablissement_sejour: {2007: hotel_3_etoiles}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 8}
+      une_deux_etoiles:
+        categorie_etablissement_sejour: {2007: hotel_1_2_etoiles}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 5}
+      motel:
+        categorie_etablissement_sejour: {2007: motel}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 8}
+  output:
+    companies:
+      luxe:
+        taxe_sejour: 3000
+      cinq_etoiles:
+        taxe_sejour: 2500
+      quatre_etoiles:
+        taxe_sejour: 700
+      trois_etoiles:
+        taxe_sejour: 500
+      une_deux_etoiles:
+        taxe_sejour: 300
+      motel:
+        # Avant 2008, les motels relèvent de la catégorie des hôtels
+        # 3 étoiles, maximum 5 DH (article 120-d de la loi n° 30-89).
+        taxe_sejour: 500
+
+- name: Taxe de séjour 2007 — motel sans minimum statutaire
+  period: 2007
+  input:
+    persons:
+      gerant: {}
+    companies:
+      motel:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2007: motel}
+        nuitees_totales: {2007: 100}
+        taux_communal_sejour: {2007: 1}
+  output:
+    companies:
+      motel:
+        taxe_sejour: 100
+
+- name: Taxe de séjour 2008 — motel rattaché aux hôtels 1-2 étoiles, minimum de 2 DH
+  period: 2008
+  input:
+    persons:
+      gerant: {}
+    companies:
+      motel:
+        membres: [gerant]
+        categorie_etablissement_sejour: {2008: motel}
+        nuitees_totales: {2008: 100}
+        taux_communal_sejour: {2008: 1}
+  output:
+    companies:
+      motel:
+        taxe_sejour: 200
