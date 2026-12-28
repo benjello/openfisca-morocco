@@ -30,6 +30,11 @@ from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import (
+    DEBUT_REVALORISATION_CNSS_2002,
+    DEBUT_REVALORISATION_CNSS_2020,
+    DEBUT_TAUX_REVALORISATION_RCAR,
+)
 from openfisca_morocco.entities import Person
 
 # Un an compte douze mois; les taux annuels RCAR sont ramenés au mois.
@@ -41,6 +46,8 @@ CNSS = [
     "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3",  # Décret 2-25-265
 ]
 RCAR = "https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf"  # RCAR régime général
+RCAR_REVALORISATION = "https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=60"  # Décret 2-20-935 art. 35
+RCAR_REFERENCES = [RCAR, RCAR_REVALORISATION]
 
 
 # ---------------------------------------------------------------------------
@@ -55,14 +62,16 @@ class salaire_moyen_reference_retraite(Variable):
     unit = "currency-MAD"
     label = (
         "Salaire mensuel moyen de référence de la pension CNSS (moyenne des "
-        "meilleures années, plafonnée à l'assiette de cotisation)"
+        "meilleures années, à fournir déjà plafonné par l'appelant)"
     )
     reference = CNSS
 
     # The average itself is reconstructed outside the package: the dahir
     # (articles 50 and 55) defines it as the total of the salaries subject to
     # contribution over the best 1 or 5 years (invalidity) or 3 or 5 years
-    # (old age), divided by 12, 36 or 60.
+    # (old age), divided by 12, 36 or 60. The caller supplies it already capped
+    # at the contribution ceiling: the encoded ceiling starts 2002-04-01 and is
+    # not clamped backwards (pre-2002 ceiling history is a point à vérifier).
 
 
 class duree_assurance_retraite(Variable):
@@ -151,6 +160,103 @@ class pension_reference_survivants(Variable):
     reference = CNSS
 
 
+class pension_cnss_servie_avant_2002(Variable):
+    """Pension CNSS d'invalidité ou de vieillesse déjà servie avant 2002-04-01.
+
+    Drapeau de statut historique : il indique que la pension était en service
+    avant le 1er avril 2002 (Décret n° 2-01-2847, art. 3) et non qu'elle est
+    liquidée pendant le mois simulé. Par défaut `False` : aucune majoration
+    n'est ajoutée à une pension nouvellement liquidée.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Pension CNSS servie avant le 1er avril 2002 (statut historique)"
+    reference = CNSS
+
+
+class pension_cnss_servie_avant_2020(Variable):
+    """Pension CNSS d'invalidité ou de vieillesse en vigueur avant 2020-01-01.
+
+    Drapeau de statut historique : il indique que la pension était en vigueur
+    avant le 1er janvier 2020 (Décret n° 2-22-910, art. 1er) et non qu'elle
+    est liquidée pendant le mois simulé. Par défaut `False` : aucune
+    revalorisation n'est ajoutée à une pension nouvellement liquidée.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Pension CNSS en vigueur avant le 1er janvier 2020 (statut historique)"
+    reference = CNSS
+
+
+class pension_reference_survivants_servie_avant_2002(Variable):
+    """Pension de référence des survivants servie avant le 1er avril 2002.
+
+    Drapeau de statut historique pour la pension du défunt servant de base à
+    la pension de survivants (Décret n° 2-01-2847, art. 2). Par défaut
+    `False`.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Pension de référence des survivants servie avant le 1er avril 2002 "
+        "(statut historique)"
+    )
+    reference = CNSS
+
+
+class pension_reference_survivants_servie_avant_2020(Variable):
+    """Pension de référence des survivants en vigueur avant le 1er janvier 2020.
+
+    Drapeau de statut historique pour la pension du défunt servant de base à
+    la pension de survivants (Décret n° 2-22-910, art. 1er). Par défaut
+    `False`.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Pension de référence des survivants en vigueur avant le 1er janvier "
+        "2020 (statut historique)"
+    )
+    reference = CNSS
+
+
+def _revaloriser_pension_cnss(montant, period, parameters, avant_2002, avant_2020):
+    """Apply the CNSS 2002 (+100 DH) and 2020 (+5 %, floor 100 DH) increases.
+
+    Only positive entitlements flagged as already in payment are uplifted; a
+    zero pension stays zero. Parameter access is guarded before each decree's
+    first effect date so old periods do not raise.
+    """
+    if (
+        period.start.year,
+        period.start.month,
+    ) < DEBUT_REVALORISATION_CNSS_2002:
+        return montant
+    cnss = parameters(period).prestations_sociales.retraites.cnss
+    base = where(
+        avant_2002 & (montant > 0),
+        montant + cnss.revalorisation_2002.montant_mensuel,
+        montant,
+    )
+    if period.start.year < DEBUT_REVALORISATION_CNSS_2020:
+        return base
+    parametres_2020 = cnss.revalorisation_2020
+    augmentation = max_(parametres_2020.taux * base, parametres_2020.minimum_mensuel)
+    return where(avant_2020 & (base > 0), base + augmentation, base)
+
+
 def _taux_cnss(jours, parametres):
     """Statutory rate: 50 % plus 1 % per 216-day period beyond 3 240 days."""
     tranches = floor(
@@ -187,7 +293,14 @@ class pension_vieillesse_cnss(Variable):
         eligible = (age >= parametres.age_legal) & (
             jours >= parametres.seuil_majoration_jours
         )
-        return _pension_cnss(salaire, _taux_cnss(jours, parametres), eligible)
+        pension = _pension_cnss(salaire, _taux_cnss(jours, parametres), eligible)
+        return _revaloriser_pension_cnss(
+            pension,
+            period,
+            parameters,
+            person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2020", period),
+        )
 
     def formula_1996_01_01(person, period, parameters):
         """From 1996-01-01: statutory minimum (loi n° 18-96, décret 2-96-318)."""
@@ -199,7 +312,16 @@ class pension_vieillesse_cnss(Variable):
         eligible = (age >= parametres.age_legal) & (
             jours >= parametres.seuil_majoration_jours
         )
-        return _pension_cnss(salaire, _taux_cnss(jours, parametres), eligible, minimum)
+        pension = _pension_cnss(
+            salaire, _taux_cnss(jours, parametres), eligible, minimum
+        )
+        return _revaloriser_pension_cnss(
+            pension,
+            period,
+            parameters,
+            person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2020", period),
+        )
 
     def formula_2023_01_01(person, period, parameters):
         """Loi n° 02-24 (BO 7383) et Décret n° 2-25-265 (BO 7399).
@@ -255,7 +377,14 @@ class pension_vieillesse_cnss(Variable):
             default=0.0,
         )
         pension = max_(salaire * taux, minimum)
-        return where(eligible, pension, 0.0)
+        pension = where(eligible, pension, 0.0)
+        return _revaloriser_pension_cnss(
+            pension,
+            period,
+            parameters,
+            person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2020", period),
+        )
 
 
 class pension_invalidite_cnss(Variable):
@@ -302,7 +431,14 @@ def _formule_invalidite_cnss(person, period, parameters, minimum=None):
         parametres.majoration_tierce_personne,
         0.0,
     )
-    return _pension_cnss(salaire, taux, eligible, minimum)
+    pension = _pension_cnss(salaire, taux, eligible, minimum)
+    return _revaloriser_pension_cnss(
+        pension,
+        period,
+        parameters,
+        person("pension_cnss_servie_avant_2002", period),
+        person("pension_cnss_servie_avant_2020", period),
+    )
 
 
 class pension_survivants_cnss(Variable):
@@ -325,12 +461,16 @@ class pension_survivants_cnss(Variable):
         )
         # Article 61: the total may not exceed the deceased's pension; each
         # category is reduced proportionally when the shares exceed 100 %.
-        reduction = where(parts > 1, 1 / max_(parts, 1), 1.0)
-        return (
-            max_(person("pension_reference_survivants", period), 0.0)
-            * parts
-            * reduction
+        reference = max_(person("pension_reference_survivants", period), 0.0)
+        reference = _revaloriser_pension_cnss(
+            reference,
+            period,
+            parameters,
+            person("pension_reference_survivants_servie_avant_2002", period),
+            person("pension_reference_survivants_servie_avant_2020", period),
         )
+        reduction = where(parts > 1, 1 / max_(parts, 1), 1.0)
+        return reference * parts * reduction
 
 
 # ---------------------------------------------------------------------------
@@ -389,6 +529,73 @@ class age_liquidation_rcar(Variable):
     reference = RCAR
 
 
+class croissance_salaire_annuel_moyen_regime_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0.0
+    unit = "/1"
+    label = (
+        "Taux de croissance du salaire annuel moyen du régime RCAR pour "
+        "l'année (saisi par l'appelant)"
+    )
+    reference = RCAR_REFERENCES
+
+
+class inflation_annuelle_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0.0
+    unit = "/1"
+    label = (
+        "Taux d'évolution annuel de l'indice des prix à la consommation "
+        "(saisi par l'appelant)"
+    )
+    reference = RCAR_REFERENCES
+
+
+class appliquer_revalorisation_annuelle_samcr_rcar(Variable):
+    """Option explicite d'application du taux annuel de revalorisation au SAMCR.
+
+    À n'activer que si le SAMCR fourni n'est pas déjà revalorisé pour l'année
+    considérée ; ne pas cumuler avec un SAMCR revalorisé en externe. Le taux
+    s'applique une seule année et ne remplace pas la correction complète d'une
+    carrière année par année.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Appliquer le taux annuel de revalorisation RCAR au SAMCR fourni pour l'année"
+    )
+    reference = RCAR_REFERENCES
+
+
+class taux_revalorisation_annuel_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "/1"
+    label = "Taux annuel de revalorisation du régime général du RCAR"
+    reference = RCAR_REFERENCES
+
+    def formula(person, period, parameters):
+        croissance = person("croissance_salaire_annuel_moyen_regime_rcar", period)
+        inflation = person("inflation_annuelle_rcar", period)
+        # Le paramètre rcar.revalorisation commence le 2021-08-19 ; l'application
+        # au millésime partiel 2021 est un point à vérifier, on retient 2022.
+        if period.start.year < DEBUT_TAUX_REVALORISATION_RCAR:
+            return person.filled_array(0.0)
+        parametres = parameters(
+            period
+        ).prestations_sociales.retraites.rcar.revalorisation
+        taux = min_(parametres.fraction_salaire * croissance, inflation)
+        return max_(parametres.plancher, taux)
+
+
 class pension_retraite_rcar(Variable):
     value_type = float
     entity = Person
@@ -401,6 +608,17 @@ class pension_retraite_rcar(Variable):
         parametres = parameters(period).prestations_sociales.retraites.rcar
         samcr = max_(
             person("salaire_annuel_moyen_carriere_rcar", period.start.year), 0.0
+        )
+        appliquer = person(
+            "appliquer_revalorisation_annuelle_samcr_rcar", period.start.year
+        )
+        taux_revalorisation = person(
+            "taux_revalorisation_annuel_rcar", period.start.year
+        )
+        samcr = where(
+            appliquer,
+            samcr * (1 + taux_revalorisation),
+            samcr,
         )
         # Dahir 1-77-216 art. 17 & Décret 2-77-551 arts. 28 et 35 (mod. Décret
         # 2-20-935 arts. 35 et 36) : le SAMCR est plafonné au salaire annuel

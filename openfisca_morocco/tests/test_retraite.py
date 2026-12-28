@@ -504,3 +504,311 @@ def test_cnss_and_rcar_effective_date_boundaries():
     with pytest.raises(ParameterNotFoundError):
         _ = rcar("1978-05-16").taux_capitalisation_pecule
     assert rcar("1978-05-17").taux_capitalisation_pecule == pytest.approx(0.0475)
+
+
+# ---------------------------------------------------------------------------
+# Revalorisation CNSS 2002 / 2020 and RCAR annual rate (#258)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("salaire", "jours", "expected"),
+    [
+        (2000, 3240, 1100),  # base 1 000 DH + plancher 100 DH (5 % = 50 DH)
+        (6000, 3240, 3150),  # base 3 000 DH + 5 % (150 DH)
+        (6000, 14400, 4410),  # base 4 200 DH (70 %) + 5 %
+    ],
+)
+def test_cnss_revalorisation_2020_percentage_and_floor(salaire, jours, expected):
+    simulation = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", jours),
+        salaire_moyen_reference_retraite=("month", salaire),
+        pension_cnss_servie_avant_2020=("month", True),
+    )
+    assert _value(simulation, "pension_vieillesse_cnss") == pytest.approx(expected)
+
+
+def test_cnss_revalorisation_2020_date_boundary_and_default_flag():
+    base = {
+        "birth": _birth(60, period="2019-12"),
+        "duree_assurance_retraite": ("year", 3240),
+        "salaire_moyen_reference_retraite": ("month", 3000),
+        "pension_cnss_servie_avant_2020": ("month", True),
+    }
+    before = _person(period="2019-12", **base)
+    after = _person(
+        period="2020-01",
+        birth=_birth(60, period="2020-01"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 3000),
+        pension_cnss_servie_avant_2020=("month", True),
+    )
+    default_flag = _person(
+        period="2020-01",
+        birth=_birth(60, period="2020-01"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 3000),
+    )
+    assert _value(before, "pension_vieillesse_cnss", period="2019-12") == pytest.approx(
+        1500
+    )
+    assert _value(after, "pension_vieillesse_cnss", period="2020-01") == pytest.approx(
+        1600
+    )
+    assert _value(
+        default_flag, "pension_vieillesse_cnss", period="2020-01"
+    ) == pytest.approx(1500)
+
+
+def test_cnss_revalorisation_2002_and_2020_are_chained():
+    simulation = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 3000),
+        pension_cnss_servie_avant_2002=("month", True),
+        pension_cnss_servie_avant_2020=("month", True),
+    )
+    # 1 500 + 100 = 1 600 ; + max(5 % × 1 600, 100) = 1 700.
+    assert _value(simulation, "pension_vieillesse_cnss") == pytest.approx(1700)
+
+
+def test_cnss_revalorisation_does_not_uplift_a_zero_entitlement():
+    simulation = _person(
+        birth=_birth(59),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 3000),
+        pension_cnss_servie_avant_2002=("month", True),
+        pension_cnss_servie_avant_2020=("month", True),
+    )
+    survivor = _person(
+        pension_reference_survivants=("month", 0),
+        nombre_conjoints_survivants=("month", 1),
+        pension_reference_survivants_servie_avant_2002=("month", True),
+        pension_reference_survivants_servie_avant_2020=("month", True),
+    )
+    assert _value(simulation, "pension_vieillesse_cnss") == 0
+    assert _value(survivor, "pension_survivants_cnss") == 0
+
+
+def test_cnss_invalidite_third_person_uplift_applies_after_majoration():
+    simulation = _person(
+        period="2002-07",
+        birth=_birth(40, period="2002-07"),
+        invalidite_reconnue=("month", True),
+        duree_assurance_retraite=("year", 1080),
+        jours_assurance_douze_mois_invalidite=("year", 108),
+        assistance_tierce_personne=("month", True),
+        salaire_moyen_reference_retraite=("month", 2000),
+        pension_cnss_servie_avant_2002=("month", True),
+    )
+    # Base 2 000 × (50 % + 10 %) = 1 200, puis +100 = 1 300.
+    assert _value(simulation, "pension_invalidite_cnss", period="2002-07") == (
+        pytest.approx(1300)
+    )
+
+
+def test_cnss_2023_proportional_tier_still_applies_with_revalorisation():
+    proportional = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", 1320),
+        salaire_moyen_reference_retraite=("month", 4000),
+        pension_cnss_servie_avant_2002=("month", True),
+    )
+    minimum = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", 1320),
+        salaire_moyen_reference_retraite=("month", 100),
+        pension_cnss_servie_avant_2002=("month", True),
+        pension_cnss_servie_avant_2020=("month", True),
+    )
+    # 4 000 × 0,2037 = 814,80 ; +100 = 914,80.
+    assert _value(proportional, "pension_vieillesse_cnss") == pytest.approx(914.80)
+    # Base au minimum de 600 DH (tranche 1 320–1 704 jours) : +100 puis
+    # +max(5 % × 700, 100) = 800.
+    assert _value(minimum, "pension_vieillesse_cnss") == pytest.approx(800)
+
+
+def test_cnss_survivants_revalorisation_applies_before_shares():
+    before_shares = _person(
+        pension_reference_survivants=("month", 3000),
+        nombre_conjoints_survivants=("month", 1),
+        nombre_orphelins_pere_ou_mere=("month", 1),
+        pension_reference_survivants_servie_avant_2002=("month", True),
+        pension_reference_survivants_servie_avant_2020=("month", True),
+    )
+    capped = _person(
+        pension_reference_survivants=("month", 3000),
+        nombre_conjoints_survivants=("month", 1),
+        nombre_orphelins_pere_et_mere=("month", 1),
+        nombre_orphelins_pere_ou_mere=("month", 1),
+        pension_reference_survivants_servie_avant_2002=("month", True),
+        pension_reference_survivants_servie_avant_2020=("month", True),
+    )
+    # Référence 3 000 -> +100 -> 3 100 -> +5 % (155) = 3 255.
+    # Parts 0,75 : 3 255 × 0,75 = 2 441,25 (et non 2 467,50 si on revalorisait
+    # après répartition).
+    assert _value(before_shares, "pension_survivants_cnss") == pytest.approx(2441.25)
+    # Parts 125 % ramenées à 100 % : la pension de référence revalorisée.
+    assert _value(capped, "pension_survivants_cnss") == pytest.approx(3255)
+
+
+def test_revalorisation_2002_parameter_and_2020_unchanged():
+    cnss = SYSTEM.parameters.prestations_sociales.retraites.cnss
+    assert cnss("2001-07-01").revalorisation_2002.montant_mensuel == 100
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("2001-06-30").revalorisation_2002.montant_mensuel
+    revalorisation_2020 = cnss("2020-01-01").revalorisation_2020
+    assert revalorisation_2020.taux == pytest.approx(0.05)
+    assert revalorisation_2020.minimum_mensuel == 100
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("2019-12-31").revalorisation_2020.taux
+
+
+def test_cnss_old_age_revalorisation_2002_boundaries_and_default():
+    def simulation_at(period, flag):
+        return _person(
+            period=period,
+            birth=_birth(60, period=period),
+            duree_assurance_retraite=("year", 3240),
+            salaire_moyen_reference_retraite=("month", 3000),
+            pension_cnss_servie_avant_2002=("month", flag),
+        )
+
+    assert _value(
+        simulation_at("2001-06", True), "pension_vieillesse_cnss", period="2001-06"
+    ) == pytest.approx(1500)
+    assert _value(
+        simulation_at("2001-07", True), "pension_vieillesse_cnss", period="2001-07"
+    ) == pytest.approx(1600)
+    assert _value(
+        simulation_at("2002-03", True), "pension_vieillesse_cnss", period="2002-03"
+    ) == pytest.approx(1600)
+    # Statut historique : la pension servie avant avril 2002 reste majorée.
+    assert _value(
+        simulation_at("2002-04", True), "pension_vieillesse_cnss", period="2002-04"
+    ) == pytest.approx(1600)
+    # Une pension nouvellement liquidée en 2002-04 (drapeau faux) reste à 1 500.
+    assert _value(
+        simulation_at("2002-04", False), "pension_vieillesse_cnss", period="2002-04"
+    ) == pytest.approx(1500)
+    assert _value(
+        simulation_at("2026-01", True), "pension_vieillesse_cnss", period="2026-01"
+    ) == pytest.approx(1600)
+
+
+def test_rcar_taux_revalorisation_annuel_formula_and_guards():
+    def rate(growth, inflation, period="2026"):
+        simulation = _person(
+            period=f"{period}-01",
+            croissance_salaire_annuel_moyen_regime_rcar=("year", growth),
+            inflation_annuelle_rcar=("year", inflation),
+        )
+        return float(simulation.calculate("taux_revalorisation_annuel_rcar", period)[0])
+
+    assert rate(0.03, 0.02) == pytest.approx(0.02)
+    assert rate(0.06, 0.02) == pytest.approx(0.02)
+    assert rate(0.015, 0.02) == pytest.approx(0.01)
+    assert rate(-0.03, 0.02) == pytest.approx(0.0)
+    assert rate(0.03, -0.01) == pytest.approx(0.0)
+    assert rate(0.0, 0.0) == pytest.approx(0.0)
+    # Avant 2022 : 0 sans accès au paramètre (point à vérifier sur 2021).
+    assert rate(0.03, 0.02, period="2021") == pytest.approx(0.0)
+
+
+def test_rcar_revalorisation_opt_in_applies_before_plafond():
+    with_flag = _person(
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+        appliquer_revalorisation_annuelle_samcr_rcar=("year", True),
+        croissance_salaire_annuel_moyen_regime_rcar=("year", 0.03),
+        inflation_annuelle_rcar=("year", 0.02),
+    )
+    without_flag = _person(
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+        croissance_salaire_annuel_moyen_regime_rcar=("year", 0.03),
+        inflation_annuelle_rcar=("year", 0.02),
+    )
+    capped = _person(
+        period="2025-01",
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 400000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+        appliquer_revalorisation_annuelle_samcr_rcar=("year", True),
+        croissance_salaire_annuel_moyen_regime_rcar=("year", 0.03),
+        inflation_annuelle_rcar=("year", 0.02),
+    )
+    negative_rate = _person(
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+        appliquer_revalorisation_annuelle_samcr_rcar=("year", True),
+        croissance_salaire_annuel_moyen_regime_rcar=("year", -0.03),
+        inflation_annuelle_rcar=("year", 0.02),
+    )
+    assert _value(with_flag, "pension_retraite_rcar") == pytest.approx(6120)
+    assert _value(without_flag, "pension_retraite_rcar") == pytest.approx(6000)
+    # 400 000 × 1,02 = 408 000, plafonné à 257 328 en 2025.
+    assert _value(capped, "pension_retraite_rcar", period="2025-01") == pytest.approx(
+        12866.40
+    )
+    # Taux négatif ramené à 0 par le plancher.
+    assert _value(negative_rate, "pension_retraite_rcar") == pytest.approx(6000)
+
+
+def test_cnss_and_rcar_revalorisation_are_vectorized():
+    cnss_situation = {
+        "persons": {
+            "sans_drapeau": {
+                "birth": {"2026-01": "1966-01-01"},
+                "duree_assurance_retraite": {"2026": 3240},
+                "salaire_moyen_reference_retraite": {"2026-01": 3000},
+            },
+            "avant_2002": {
+                "birth": {"2026-01": "1966-01-01"},
+                "duree_assurance_retraite": {"2026": 3240},
+                "salaire_moyen_reference_retraite": {"2026-01": 3000},
+                "pension_cnss_servie_avant_2002": {"2026-01": True},
+            },
+            "avant_2020": {
+                "birth": {"2026-01": "1966-01-01"},
+                "duree_assurance_retraite": {"2026": 3240},
+                "salaire_moyen_reference_retraite": {"2026-01": 3000},
+                "pension_cnss_servie_avant_2002": {"2026-01": True},
+                "pension_cnss_servie_avant_2020": {"2026-01": True},
+            },
+        }
+    }
+    cnss_simulation = SimulationBuilder().build_from_dict(SYSTEM, cnss_situation)
+    cnss_values = cnss_simulation.calculate("pension_vieillesse_cnss", "2026-01")
+    assert sorted(cnss_values.tolist()) == pytest.approx([1500, 1600, 1700])
+
+    rcar_situation = {
+        "persons": {
+            "sans_drapeau": {
+                "type_liquidation_rcar": {"2026": "normale"},
+                "salaire_annuel_moyen_carriere_rcar": {"2026": 120000},
+                "annees_services_valables_rcar": {"2026": 30},
+                "age_liquidation_rcar": {"2026": 60},
+            },
+            "avec_drapeau": {
+                "type_liquidation_rcar": {"2026": "normale"},
+                "salaire_annuel_moyen_carriere_rcar": {"2026": 120000},
+                "annees_services_valables_rcar": {"2026": 30},
+                "age_liquidation_rcar": {"2026": 60},
+                "appliquer_revalorisation_annuelle_samcr_rcar": {"2026": True},
+                "croissance_salaire_annuel_moyen_regime_rcar": {"2026": 0.03},
+                "inflation_annuelle_rcar": {"2026": 0.02},
+            },
+        }
+    }
+    rcar_simulation = SimulationBuilder().build_from_dict(SYSTEM, rcar_situation)
+    rcar_values = rcar_simulation.calculate("pension_retraite_rcar", "2026-01")
+    assert sorted(rcar_values.tolist()) == pytest.approx([6000, 6120])
