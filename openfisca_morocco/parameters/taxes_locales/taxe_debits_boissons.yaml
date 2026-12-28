@@ -1,31 +1,59 @@
 # Taxe sur les débits de boissons (loi n° 47-06 relative à la fiscalité des
-# collectivités territoriales, articles 64 à 69).
+# collectivités territoriales, articles 64 à 69) et, avant 2008, loi n° 30-89,
+# articles 49 à 54.
 #
 # Sources :
-# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
-#   articles 64 à 69, p. 1273.
+# - loi n° 30-89 relative à la fiscalité des collectivités locales et de leurs
+#   groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989, articles 49
+#   à 51 (droit annuel d'exploitation proportionnel aux recettes brutes de
+#   toute nature ; taux maximum de 10 % ; aucun taux minimum), p. 369-370 ;
+#   entrée en vigueur le 1er janvier 1990 (article 211-III) ;
+# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195), articles
+#   64 à 69 (fourchette de 2 % à 10 % des recettes hors TVA), p. 1273.
 #
 # Le taux effectif est fixé par délibération du conseil communal dans la
-# fourchette légale (2 % à 10 %) et fourni par l'utilisateur
-# (taux_communal_debits_boissons).
+# fourchette légale et fourni par l'utilisateur
+# (taux_communal_debits_boissons). Avant 2008, la loi ne fixe qu'un taux
+# maximum : le taux minimum statutaire est nul.
+#
+# Points à vérifier (non modélisés) :
+# - en 2007, la loi parle de « recettes brutes de toute nature » sans préciser
+#   si la TVA en est exclue (la mention expresse « hors TVA » n'apparaît qu'en
+#   2008, article 65) ;
+# - le droit fixe exigible à l'ouverture de l'établissement (article 50-a et
+#   51-a de la loi n° 30-89) n'est pas modélisé, faute de barème chiffré dans
+#   la loi elle-même.
 
 description: Taxe sur les débits de boissons
 documentation: |-
-  Fourchette légale du taux communal applicable aux recettes brutes hors TVA
-  des exploitants de cafés, bars, salons de thé et tout débitant de boissons
-  à consommer sur place (article 66).
+  Fourchette légale du taux communal applicable aux recettes des exploitants de
+  cafés, bars, salons de thé et tout débitant de boissons à consommer sur
+  place : 2 % à 10 % des recettes hors TVA depuis 2008 (loi n° 47-06,
+  article 66) ; avant 2008, taux maximum de 10 % des recettes brutes de toute
+  nature et aucun taux minimum (loi n° 30-89, article 51-b).
 
 taux_minimum:
-  description: Taux communal minimum de la taxe sur les débits de boissons
+  description: >-
+    Taux communal minimum de la taxe sur les débits de boissons (aucun minimum
+    statutaire avant 2008 ; 2 % à compter de 2008)
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 30-89 relative à la fiscalité des collectivités locales et de
+            leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989,
+            article 51-b (taux maximum de 10 % seulement, aucun taux minimum
+            fixé par la loi), p. 370
+          href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=64
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 66, p. 1273
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=19
   values:
+    1990-01-01:
+      value: 0.0
     2008-01-01:
       value: 0.02
 
@@ -34,11 +62,20 @@ taux_maximum:
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 30-89 relative à la fiscalité des collectivités locales et de
+            leurs groupements (dahir n° 1-89-187), BO n° 4023 du 6 décembre 1989,
+            article 51-b (taux maximum de 10 % des recettes brutes annuelles),
+            p. 370
+          href: https://www.sgg.gov.ma/BO/bo_fr/1989/bo_4023_fr.pdf#page=64
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 66, p. 1273
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=19
   values:
+    1990-01-01:
+      value: 0.10
     2008-01-01:
       value: 0.10
