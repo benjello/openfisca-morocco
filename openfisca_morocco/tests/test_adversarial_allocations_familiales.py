@@ -6,12 +6,14 @@ Exhaustively verifies:
 3. Float/non-integer values and type coercions.
 4. Household topology edge cases (child-only households, multi-adult/blended families, single adults).
 5. Large vector populations (hundreds of households) benchmarking performance and vectorization.
-6. Temporal boundaries (periods before 1979 raising ParameterNotFoundError for amounts, cap and fixed wage condition; periods before 2008-07-01 for the 60 % share; exact boundaries, future dates, and annual periodicity).
+6. Temporal boundaries (periods before 1963-11-29 raising ParameterNotFoundError for amounts and fixed wage condition; periods before 1979 for the cap and allowance formula; periods before 2008-07-01 for the 60 % share; exact boundaries, future dates, and annual periodicity).
 7. Interoperability with Person variables (cotisations_sociales CNSS/AMO and impot_sur_le_revenu).
 
 Legal references:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
+- Décret n° 2-63-426 (16 DH et condition de salaire de 80 DH) et décret royal
+  n° 1007-65 (24 DH au 1er janvier 1966)
 - Décrets n° 2-78-622 (barème et condition de salaire fixes à partir de 1979),
   n° 2-79-691 modifié (dont 2-87-745, 2-91-51, 2-94-529, 2-96-808 et 2-01-2722)
 - Décret n° 2-08-358, article 2 (salaire mensuel au moins égal à 60 % du SMIG/SMAG),
@@ -415,13 +417,29 @@ def test_large_vector_override_population():
 
 
 def test_temporal_boundary_prior_to_decree():
-    """Amounts, fixed wage condition and cap start in 1979 (Décret 2-78-622);
-    the 60 % of SMIG/SMAG rule starts with Décret 2-08-358 (2008-07-01). Before
-    1979 the simulation raises ParameterNotFoundError; in 2008-06 it uses 500 DH."""
+    """Amounts and the fixed wage condition start with Décret 2-63-426
+    (1963-11-29: 16 DH and 80 DH, then 24 DH from 1966 under décret royal
+    1007-65); the cap and the formulas start in 1979 (Décret 2-78-622); the
+    60 % of SMIG/SMAG rule starts with Décret 2-08-358 (2008-07-01). Before
+    1963-11-29 the parameters are absent; before 1979 the simulation raises
+    ParameterNotFoundError; in 2008-06 it uses 500 DH."""
+    cnss = lambda period: (
+        TBS.parameters(period).prestations_sociales.allocations_familiales.cnss
+    )
     with pytest.raises(ParameterNotFoundError):
-        _ = TBS.parameters(
-            "1978-12"
-        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+        _ = cnss("1963-11-28").montant_enfants_1_a_3
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("1963-11-28").salaire_minimum_mensuel
+    assert cnss("1963-11-29").salaire_minimum_mensuel == 80.0
+    assert cnss("1963-12").montant_enfants_1_a_3 == 16.0
+    assert cnss("1963-12").montant_enfants_4_a_6 == 16.0
+    assert cnss("1965-12").montant_enfants_1_a_3 == 16.0
+    assert cnss("1966-01").montant_enfants_1_a_3 == 24.0
+    assert cnss("1966-01").montant_enfants_4_a_6 == 24.0
+    assert cnss("1978-12").montant_enfants_4_a_6 == 24.0
+    assert cnss("1978-12").salaire_minimum_mensuel == 80.0
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("1978-12").plafond_enfants
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "2008-06"

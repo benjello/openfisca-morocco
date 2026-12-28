@@ -9,7 +9,7 @@
 #   clause d'interdiction de double versement de l'article 40 ; le plafond de
 #   six enfants lui est antérieur dans le dahir portant loi n° 1-72-184
 #   (BO n° 3121 du 23 août 1972). Le plafond de six enfants est appliqué
-#   depuis 1979, début de la série modélisée.
+#   depuis 1979, début des calculs modélisés.
 # - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319 du
 #   9 septembre 1996, BO n° 4418 du 3 octobre 1996, p. 635, effet 1er janvier
 #   1996) : âges limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les
@@ -29,15 +29,23 @@
 #   (BO n° 7453) : 100 DH pour les 4e à 6e enfants, avec effet au 1er janvier
 #   2023.
 # - Montants antérieurs à 2008 (BO, édition de traduction officielle, lus sur
-#   l'image) : 36 DH par enfant au 1er janvier 1979 (décret n° 2-78-622) ;
+#   l'image) : 16 DH par enfant (décret n° 2-63-426 du 11 novembre 1963,
+#   art. 1, BO n° 2666 du 29 novembre 1963, p. 1849 ; le décret ne fixe pas
+#   de date d'effet : choix de modélisation, valeur datée du jour de sa
+#   publication) ; 24 DH au 1er janvier 1966 (décret royal n° 1007-65 du
+#   31 décembre 1965, art. 1 et 2, BO n° 2778 du 26 janvier 1966, p. 112) ;
+#   aucun autre modificatif identifié avant 1979 ; 36 DH par enfant au
+#   1er janvier 1979 (décret n° 2-78-622) ;
 #   54 DH pour chacun des trois premiers enfants et 36 DH pour les suivants au
 #   1er janvier 1988 (décret n° 2-87-745) ; 80 DH au 1er janvier 1991
 #   (n° 2-91-51) ; 100 DH au 1er juillet 1994 (n° 2-94-529) ; 150 DH au
 #   1er juillet 1996 (n° 2-96-808). Avant 1988, le montant ne dépend pas du
 #   rang : les deux paramètres portent alors la même valeur.
 # - Avant le 1er juillet 2008, la condition de salaire est un montant fixe et
-#   non une part du SMIG (`salaire_minimum_mensuel`) : 80 DH dans le mois au
-#   1er janvier 1979 (décret n° 2-78-622, art. 2, BO n° 3469 p. 258), puis
+#   non une part du SMIG (`salaire_minimum_mensuel`) : 80 DH dans le mois
+#   (décret n° 2-63-426, art. 2, BO n° 2666 p. 1849, sans date d'effet :
+#   choix de modélisation, daté de sa publication ; condition reprise par le
+#   décret n° 2-78-622, art. 2, BO n° 3469 p. 258), puis
 #   500 DH au 21 mars 2002 (décret n° 2-01-2722, nouvel art. 5 du décret
 #   n° 2-79-691, BO n° 4988 p. 159, en vigueur à sa publication) ; lus sur
 #   l'image. Non modélisés : la réserve des allocataires de 1961 (2-78-622,
@@ -48,6 +56,10 @@
 #   quatre enfants non déclarés non identifié avec certitude) n'est pas
 #   modélisé : avant le texte qui l'a supprimé, le modèle sous-estime les
 #   droits des familles de plus de six enfants.
+# - Les valeurs de 1963 et 1966 documentent le barème ; le calcul des
+#   allocations commence en 1979 (condition de salaire datée du 1er janvier
+#   1979 et plafond de six enfants à partir de 1979), les conditions d'âge et
+#   de plafond d'avant le décret n° 2-72-541 n'étant pas modélisées.
 #
 # Les paramètres sont vérifiés par rapport aux textes officiels publiés au
 # Bulletin officiel ; le décret n° 2-72-541 modifié distingue l'apprentissage
@@ -65,7 +77,9 @@ documentation: |-
   pour le bénéficiaire de l'IPE depuis le 1er décembre 2014 (dahir 1-72-184,
   article 40 rédigé par la loi 03-14). La condition d'affiliation de 108 jours
   reste déclarée par l'appelant (`remplit_condition_108_jours_af`, vrai par
-  défaut).
+  défaut). Les montants et la condition de salaire en montant fixe sont
+  historisés depuis 1963 (décret 2-63-426, décret royal 1007-65) ; le calcul
+  des allocations et le plafond de six enfants commencent en 1979.
 
 part_smig_minimale:
   description: >-
@@ -91,6 +105,13 @@ salaire_minimum_mensuel:
   unit: currency-MAD
   metadata:
     reference:
+      1963-11-29:
+        - title: >-
+            Décret n° 2-63-426 du 11 novembre 1963, art. 2 (BO n° 2666 du
+            29 novembre 1963, p. 1849) — salaire au moins égal à quatre-vingts
+            dirhams dans le mois ; le décret ne fixe pas de date d'effet :
+            choix de modélisation, daté de sa publication
+          href: https://www.sgg.gov.ma/BO/bo_fr/1963/bo_2666_fr.pdf#page=13
       1979-01-01:
         - title: >-
             Décret n° 2-78-622 du 23 avril 1979, art. 2 (BO n° 3469 du 25 avril
@@ -109,6 +130,8 @@ salaire_minimum_mensuel:
             remplacé par 60 % du SMIG/SMAG (`part_smig_minimale`)
           href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
   values:
+    1963-11-29:
+      value: 80.0
     1979-01-01:
       value: 80.0
     2002-03-21:
@@ -145,6 +168,18 @@ montant_enfants_1_a_3:
   unit: currency-MAD
   metadata:
     reference:
+      1963-11-29:
+        - title: >-
+            Décret n° 2-63-426 du 11 novembre 1963, art. 1 (BO n° 2666 du
+            29 novembre 1963, p. 1849) — seize dirhams par enfant, quel que
+            soit son rang ; le décret ne fixe pas de date d'effet : choix de
+            modélisation, daté de sa publication
+          href: https://www.sgg.gov.ma/BO/bo_fr/1963/bo_2666_fr.pdf#page=13
+      1966-01-01:
+        - title: >-
+            Décret royal n° 1007-65 du 31 décembre 1965, art. 1 et 2 (BO n° 2778
+            du 26 janvier 1966, p. 112) — 24 DH par enfant au 1er janvier 1966
+          href: https://www.sgg.gov.ma/BO/bo_fr/1966/bo_2778_fr.pdf#page=2
       1979-01-01:
         - title: >-
             Décret n° 2-78-622 du 23 avril 1979, art. 1 (BO n° 3469 du 25 avril
@@ -183,6 +218,10 @@ montant_enfants_1_a_3:
             p. 5929)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf#page=3
   values:
+    1963-11-29:
+      value: 16.0
+    1966-01-01:
+      value: 24.0
     1979-01-01:
       value: 36.0
     1988-01-01:
@@ -203,6 +242,18 @@ montant_enfants_4_a_6:
   unit: currency-MAD
   metadata:
     reference:
+      1963-11-29:
+        - title: >-
+            Décret n° 2-63-426 du 11 novembre 1963, art. 1 (BO n° 2666 du
+            29 novembre 1963, p. 1849) — seize dirhams par enfant, quel que
+            soit son rang ; le décret ne fixe pas de date d'effet : choix de
+            modélisation, daté de sa publication
+          href: https://www.sgg.gov.ma/BO/bo_fr/1963/bo_2666_fr.pdf#page=13
+      1966-01-01:
+        - title: >-
+            Décret royal n° 1007-65 du 31 décembre 1965, art. 1 et 2 (BO n° 2778
+            du 26 janvier 1966, p. 112) — 24 DH par enfant au 1er janvier 1966
+          href: https://www.sgg.gov.ma/BO/bo_fr/1966/bo_2778_fr.pdf#page=2
       1979-01-01:
         - title: >-
             Décret n° 2-78-622 du 23 avril 1979, art. 1 (BO n° 3469 du 25 avril
@@ -225,6 +276,10 @@ montant_enfants_4_a_6:
             Décret n° 2-23-715 du 29 octobre 2025, art. 1 (BO n° 7453, p. 8357)
           href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf#page=5
   values:
+    1963-11-29:
+      value: 16.0
+    1966-01-01:
+      value: 24.0
     1979-01-01:
       value: 36.0
     2008-07-01:
