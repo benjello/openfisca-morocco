@@ -7,6 +7,10 @@ Tests the statutory rules encoded from:
   2-96-808 et 2-01-2722) : montants et condition de salaire fixes depuis 1979
 - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715
   (condition de salaire de l'article 2 et montants)
+- Dispenses de la condition de salaire : décret n° 2-72-541 art. 8 (rédaction
+  du décret n° 2-82-667, pensionnés de vieillesse ou d'invalidité depuis le
+  1er avril 1983) et loi n° 03-14 art. 40 (bénéficiaires de l'IPE depuis le
+  1er décembre 2014)
 - Historical statutory schedules as a cross-check; the
   amounts follow Décrets 2-78-622, 2-87-745, 2-91-51, 2-94-529, 2-96-808,
   2-08-358, 2-19-750 and 2-23-715, and the ages follow Décret 2-72-541 art. 6.

@@ -308,3 +308,248 @@
     households:
       famille:
         allocations_familiales: 708.0
+
+# Dispense de la condition de salaire (IPE depuis 2014-12-01 ; pensionnés CNSS depuis le 1er avril 1983).
+# Sources : dahir 1-72-184 art. 40 rédigé par la loi n° 03-14 (BO n° 6292 du 18 septembre 2014, pp. 4085-4086, art. 4) ;
+# décret 2-72-541 art. 8 rédigé par le décret 2-82-667 (BO n° 3670 du 2 mars 1983, art. 1 p. 196, effet au 1er avril 1983 art. 2 p. 197).
+
+- name: Bénéficiaire de l'IPE sans salaire en 2024 — allocations servies (loi 03-14, art. 40)
+  period: 2024-03
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2024-03-10"}
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        eligible_ipe: true
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 300.0  # rang 1, 300 DH depuis 2019-07 (décret 2-19-750)
+
+- name: Sans IPE ni pension ni salaire en 2024 — condition de salaire non remplie
+  period: 2024-03
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: Retraité CNSS avec 2 enfants en 2024 — allocations servies sans salaire (décret 2-82-667)
+  period: 2024-03
+  input:
+    persons:
+      parent1:
+        birth: 1960-01-01
+        salaire_brut: 0
+        duree_assurance_retraite:
+          2024: 5400
+        salaire_moyen_reference_retraite: 4000
+      enfant1:
+        birth: 2015-01-01
+      enfant2:
+        birth: 2017-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1, enfant2]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 600.0  # 2 × 300 DH
+
+- name: Retraité CNSS en 2005 — pension dispensée de la condition de salaire (depuis le 1er avril 1983)
+  period: 2005-03
+  input:
+    persons:
+      parent1:
+        birth: 1940-01-01
+        salaire_brut: 0
+        duree_assurance_retraite:
+          2005: 5400
+        salaire_moyen_reference_retraite: 2000
+      enfant1:
+        birth: 1999-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+
+- name: Retraité CNSS sans salaire en 1983-03 — dispense pas encore en vigueur (décret 2-82-667, effet 1er avril 1983)
+  period: 1983-03
+  input:
+    persons:
+      parent1:
+        birth: 1920-01-01
+        salaire_brut: 0
+        duree_assurance_retraite:
+          1983: 5400
+        salaire_moyen_reference_retraite: 2000
+      enfant1:
+        birth: 1980-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: false
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: Retraité CNSS sans salaire en 1983-04 — dispense en vigueur (décret 2-82-667, art. 2), allocations servies (36 DH)
+  period: 1983-04
+  input:
+    persons:
+      parent1:
+        birth: 1920-01-01
+        salaire_brut: 0
+        duree_assurance_retraite:
+          1983: 5400
+        salaire_moyen_reference_retraite: 2000
+      enfant1:
+        birth: 1980-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 36.0
+
+- name: IPE en 2013 — pas encore en vigueur, condition de salaire appliquée (allocations nulles)
+  period: 2013-03
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+      enfant1:
+        birth: 2008-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: false
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: IPE en 2014-11 — dispense pas encore en vigueur (loi 03-14, art. 4, effet 1er décembre 2014)
+  period: 2014-11
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2014-11-10"}
+      enfant1:
+        birth: 2010-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: false
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: IPE en 2014-12 — dispense en vigueur, allocations servies (200 DH)
+  period: 2014-12
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2014-12-10"}
+      enfant1:
+        birth: 2010-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        eligible_ipe: true
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 200.0  # rang 1, 200 DH (décret 2-08-358)
+
+- name: Retraité CNSS pour invalidité sans salaire en 2024 — allocations servies (décret 2-82-667)
+  period: 2024-03
+  input:
+    persons:
+      parent1:
+        birth: 1990-01-01
+        salaire_brut: 0
+        invalidite_reconnue: true
+        duree_assurance_retraite:
+          2024: 1080
+        jours_assurance_douze_mois_invalidite:
+          2024: 108
+        salaire_moyen_reference_retraite: 2000
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 300.0  # rang 1, 300 DH depuis 2019-07 (décret 2-19-750)
