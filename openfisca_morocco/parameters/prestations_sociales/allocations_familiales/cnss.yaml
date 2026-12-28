@@ -3,17 +3,28 @@
 # Textes légaux de référence :
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de
 #   sécurité sociale (articles 40 et 41 ; article 40 pour l'affiliation, la
-#   résidence et le plafond, article 41 pour le taux) : affiliation, résidence,
-#   plafond de six enfants. La loi n° 17-02 (dahir n° 1-04-127 du 4 novembre
-#   2004, BO n° 5266 du 18 novembre 2004, pp. 2057–2058) n'a modifié que la
-#   clause d'interdiction de double versement de l'article 40 ; le plafond de
-#   six enfants lui est antérieur dans le dahir portant loi n° 1-72-184
-#   (BO n° 3121 du 23 août 1972). Le plafond de six enfants est appliqué
-#   depuis 1979, début des calculs modélisés.
-# - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319 du
-#   9 septembre 1996, BO n° 4418 du 3 octobre 1996, p. 635, effet 1er janvier
-#   1996) : âges limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les
-#   études, sans limite pour l'enfant handicapé).
+#   résidence, le plafond et le cumul, article 41 pour le taux) : affiliation,
+#   résidence, plafond de six enfants déclarés à l'état civil. La loi n° 17-02
+#   (dahir n° 1-04-127 du 4 novembre 2004 ; BO arabe n° 5263 du 8 novembre
+#   2004, art. 40 p. 3878, PDF p. 4 ; BO français n° 5266 du 18 novembre 2004,
+#   art. 40 p. 2057, PDF p. 7) ajoute l'interdiction de double versement et
+#   SUPPRIME la phrase autorisant jusqu'à quatre enfants non déclarés à l'état
+#   civil ; le plafond de six enfants déclarés reste celui du dahir portant loi
+#   n° 1-72-184 (BO n° 3121 du 23 août 1972, p. 1153, PDF p. 5). La loi n° 17-02
+#   ne comporte pas de clause d'entrée en vigueur explicite : la date exacte
+#   d'effet de cette suppression n'est pas établie (point à vérifier). Le
+#   plafond de six enfants est appliqué depuis 1979, début des calculs
+#   modélisés.
+# - Décret n° 2-72-541, article 6 (BO n° 3140 du 3 janvier 1973, p. 59) :
+#   âges limites (12 ans pour l'enfant à charge exclusive et effective, 18 ans
+#   pour l'apprentissage, 21 ans pour les études et la fille ou sœur de
+#   l'article 6(e), handicap) ; modifié par le décret n° 2-96-319 du 9 septembre
+#   1996 (BO n° 4418 du 3 octobre 1996, p. 635, PDF p. 69, effet 1er janvier
+#   1996) : l'enfant handicapé n'a plus de limite d'âge sous les conditions de
+#   la loi n° 07-92 (arts. 2 et 21, BO n° 4225 du 20 octobre 1993, p. 560,
+#   PDF p. 8) ; la loi n° 07-92, art. 21, applicable au 20 avril 1994 (art. 29),
+#   ajoute la branche sans limite d'âge lorsque le père a des ressources
+#   insuffisantes et que l'enfant handicapé n'a pas de revenu stable.
 # - Décret n° 2-72-541, article 8, rédaction du décret n° 2-82-667 (BO
 #   n° 3670 du 2 mars 1983, art. 1 p. 196 ; effet 1er avril 1983, art. 2
 #   p. 197) : dispense de la condition de salaire pour l'assuré titulaire d'une
@@ -21,13 +32,15 @@
 # - Loi n° 03-14 (BO n° 6292 du 18 septembre 2014, art. 40, p. 4085 ;
 #   entrée en vigueur le 1er décembre 2014, art. 4) : dispense de la condition
 #   de salaire pour le bénéficiaire de l'IPE, quel qu'en soit le montant.
-# - Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649) : art. 2, salaire
-#   mensuel au moins égal à 60 % du SMIG/SMAG ; 200 DH pour chacun des trois
-#   premiers enfants et 36 DH pour les suivants, au 1er juillet 2008 ; modifié
-#   par le décret n° 2-19-750 (300 DH pour les trois premiers enfants au
-#   1er juillet 2019), puis par le décret n° 2-23-715 du 29 octobre 2025
-#   (BO n° 7453) : 100 DH pour les 4e à 6e enfants, avec effet au 1er janvier
-#   2023.
+# - Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649) : art. 2 al. 1-2,
+#   salaire mensuel au moins égal à 60 % du SMIG/SMAG, ou pour le travailleur
+#   saisonnier moyenne mensuelle égale au sixième des salaires soumis à
+#   cotisation payés pendant les six mois précédents au moins égale à 60 % du
+#   SMIG/SMAG ; 200 DH pour chacun des trois premiers enfants et 36 DH pour les
+#   suivants, au 1er juillet 2008 ; modifié par le décret n° 2-19-750 (300 DH
+#   pour les trois premiers enfants au 1er juillet 2019), puis par le décret
+#   n° 2-23-715 du 29 octobre 2025 (BO n° 7453) : 100 DH pour les 4e à 6e
+#   enfants, avec effet au 1er janvier 2023.
 # - Montants antérieurs à 2008 (BO, édition de traduction officielle, lus sur
 #   l'image) : 16 DH par enfant (décret n° 2-63-426 du 11 novembre 1963,
 #   art. 1, BO n° 2666 du 29 novembre 1963, p. 1849 ; le décret ne fixe pas
@@ -46,20 +59,44 @@
 #   (décret n° 2-63-426, art. 2, BO n° 2666 p. 1849, sans date d'effet :
 #   choix de modélisation, daté de sa publication ; condition reprise par le
 #   décret n° 2-78-622, art. 2, BO n° 3469 p. 258), puis
-#   500 DH au 21 mars 2002 (décret n° 2-01-2722, nouvel art. 5 du décret
-#   n° 2-79-691, BO n° 4988 p. 159, en vigueur à sa publication) ; lus sur
-#   l'image. Non modélisés : la réserve des allocataires de 1961 (2-78-622,
-#   art. 2, al. 2) et le salaire mensuel moyen des saisonniers (2-01-2722).
-#   Le plafond de six enfants est appliqué depuis 1979 ; le plafond antérieur
-#   (six enfants déclarés à l'état civil et quatre non déclarés, dahir
-#   n° 1-59-148 et dahir portant loi n° 1-72-184 ; texte qui retire les
-#   quatre enfants non déclarés non identifié avec certitude) n'est pas
-#   modélisé : avant le texte qui l'a supprimé, le modèle sous-estime les
-#   droits des familles de plus de six enfants.
+#   500 DH au 21 mars 2002 (décret n° 2-01-2722, art. 1, nouvel art. 5 du décret
+#   n° 2-79-691, BO n° 4988 p. 159, en vigueur à sa publication ; al. 2 :
+#   travailleur saisonnier, douzième des salaires soumis à cotisation perçus
+#   l'année précédente au moins égal à 500 DH) ; lus sur l'image. La rédaction
+#   antérieure de l'art. 5 du décret n° 2-79-691 et la continuité de la réserve
+#   des allocataires de 1961 entre 1979 et 2008 ne sont pas vérifiées (BO
+#   n° 3521 non lu : point à vérifier). La réserve de 1961 n'est pas modélisée ;
+#   le salaire moyen des saisonniers est exposé depuis le 21 mars 2002 par
+#   `travailleur_saisonnier_af`, `salaire_moyen_saisonnier_12_mois_af` (1/12)
+#   puis, depuis le 1er juillet 2008, `salaire_moyen_saisonnier_6_mois_af`
+#   (1/6). Le plafond de six enfants est appliqué depuis 1979 ; le plafond
+#   antérieur (six enfants déclarés à l'état civil et quatre enfants non
+#   déclarés, dahir n° 1-59-148 et dahir portant loi n° 1-72-184) est supprimé
+#   par la loi n° 17-02, art. 40 (BO n° 5266 p. 2057, PDF p. 7 ; BO arabe
+#   n° 5263 p. 3878), sans date d'effet explicite (point à vérifier) ; il n'est
+#   pas modélisé : avant cette suppression, le modèle sous-estime les droits des
+#   familles de plus de six enfants.
+# - Conditions d'éligibilité des enfants modélisées par `nombre_enfants`
+#   (décret n° 2-72-541, art. 6 ; loi n° 07-92, arts. 2 et 21 ; décret
+#   n° 2-96-319) : résidence au Maroc de l'assuré et de l'enfant, charge
+#   exclusive et effective de l'enfant de moins de 12 ans, scolarité ou études
+#   de 12 à moins de 21 ans, apprentissage de 12 à moins de 18 ans, fille ou
+#   sœur de moins de 21 ans (art. 6(e)), enfant handicapé sans revenu stable
+#   avec condition de ressources du père (moins de 21 ans avant le 20 avril
+#   1994 ; sans limite d'âge à compter de 1996-01-01). Les faits non dérivables
+#   sont déclarés par des inputs dédiés (`reside_au_maroc`,
+#   `enfant_charge_exclusive_effective_cnss`,
+#   `pere_ressources_insuffisantes_handicape_cnss`, `enfant_fille_ou_soeur_cnss`,
+#   `enfant_*_cnss`) ; la preuve documentaire et la date de survenance du
+#   handicap ne sont pas vérifiées. La dérogation de résidence par décret,
+#   la priorité du mari et la garde en cas de séparation ou divorce ne sont
+#   pas modélisées.
 # - Les valeurs de 1963 et 1966 documentent le barème ; le calcul des
 #   allocations commence en 1979 (condition de salaire datée du 1er janvier
 #   1979 et plafond de six enfants à partir de 1979), les conditions d'âge et
-#   de plafond d'avant le décret n° 2-72-541 n'étant pas modélisées.
+#   de plafond d'avant le décret n° 2-72-541 n'étant pas modélisées (le décret
+#   n° 2-72-541 ne fixe pas de date d'effet explicite ; publication le
+#   3 janvier 1973).
 #
 # Les paramètres sont vérifiés par rapport aux textes officiels publiés au
 # Bulletin officiel ; le décret n° 2-72-541 modifié distingue l'apprentissage
@@ -69,17 +106,33 @@ description: Barème des allocations familiales servies par la CNSS aux assurés
 documentation: |-
   Allocations familiales du régime général (dahir 1-72-184, article 40 ;
   décret 2-08-358 modifié) : montant mensuel par enfant pour les rangs 1 à 3 et
-  4 à 6, dans la limite de six enfants à charge. La condition de salaire
+  4 à 6, dans la limite de six enfants déclarés à charge. La condition de salaire
   mensuel au moins égal à 60 % du SMIG (SMAG en agriculture) est modélisée par
-  `remplit_condition_salaire_af` (décret 2-08-358, article 2), dispensée pour
-  le titulaire d'une pension CNSS de vieillesse ou d'invalidité depuis le
-  1er avril 1983 (décret 2-72-541, article 8 rédigé par le décret 2-82-667) et
-  pour le bénéficiaire de l'IPE depuis le 1er décembre 2014 (dahir 1-72-184,
-  article 40 rédigé par la loi 03-14). La condition d'affiliation de 108 jours
-  reste déclarée par l'appelant (`remplit_condition_108_jours_af`, vrai par
-  défaut). Les montants et la condition de salaire en montant fixe sont
-  historisés depuis 1963 (décret 2-63-426, décret royal 1007-65) ; le calcul
-  des allocations et le plafond de six enfants commencent en 1979.
+  `remplit_condition_salaire_af` (décret 2-08-358, article 2 al. 1), comme la
+  moyenne sur six mois du travailleur saisonnier (article 2 al. 2, inputs
+  `travailleur_saisonnier_af` et `salaire_moyen_saisonnier_6_mois_af`), ainsi
+  que le seuil fixe antérieur (80 DH puis 500 DH, décrets 2-78-622 et
+  2-01-2722) et la moyenne annuelle de 500 DH des saisonniers depuis le
+  21 mars 2002 (`salaire_moyen_saisonnier_12_mois_af`). La condition de salaire
+  est dispensée pour le titulaire d'une pension CNSS de vieillesse ou
+  d'invalidité depuis le 1er avril 1983 (décret 2-72-541, article 8 rédigé par
+  le décret 2-82-667) et pour le bénéficiaire de l'IPE depuis le 1er décembre
+  2014 (dahir 1-72-184, article 40 rédigé par la loi 03-14). Les conditions
+  d'âge, de résidence au Maroc et de charge exclusive et effective sont
+  modélisées dans `nombre_enfants` ; les faits déclaratifs (résidence, charge
+  exclusive et effective, ressources du père d'un enfant handicapé, fille ou
+  sœur de l'article 6(e)) sont exposés par des inputs explicites dont les
+  valeurs par défaut préservent les simulations existantes. La condition
+  d'affiliation de 108 jours reste déclarée par l'appelant
+  (`remplit_condition_108_jours_af`, vrai par défaut). Les montants et la
+  condition de salaire en montant fixe sont historisés depuis 1963 (décret
+  2-63-426, décret royal 1007-65) ; le calcul des allocations et le plafond de
+  six enfants commencent en 1979. Ne sont pas modélisés : la réserve des
+  allocataires de 1961, le plafond antérieur de six enfants déclarés plus
+  quatre non déclarés (supprimé par la loi 17-02, art. 40, sans date d'effet
+  explicite), la dérogation de résidence par décret, la priorité du mari et la
+  garde, les rentes AT/MP et ayants cause, la preuve documentaire et la date de
+  survenance du handicap.
 
 part_smig_minimale:
   description: >-
@@ -91,8 +144,11 @@ part_smig_minimale:
       2008-07-01:
         - title: >-
             Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-            édition générale en arabe, art. 2, p. 2235) — salaire mensuel au
-            moins égal à 60 % du SMIG/SMAG
+            édition générale en arabe, art. 2 al. 1-2, p. 2235, PDF p. 7) —
+            salaire mensuel au moins égal à 60 % du SMIG (industrie et commerce)
+            ou du SMAG (agriculture) ; pour le travailleur saisonnier, moyenne
+            mensuelle égale au sixième des salaires soumis à cotisation payés
+            pendant les six mois précédents, au moins égale à 60 % du SMIG/SMAG
           href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
   values:
     2008-07-01:
@@ -116,13 +172,18 @@ salaire_minimum_mensuel:
         - title: >-
             Décret n° 2-78-622 du 23 avril 1979, art. 2 (BO n° 3469 du 25 avril
             1979, p. 258) — salaire au moins égal à quatre-vingts dirhams dans
-            le mois ; art. 4 : effet au 1er janvier 1979
+            le mois (réserve des allocataires de 1961 non modélisée) ; art. 4 :
+            effet au 1er janvier 1979. Le décret n° 2-79-691 (BO n° 3521) n'a
+            pas été lu : la chaîne 1979-2002 reste un point à vérifier
           href: https://www.sgg.gov.ma/BO/bo_fr/1979/bo_3469_fr.pdf#page=10
       2002-03-21:
         - title: >-
             Décret n° 2-01-2722 du 12 mars 2002, art. 1, nouvel art. 5 du décret
-            n° 2-79-691 (BO n° 4988 du 21 mars 2002, p. 159) — cinq cents
-            dirhams, en vigueur à la publication
+            n° 2-79-691 (BO n° 4988 du 21 mars 2002, p. 159) — al. 1 : cinq cents
+            dirhams, en vigueur à la publication ; al. 2 : travailleur
+            saisonnier, douzième des salaires soumis à cotisation perçus
+            l'année précédente au moins égal à cinq cents dirhams (ligne traduite
+            lue sur l'image)
           href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
       2008-07-01:
         - title: >-
@@ -147,18 +208,27 @@ plafond_enfants:
       1979-01-01:
         - title: >-
             Dahir portant loi n° 1-72-184 du 27 juillet 1972, art. 40 (BO n° 3121
-            du 23 août 1972, p. 1153) — plafond de six enfants, appliqué depuis le début
-            de la série (1979) ; les quatre enfants non déclarés à l'état civil
-            du régime antérieur ne sont pas modélisés
+            du 23 août 1972, p. 1153, PDF p. 5) — plafond de six enfants déclarés
+            à l'état civil, appliqué depuis le début de la série (1979) ; le
+            plafond antérieur (six déclarés plus quatre non déclarés) n'est pas
+            modélisé
           href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
         - title: >-
-            Vérification visuelle de la loi n° 17-02 (dahir n° 1-04-127 du
-            4 novembre 2004, BO n° 5266 du 18 novembre 2004, pp. 2057–2058) :
-            elle n'a modifié que la clause d'interdiction de double versement
-            de l'article 40 ; le plafond de six enfants reste celui du dahir
-            portant loi n° 1-72-184 (BO n° 3121 du 23 août 1972), appliqué
-            depuis 1979
+            Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004), art. 40 (BO
+            n° 5266 du 18 novembre 2004, p. 2057, PDF p. 7 ; BO arabe n° 5263
+            du 8 novembre 2004, p. 3878, PDF p. 4) — ajoute l'interdiction de
+            double versement et supprime la phrase autorisant jusqu'à quatre
+            enfants non déclarés à l'état civil ; le plafond de six enfants
+            déclarés reste celui du dahir portant loi n° 1-72-184. La loi ne
+            fixe pas de date d'effet explicite : la date exacte de suppression
+            de la phrase des quatre enfants non déclarés reste un point à
+            vérifier, et cette branche n'est pas modélisée
           href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=7
+        - title: >-
+            Loi n° 17-02, art. 40, version arabe officielle (BO n° 5263 du
+            8 novembre 2004, p. 3878, PDF p. 4) — confirmation de la suppression
+            de la phrase des quatre enfants non déclarés
+          href: https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=4
   values:
     1979-01-01:
       value: 6

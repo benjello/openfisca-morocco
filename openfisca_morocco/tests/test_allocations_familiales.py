@@ -21,6 +21,7 @@ Tests the statutory rules encoded from:
 """
 
 import pytest
+from openfisca_core.errors.parameter_not_found_error import ParameterNotFoundError
 from openfisca_core.simulation_builder import SimulationBuilder
 
 import openfisca_morocco
@@ -565,3 +566,526 @@ def test_family_allowance_fixed_wage_condition_before_2008(tbs, period, seuil):
     )
     assert allowance(seuil) == montant
     assert allowance(seuil - 0.01) == 0.0
+
+
+def _condition_salaire(tbs, period, **inputs):
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "adult": {name: {period: value} for name, value in inputs.items()}
+            },
+            "households": {"h": {"adults": ["adult"]}},
+        },
+    )
+    return bool(simulation.calculate("remplit_condition_salaire_af", period)[0])
+
+
+def _nombre_enfants(tbs, period, child_inputs, child_birth="1970-01-01"):
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "adult": {"salaire_brut": {period: 3000}},
+                "child": {
+                    "birth": {"ETERNITY": child_birth},
+                    **child_inputs,
+                },
+            },
+            "households": {"family": {"adults": ["adult"], "children": ["child"]}},
+        },
+    )
+    return int(simulation.calculate("nombre_enfants", period)[0])
+
+
+def test_residence_condition_on_adult_and_child(tbs):
+    def allowance(adult_reside, child_reside):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {
+                    "adult": {
+                        "salaire_brut": {"2025-01": 3000},
+                        "reside_au_maroc": {"2025-01": adult_reside},
+                    },
+                    "child": {
+                        "birth": {"ETERNITY": "2015-01-01"},
+                        "reside_au_maroc": {"2025-01": child_reside},
+                    },
+                },
+                "households": {"family": {"adults": ["adult"], "children": ["child"]}},
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", "2025-01")[0])
+
+    assert allowance(True, True) == 300.0
+    assert allowance(False, True) == 0.0
+    assert allowance(True, False) == 0.0
+
+
+def test_nonresident_child_excluded_while_resident_sibling_counted(tbs):
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "adult": {"salaire_brut": {"2025-01": 3000}},
+                "nonresident": {
+                    "birth": {"ETERNITY": "2015-01-01"},
+                    "reside_au_maroc": {"2025-01": False},
+                },
+                "resident": {"birth": {"ETERNITY": "2015-01-01"}},
+            },
+            "households": {
+                "family": {
+                    "adults": ["adult"],
+                    "children": ["nonresident", "resident"],
+                }
+            },
+        },
+    )
+    assert int(simulation.calculate("nombre_enfants", "2025-01")[0]) == 1
+    assert float(simulation.calculate("allocations_familiales", "2025-01")[0]) == 300.0
+
+
+def test_residence_condition_with_multiple_adults(tbs):
+    def allowance(second_adult_resident):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {
+                    "nonresident": {
+                        "salaire_brut": {"2025-01": 3000},
+                        "reside_au_maroc": {"2025-01": False},
+                    },
+                    "resident": {
+                        "salaire_brut": {"2025-01": 0},
+                        "reside_au_maroc": {"2025-01": second_adult_resident},
+                    },
+                    "child": {"birth": {"ETERNITY": "2015-01-01"}},
+                },
+                "households": {
+                    "family": {
+                        "adults": ["nonresident", "resident"],
+                        "children": ["child"],
+                    }
+                },
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", "2025-01")[0])
+
+    assert allowance(True) == 0.0
+    # The second adult has no salary; neither adult satisfies both conditions.
+    assert allowance(False) == 0.0
+
+
+def test_under_12_exclusive_charge_flag_only_affects_under_12_branch(tbs):
+    under_12 = {"birth": {"ETERNITY": "2014-01-01"}}
+    assert _benefit(tbs, under_12) == 300
+    assert (
+        _benefit(
+            tbs,
+            {
+                **under_12,
+                "enfant_charge_exclusive_effective_cnss": {"2025-01": True},
+            },
+        )
+        == 300
+    )
+    assert (
+        _benefit(
+            tbs,
+            {
+                **under_12,
+                "enfant_charge_exclusive_effective_cnss": {"2025-01": False},
+            },
+        )
+        == 0
+    )
+    assert (
+        _benefit(
+            tbs,
+            {
+                "birth": {"ETERNITY": "2013-01-01"},
+                "enfant_scolarise_cnss": {"2025-01": True},
+                "enfant_charge_exclusive_effective_cnss": {"2025-01": False},
+            },
+        )
+        == 300
+    )
+
+
+def test_girl_or_sister_branch_default_false_age_limit_and_residence(tbs):
+    young_adult = {"birth": {"ETERNITY": "2005-01-01"}}
+    assert _benefit(tbs, young_adult) == 0
+    assert (
+        _benefit(tbs, {**young_adult, "enfant_fille_ou_soeur_cnss": {"2025-01": True}})
+        == 300
+    )
+    assert (
+        _benefit(
+            tbs,
+            {
+                "birth": {"ETERNITY": "2004-01-01"},
+                "enfant_fille_ou_soeur_cnss": {"2025-01": True},
+            },
+        )
+        == 0
+    )
+    assert (
+        _benefit(
+            tbs,
+            {
+                **young_adult,
+                "enfant_fille_ou_soeur_cnss": {"2025-01": True},
+                "reside_au_maroc": {"2025-01": False},
+            },
+        )
+        == 0
+    )
+    assert (
+        _benefit(
+            tbs,
+            {
+                "birth": {"ETERNITY": "2015-01-01"},
+                "enfant_charge_exclusive_effective_cnss": {"2025-01": False},
+                "enfant_fille_ou_soeur_cnss": {"2025-01": True},
+            },
+        )
+        == 300
+    )
+
+
+def test_disabled_child_age_and_father_resources_chronology(tbs):
+    def count(period, birth, pere=True, sans_revenu=True):
+        return _nombre_enfants(
+            tbs,
+            period,
+            {
+                "enfant_handicape_cnss": {period: True},
+                "enfant_handicape_sans_revenu_cnss": {period: sans_revenu},
+                "pere_ressources_insuffisantes_handicape_cnss": {period: pere},
+            },
+            child_birth=birth,
+        )
+
+    # 1990: 1972 art. 6(d), under 21 only.
+    assert count("1990-01", "1970-01-01") == 1  # 20
+    assert count("1990-01", "1965-01-01") == 0  # 25
+    # 1994-04 is still the old regime; 1994-05 is the first monthly period
+    # after loi 07-92 art. 21 took effect (1994-04-20).
+    assert count("1994-04", "1969-01-01", pere=True) == 0  # 25
+    assert count("1994-05", "1969-01-01", pere=True) == 1
+    assert count("1994-05", "1969-01-01", pere=False) == 0
+    assert count("1994-05", "1974-01-01", pere=False) == 1  # 20, under-21 branch
+    assert count("1995-12", "1975-01-01", pere=False) == 1  # 20, before 2-96-319
+    # 1996-01 rewrite: no age limit, but the father-resources condition applies
+    # even to an under-21 disabled child.
+    assert count("1996-01", "1969-01-01", pere=True) == 1  # 27
+    assert count("1996-01", "1969-01-01", pere=False) == 0
+    assert count("1996-01", "1976-01-01", pere=False) == 0  # 20
+    assert count("1996-01", "1976-01-01", pere=True) == 1
+    # No stable income remains required regardless of the father flag.
+    assert count("2025-01", "1990-01-01", pere=True, sans_revenu=False) == 0
+    assert count("2025-01", "1990-01-01", pere=False) == 0
+    assert count("2025-01", "1990-01-01", pere=True) == 1
+
+
+def test_108_day_affiliation_default_true_and_multi_adult(tbs):
+    def allowance(second_adult_jours):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {
+                    "adult_without_wage": {
+                        "salaire_brut": {"2025-01": 0},
+                        "remplit_condition_108_jours_af": {"2025-01": True},
+                    },
+                    "adult_with_wage": {
+                        "salaire_brut": {"2025-01": 3000},
+                        "remplit_condition_108_jours_af": {
+                            "2025-01": second_adult_jours
+                        },
+                    },
+                    "child": {"birth": {"ETERNITY": "2015-01-01"}},
+                },
+                "households": {
+                    "family": {
+                        "adults": ["adult_without_wage", "adult_with_wage"],
+                        "children": ["child"],
+                    }
+                },
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", "2025-01")[0])
+
+    assert allowance(True) == 300.0
+    assert allowance(False) == 0.0
+    # Omitting the flag uses its True default.
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "adult": {"salaire_brut": {"2025-01": 3000}},
+                "child": {"birth": {"ETERNITY": "2015-01-01"}},
+            },
+            "households": {"family": {"adults": ["adult"], "children": ["child"]}},
+        },
+    )
+    assert float(simulation.calculate("allocations_familiales", "2025-01")[0]) == 300.0
+
+
+@pytest.mark.parametrize(
+    ("period", "inputs", "expected"),
+    [
+        # 2002-03: old fixed 80 DH regime; seasonal flag and average ignored.
+        (
+            "2002-03",
+            {
+                "salaire_brut": 80.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 0.0,
+            },
+            True,
+        ),
+        (
+            "2002-03",
+            {
+                "salaire_brut": 0.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 500.0,
+            },
+            False,
+        ),
+        # 2002-04: first monthly period of Décret 2-01-2722 (2002-03-21).
+        (
+            "2002-04",
+            {
+                "salaire_brut": 0.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 500.0,
+            },
+            True,
+        ),
+        (
+            "2002-04",
+            {
+                "salaire_brut": 0.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 499.99,
+            },
+            False,
+        ),
+        (
+            "2002-04",
+            {
+                "salaire_brut": 5000.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 499.99,
+            },
+            False,
+        ),
+        (
+            "2002-04",
+            {
+                "salaire_brut": 500.0,
+                "travailleur_saisonnier_af": False,
+                "salaire_moyen_saisonnier_12_mois_af": 0.0,
+            },
+            True,
+        ),
+        (
+            "2002-04",
+            {
+                "salaire_brut": 499.99,
+                "travailleur_saisonnier_af": False,
+                "salaire_moyen_saisonnier_12_mois_af": 5000.0,
+            },
+            False,
+        ),
+        (
+            "2002-04",
+            {
+                "salaire_brut": 5000.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": -50.0,
+            },
+            False,
+        ),
+        # 2008-06: the fixed 500 DH threshold and 1/12 average still apply.
+        (
+            "2008-06",
+            {
+                "salaire_brut": 0.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 500.0,
+            },
+            True,
+        ),
+        (
+            "2008-06",
+            {
+                "salaire_brut": 0.0,
+                "travailleur_saisonnier_af": True,
+                "salaire_moyen_saisonnier_12_mois_af": 499.99,
+            },
+            False,
+        ),
+    ],
+)
+def test_seasonal_salary_2002_to_2008(tbs, period, inputs, expected):
+    assert _condition_salaire(tbs, period, **inputs) is expected
+
+
+def test_seasonal_salary_2008_thresholds_sector_and_fallback(tbs):
+    smig = float(tbs.parameters("2008-07").code_travail.smig.smig_mensuel)
+    smag = float(tbs.parameters("2008-07").code_travail.smag.smag_mensuel)
+    seuil_smig = 0.6 * smig
+    seuil_smag = 0.6 * smag
+    assert seuil_smag < seuil_smig
+
+    cases = [
+        (0.0, True, seuil_smig, False, True),
+        (0.0, True, seuil_smig - 0.01, False, False),
+        (0.0, True, seuil_smag, True, True),
+        (0.0, True, seuil_smag - 0.01, True, False),
+        # Seasonal worker: current high salary cannot rescue a low average.
+        (10000.0, True, 0.0, False, False),
+        # Non-seasonal worker: average is ignored.
+        (0.0, False, 10000.0, False, False),
+        (seuil_smig, False, 0.0, False, True),
+        # Negative average is clipped and fails.
+        (10000.0, True, -100.0, False, False),
+    ]
+    for salaire, saisonnier, moyenne6, agricole, expected in cases:
+        assert (
+            _condition_salaire(
+                tbs,
+                "2008-07",
+                salaire_brut=salaire,
+                travailleur_saisonnier_af=saisonnier,
+                salaire_moyen_saisonnier_6_mois_af=moyenne6,
+                secteur_agricole=agricole,
+            )
+            is expected
+        )
+
+    # From 2008-07 the older 1/12 average is ignored.
+    assert (
+        _condition_salaire(
+            tbs,
+            "2008-07",
+            salaire_brut=0.0,
+            travailleur_saisonnier_af=True,
+            salaire_moyen_saisonnier_6_mois_af=0.0,
+            salaire_moyen_saisonnier_12_mois_af=10000.0,
+        )
+        is False
+    )
+
+
+@pytest.mark.parametrize("period", ["1983-04", "2002-04", "2008-07"])
+def test_pension_waiver_survives_salary_formula_dates(tbs, period):
+    year = period[:4]
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "parent": {
+                    "birth": {"ETERNITY": "1920-01-01"},
+                    "salaire_brut": {period: 0},
+                    "travailleur_saisonnier_af": {period: True},
+                    "salaire_moyen_saisonnier_6_mois_af": {period: 0},
+                    "salaire_moyen_saisonnier_12_mois_af": {period: 0},
+                    "duree_assurance_retraite": {year: 5400},
+                    "salaire_moyen_reference_retraite": {period: 2000},
+                }
+            },
+            "households": {"h": {"adults": ["parent"]}},
+        },
+    )
+    assert bool(simulation.calculate("remplit_condition_salaire_af", period)[0]) is True
+
+
+def test_ipe_waiver_survives_low_seasonal_average(tbs):
+    simulation = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "parent": {
+                    "salaire_brut": {"2014-12": 0},
+                    "travailleur_saisonnier_af": {"2014-12": True},
+                    "salaire_moyen_saisonnier_6_mois_af": {"2014-12": 0},
+                    "salaire_moyen_saisonnier_12_mois_af": {"2014-12": 0},
+                    "salaire_moyen_ipe_36_mois": {"2014-12": 4000},
+                    "jours_assurance_ipe_36_mois": {"2014-12": 780},
+                    "jours_assurance_ipe_12_mois": {"2014-12": 260},
+                    "perte_emploi_involontaire": {"2014-12": True},
+                    "inscrit_anapec": {"2014-12": True},
+                    "date_perte_emploi": {"ETERNITY": "2014-12-10"},
+                },
+                "child": {"birth": {"ETERNITY": "2010-01-01"}},
+            },
+            "households": {"family": {"adults": ["parent"], "children": ["child"]}},
+        },
+    )
+    assert (
+        bool(simulation.calculate("remplit_condition_salaire_af", "2014-12")[0]) is True
+    )
+    assert float(simulation.calculate("allocations_familiales", "2014-12")[0]) == 200.0
+
+
+def test_1961_reserve_older_undeclared_cap_and_pre1979_are_documented_limitations(
+    tbs,
+):
+    # 1961 grandfathering clause not modelled: 79 DH fails, 80 DH qualifies in 1979.
+    def allowance_1979(salaire):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {
+                    "adult": {"salaire_brut": {"1979-01": salaire}},
+                    "child": {"birth": {"ETERNITY": "1975-01-01"}},
+                },
+                "households": {"family": {"adults": ["adult"], "children": ["child"]}},
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", "1979-01")[0])
+
+    assert allowance_1979(79.0) == 0.0
+    assert allowance_1979(80.0) == 36.0
+
+    # The older six-declared + four-undeclared ceiling is not modelled: a single
+    # six-child cap applies throughout the modelled range.
+    expected = {"1979-01": 216.0, "1980-01": 216.0, "2003-01": 558.0}
+    for period, expected_amount in expected.items():
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {"adult": {"salaire_brut": {period: 3000}}},
+                "households": {
+                    "family": {
+                        "adults": ["adult"],
+                        "nombre_enfants": {period: 7},
+                    }
+                },
+            },
+        )
+        assert (
+            float(simulation.calculate("allocations_familiales", period)[0])
+            == expected_amount
+        )
+
+    with pytest.raises(ParameterNotFoundError):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {"adult": {"salaire_brut": {"1978-12": 3000}}},
+                "households": {
+                    "family": {
+                        "adults": ["adult"],
+                        "nombre_enfants": {"1978-12": 1},
+                    }
+                },
+            },
+        )
+        simulation.calculate("allocations_familiales", "1978-12")
