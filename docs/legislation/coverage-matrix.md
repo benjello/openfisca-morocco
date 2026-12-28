@@ -34,7 +34,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2023–2026 convergence trajectory and CM rates; the 3,000 DH CM minimum parameter dates from 2014-01-01) | CGI arts. 19, 144, 247-XXXVII-A | #254 (pre-2023 rates), #261 (scope/computation) |
+| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2007–2026 IS schedules and CM rates/minimums, 2023–2026 convergence, art. 16 8 % forfait, date-based CM exemption, temporary cessation, split 35 % exclusions, microfinance clock, credit residuals) | CGI arts. 9, 16, 19, 144, 247-XXXVII-A; finance laws 2007–2026 | remaining accounting/instalment/legal-review gaps documented in `impot-societes.md` (scope reviewed in #261) |
 
 ## Indirect taxation
 
@@ -74,9 +74,9 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Taxe d'habitation, taxe de services communaux, taxe professionnelle | `modeled` | `taxe_habitation`, `taxe_services_communaux`, `taxe_professionnelle` (annual, 2008+); the commune valuation and rates are caller inputs | Loi 47-06 | Pre-2008: #255 |
-| Taxe sur les terrains urbains non bâtis | `modeled` | `taxe_terrains_urbains_non_batis` (annual, 2008+); the commune tariff is a caller input within the legal bounds | Loi 47-06 arts. 39–49 | Pre-2008: #255 |
-| Taxe sur les débits de boissons et taxe de séjour | `modeled` | `taxe_debits_boissons`, `taxe_sejour` (Company, annual, 2008+); municipal rate/tariff clamped to legal bounds; from 2021 (Loi 07-20) riads category (art. 73-d) and end of the art. 71 establishment exemptions | Loi 47-06 arts. 64–76, mod. Loi 07-20 | Pre-2008: #255 |
+| Taxe d'habitation, taxe de services communaux, taxe professionnelle | `modeled` | `taxe_habitation`, `taxe_services_communaux`, `taxe_professionnelle` (annual; 2008+ loi 47-06, and pre-2008: taxe urbaine 1990–2007, taxe d'édilité 1990–2007, impôt des patentes rates 1976–2007); the commune valuation and rates are caller inputs | Loi 47-06; Loi 37-89; Loi 30-89 arts. 26–29; Dahir 1-61-442 | — |
+| Taxe sur les terrains urbains non bâtis | `modeled` | `taxe_terrains_urbains_non_batis` (annual; 2008+ loi 47-06, and pre-2008 loi 30-89 arts. 86–93 1992–2007); the commune tariff is a caller input within the legal bounds | Loi 47-06 arts. 39–49; Loi 30-89 arts. 86–93 | — |
+| Taxe sur les débits de boissons et taxe de séjour | `modeled` | `taxe_debits_boissons`, `taxe_sejour` (Company, annual; 2008+ loi 47-06, and pre-2008 loi 30-89 from 1990); municipal rate/tariff clamped to legal bounds (maximum only before 2008); from 2021 (Loi 07-20) riads category (art. 73-d) and end of the art. 71 establishment exemptions | Loi 47-06 arts. 64–76, mod. Loi 07-20; Loi 30-89 arts. 49–54, 119–125 | — |
 
 ## Retirement
 

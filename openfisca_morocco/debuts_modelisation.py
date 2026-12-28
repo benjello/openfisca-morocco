@@ -70,6 +70,65 @@ DEBUT_ABATTEMENT_PENSIONS_SEUIL = 2014
 (``impot_revenu.pensions.seuil_premiere_tranche``); 2007-2013 used a flat
 rate across the full taxable pension."""
 
+# --- Impôt sur les sociétés et cotisation minimale --------------------------
+
+DEBUT_IMPOT_SOCIETES = 2007
+"""First year of the corporate income tax schedule
+(``impot_societes.taux``): flat rates from 2007, reduced CA/profit rates
+2011–2015, proportional/progressive schedules 2016–2022 and convergence from
+2023."""
+
+DEBUT_COTISATION_MINIMALE_IS = 2007
+"""First year of the corporate minimum contribution
+(``impot_societes.cotisation_minimale.taux_normal``: 2007 rate history)."""
+
+DEBUT_TAUX_REDUIT_CA = 2011
+"""First year of the 15 % reduced IS rate for turnover <= 3,000,000 DH
+(``impot_societes.taux.taux_reduit_chiffre_affaires_3m``)."""
+
+DEBUT_TAUX_REDUIT_BENEFICE = 2013
+"""First year of the 10 % reduced IS rate for profit <= 300,000 DH
+(``impot_societes.taux.taux_reduit_benefice_300k``)."""
+
+DEBUT_IS_BAREME_TRANCHES = 2016
+"""First year of the multi-bracket IS schedule
+(``impot_societes.taux.seuil_tranche_3``; proportional 2016–2017,
+progressive 2018–2021, proportional 2022)."""
+
+DEBUT_IS_TAUX_PROGRESSIFS = 2018
+"""First year of the progressive-by-tranche IS schedule (LF 68-17). No
+parameter starts in 2018: the rates and thresholds continue the 2016 leaves and
+the 2018 rate change is carried by ``taux_normal_tranche_3``."""
+
+DEBUT_IS_TAUX_PROPORTIONNELS_2022 = 2022
+"""First year the IS schedule returns to proportional rates (LF 76-21). No
+parameter starts in 2022: the 2022 rates reuse the 2016–2020 leaves."""
+
+DEBUT_REFORME_IS_2023 = 2023
+"""First year of the 2023–2026 IS convergence regime, including the
+100,000,000 DH threshold (``impot_societes.taux.seuil_taux_eleve``)."""
+
+DEBUT_CM_TAUX_MAJORE = 2020
+"""First year of the 0.60 % increased CM rate for a negative current result
+over two consecutive exercises
+(``impot_societes.cotisation_minimale.taux_majore``)."""
+
+DEBUT_CM_TAUX_REDUIT_RESULTAT_POSITIF = 2022
+"""First year of the 0.40 % reduced CM rate for a positive current result
+(``impot_societes.cotisation_minimale.taux_reduit_resultat_positif``)."""
+
+DEBUT_CESSATION_TEMPORAIRE_CM = 2018
+"""First year of the temporary-cessation waiver of the CM minimum
+(art. 144-I-C-3° inserted by LF n° 68-17 pour 2018, applicable to exercises
+opened from 2018-01-01). No parameter starts in 2018: the minimum and rates
+continue their earlier leaves."""
+
+DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS = 2024
+"""First year of the art. 19-I-B final-paragraph carve-out for a 100,000,000 DH
+threshold crossing caused by art. 9-I-C-1° non-current disposal gains
+(LF n° 55-23 pour 2024, applicable from 2024-01-01). No parameter starts in
+2024: the threshold continues its 2023 leaf."""
+
 # --- Régimes professionnels et indépendants ---------------------------------
 
 DEBUT_REGIMES_PROFESSIONNELS = 2022
@@ -110,3 +169,39 @@ in June 2004 (article 589) and July 2004 is the first full month."""
 
 DEBUT_TAUX_TRANSITOIRES_TVA = 2024
 """First year of the transitional TVA rates (``tva.transitoires``)."""
+
+# --- Fiscalité locale -------------------------------------------------------
+
+DEBUT_TAXE_URBAINE = 1990
+"""First year of the taxe urbaine (loi n° 37-89, article 27: 1 January 1990),
+encoded in ``taxes_locales.taxe_habitation.bareme_taxe_urbaine`` and applied
+before the 2008 taxe d'habitation."""
+
+DEBUT_TAXE_EDILITE = 1990
+"""First year of the taxe d'édilité (loi n° 30-89, article 211-I: first day of
+the month following publication, i.e. 1 January 1990), encoded in
+``taxes_locales.taxe_services_communaux.taux_urbain``."""
+
+DEBUT_TAXE_DEBITS_BOISSONS = 1990
+"""First year of the taxe sur les débits de boissons (loi n° 30-89, article
+211-III: 1 January of the year following publication, i.e. 1 January 1990),
+encoded in ``taxes_locales.taxe_debits_boissons.taux_maximum``."""
+
+DEBUT_TAXE_SEJOUR = (1990, 6)
+"""First month of the taxe de séjour (loi n° 30-89, article 211-II: six months
+after publication of 6 December 1989, computed as 6 June 1990),
+encoded in ``taxes_locales.taxe_sejour.tarif_communal``. The tax is modelled
+annually, so the 1990 tax year (entry into force mid-year) returns zero and
+1991 is the first modelled tax year (modelling choice)."""
+
+DEBUT_TAXE_TERRAINS_URBAINS_NON_BATIS = 1992
+"""First year of the taxe sur les terrains urbains non bâtis (loi n° 30-89,
+article 211-IV: 1 January of the third year following publication, i.e.
+1 January 1992), encoded in
+``taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum``."""
+
+DEBUT_PATENTE = 1976
+"""First year of the encoded patente rate schedule (article 5 as modified by
+the 1976 finance law, in force on 1 January 1976),
+encoded in ``taxes_locales.patente.taux.tableau_a_hors_classe``. The droit
+minimum and non-recouvrement parameters keep their 1964 consolidation dates."""
