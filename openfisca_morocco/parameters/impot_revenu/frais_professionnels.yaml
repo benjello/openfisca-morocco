@@ -10,12 +10,12 @@
 #   - 2007–2008 (LF n° 43-06 pour 2007, CGI art. 59-I-A) : 17 %, plafond 24 000 DH ;
 #   - 2009 (LF n° 40-08 pour 2009, art. 7-I) : 20 %, plafond 28 000 DH ;
 #   - 2010–2022 (LF n° 48-09 pour 2010) : 20 %, plafond 30 000 DH ;
-#   - à partir du 2023-01-01 (LF n° 50-22 pour 2023) : 35 % pour une
+#   - du 2023-01-01 au 2026-12-31 (LF n° 50-22 pour 2023) : 35 % pour une
 #     rémunération brute annuelle imposable n'excédant pas 78 000 DH, 25 %
 #     au-delà, avec un plafond de 35 000 DH dans les deux cas ;
-#   - à partir du 2027-01-01 (LF n° 60-26 pour 2027, art. 7, CGI art. 59-I-A,
-#     BO n° 7568 bis p. 9544) : 45 %, plafond de 35 000 DH ; le taux de 25 %
-#     (59-I-B) est abrogé. `taux_basse_remuneration` et
+#   - à partir du 2027-01-01 (LF n° 60-26 pour 2027, art. 7-I et 7-IV-11°,
+#     CGI art. 59-I-A, BO n° 7568 bis p. 9544 et 9566) : 45 %, plafond de
+#     35 000 DH ; le taux de 25 % (59-I-B) est abrogé. `taux_basse_remuneration` et
 #     `taux_haute_remuneration` valent tous deux 45 % : la formule
 #     (`where(base <= seuil, basse, haute)`) donne un taux uniforme, sans
 #     toucher au seuil de 78 000 DH, désormais sans effet.
@@ -53,7 +53,7 @@ taux_2010_2022:
 taux_basse_remuneration:
   description: >-
     Taux applicable depuis 2023 aux rémunérations brutes n'excédant pas le
-    seuil
+    seuil (taux unique de 45 % pour tous depuis 2027)
   unit: /1
   metadata:
     reference:
@@ -64,8 +64,16 @@ taux_basse_remuneration:
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
       2027-01-01:
         - title: >-
-            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-A), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — taux unique de 45 %
+            Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+            n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 59-I-A), BO
+            n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — taux
+            unique de 45 %
           href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-11°
+            (entrée en vigueur de l'art. 59 au 1er janvier 2027), BO n° 7568
+            bis du 11 décembre 2026 (texte arabe), p. 9566
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   values:
     2023-01-01:
       value: 0.35
@@ -74,6 +82,8 @@ taux_basse_remuneration:
 taux_haute_remuneration:
   description: >-
     Taux applicable depuis 2023 aux rémunérations brutes excédant le seuil
+    (aligné sur le taux unique de 45 % depuis 2027 ; l'ancien taux de 25 % est
+    abrogé)
   unit: /1
   metadata:
     reference:
@@ -84,8 +94,17 @@ taux_haute_remuneration:
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
       2027-01-01:
         - title: >-
-            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-B abrogé : le taux de 25 % disparaît), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — aligné sur le taux unique de 45 %
+            Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+            n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 59-I-A et
+            59-I-B abrogé : le taux de 25 % disparaît), BO n° 7568 bis du
+            11 décembre 2026 (texte arabe), p. 9544 — aligné sur le taux unique
+            de 45 %
           href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-11°
+            (entrée en vigueur de l'art. 59 au 1er janvier 2027), BO n° 7568
+            bis du 11 décembre 2026 (texte arabe), p. 9566
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   values:
     2023-01-01:
       value: 0.25
@@ -134,8 +153,16 @@ plafond:
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
       2027-01-01:
         - title: >-
-            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 59-I-A), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — plafond de 35 000 DH maintenu
+            Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+            n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 59-I-A), BO
+            n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544 — plafond
+            de 35 000 DH maintenu
           href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-11°
+            (entrée en vigueur de l'art. 59 au 1er janvier 2027), BO n° 7568
+            bis du 11 décembre 2026 (texte arabe), p. 9566
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   values:
     2007-01-01:
       value: 24000.0

@@ -1,8 +1,9 @@
 # IR: professional, rental and capital income
 
 This page documents the categories added to the `impot_revenu` pipeline for the
-2026 rules. The salarial pipeline is unchanged and runs from 2007 (see the
-historical scales in [coverage](coverage.md)).
+2026 rules, together with the 2027 update of LF n° 60-26 for the salary scale,
+professional expenses and family deduction. The salarial pipeline runs from
+2007 (see the historical scales in [coverage](coverage.md)).
 
 ## Scope
 
@@ -21,9 +22,25 @@ historical scales in [coverage](coverage.md)).
 | Capital total | `impot_capitaux_mobiliers` | Sum of the three liberatory tax leaves (the plus-values leaf carries two rates) |
 | Household total | `impot_sur_le_revenu_menage` | Sum of members' global IR and capital taxes |
 
-The barème is unchanged from 2025: 0 % up to 40,000 DH, then 10 %, 20 %, 30 %,
-34 % and 37 % (art. 73-I). The family deduction is 600 DH per dependent, capped
-at 3,600 DH, from 2026 (Loi de finances n° 50-25, art. 7; art. 74).
+The salary barème (art. 73-I) is unchanged from 2025 through 2026: 0 % up to
+40,000 DH, then 10 %, 20 %, 30 %, 34 % and 37 %. LF n° 60-26 replaces it with
+transitional annual schedules for 2027–2030 (art. 247-XXXXVII) and the target
+2031 schedule (art. 73-I):
+
+- **2027:** 0 % up to 60,000 DH, then 10 % (60,001–80,000), 20 %
+  (80,001–100,000), 34 % (100,001–180,000), 37 % above;
+- **2028:** 0 % up to 60,000 DH, then 10 % (60,001–100,000), 25 %
+  (100,001–200,000), 37 % above;
+- **2029:** 0 % up to 60,000 DH, then 10 % (60,001–130,000), 20 %
+  (130,001–200,000), 35 % above;
+- **2030:** 0 % up to 60,000 DH, then 10 % (60,001–150,000), 20 %
+  (150,001–200,000), 30 % above;
+- **2031 and after:** 0 % up to 60,000 DH, then 10 % (60,001–150,000), 20 %
+  (150,001–500,000), 30 % above.
+
+From 2027 the family deduction is 700 DH per dependent, capped at 4,200 DH
+(LF n° 60-26; art. 74), and the professional-expense forfait is a flat 45 %
+capped at 35,000 DH (art. 59-I-A; the 25 % rate of art. 59-I-B is repealed).
 
 ## Article coverage (arts. 21–86)
 
@@ -46,7 +63,7 @@ at 3,600 DH, from 2026 (Loi de finances n° 50-25, art. 7; art. 74).
 | 67, 68 | out — taxable event and exemptions |
 | 70, 70 bis | out — net profit on disposals (the 65 computation is used for property) |
 | 71, 72 | out — tax period and place |
-| 73 | modelled — barème and specific rates |
+| 73 | modelled — barème, 2027–2030 transitional schedules and specific rates |
 | 74 | modelled — family deduction; the dependent conditions in 74-II are inputs |
 | 75–81 | partial — the family reductions are imputed on the pension withholding (75); other reductions, the 80 % foreign-pension reduction (76) and related rules out |
 | 82–86 | out — declaration and payment procedure |
@@ -199,13 +216,15 @@ marginal rate for the household.
 Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
 
 - The salarial pipeline uses the historical scales from 2007 (2007–2008, 2009,
-  2010–2024), the corresponding professional-expense deduction on gross taxable
-  pay before contributions (17 % capped at 24 000 DH in 2007–2008; 20 % capped
+  2010–2024, 2025–2026), the 2027–2030 transitional schedules of
+  art. 247-XXXXVII and the 2031 target scale of art. 73-I (LF n° 60-26). The
+  corresponding professional-expense deduction on gross taxable pay before
+  contributions runs from 17 % capped at 24 000 DH in 2007–2008; 20 % capped
   at 28 000 DH in 2009; 20 % capped at 30 000 DH from 2010 to 2022; 35 %/25 %
-  capped at 35 000 DH from 2023, where the 78 000 DH threshold switches the
-  whole forfait to 25 %) and the family deduction (180 DH in 2007–2008, 360 DH
-  from 2009 to 2024, 500 DH in 2025, 600 DH from 2026). IR before 2007 is not
-  modelled.
+  capped at 35 000 DH from 2023 to 2026, where the 78 000 DH threshold switches
+  the whole forfait to 25 %; and a flat 45 % capped at 35 000 DH from 2027.
+  The family deduction is 180 DH in 2007–2008, 360 DH from 2009 to 2024, 500 DH
+  in 2025, 600 DH in 2026 and 700 DH from 2027. IR before 2007 is not modelled.
 - Rental, capital and foreign-income rules are encoded **from 2026 only**
   (pension taxation runs from 2007, including the 2025 50 % IR reduction on
   base schemes).
@@ -235,7 +254,7 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
   rental or capital input, even if another household is the one being
   inspected.
 - The family deduction is 180 DH per dependent in 2007–2008, 360 DH from 2009
-  to 2024, 500 DH in 2025 and 600 DH from 2026.
+  to 2024, 500 DH in 2025, 600 DH in 2026 and 700 DH from 2027.
 
 ## Rental withholding
 
@@ -296,10 +315,16 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
 - the float32 storage of the turnover can move a duty just across a band edge
   (for example a computed 1,000.00003 falls in the 1,001–2,500 band);
 - the dividend schedule after 2027 and the extension of the 2026 rates to later
-  years, which are not separately justified.
+  years, which are not separately justified;
+- other LF n° 60-26 IR provisions: the specific withholding rates of
+  art. 247-XXXXVIII (28 %, 26 %, 24 % and 22 %), the 50 % allowance of
+  art. 247-XXXXIX for RNS, CPU and auto-entrepreneur income, the pension
+  amendments (art. 57-27°, 58), and the other IR article amendments
+  (art. 57-16°, 63-II-A, 82, 82 bis, 160 bis, 173-IV, 241 bis).
 
-The rates encoded are those of the CGI 2026 edition. The reviewed text is the
-2026 consolidated edition in the project corpus
+The rates encoded are those of the CGI 2026 consolidated edition and, for the
+2027–2031 salary schedules, professional expenses and family deduction, of
+Loi de finances n° 60-26 (BO n° 7568 bis, Arabic edition). The reviewed CGI text is the 2026 consolidated edition in the project corpus
 (consolidated `CGI-2026-FR`),
 which reproduces the *Bulletin Officiel* and states that the Arabic edition
 controls in case of divergence.
@@ -309,11 +334,14 @@ controls in case of divergence.
 - [Code Général des Impôts (DGI)](https://www.tax.gov.ma) :
   - Article 25 (global income)
   - Articles 30 to 39 (professional income)
+  - Article 59 (professional-expense forfait, as amended from 2027 by Loi de finances n° 60-26, art. 7-I and 7-IV-11°)
   - Articles 61 and 64 (rental income and 40 % abatement)
   - Articles 66 and 69 (capital income)
-  - Article 73 (barème and specific rates)
-  - Article 74 (family deduction, as amended by Loi de finances n° 50-25 for 2026)
+  - Article 73 (barème, including the 2031 target schedule of Loi de finances n° 60-26, art. 7-I and 7-IV-13°)
+  - Article 74 (family deduction, as amended by Loi de finances n° 50-25 for 2026 and Loi de finances n° 60-26 from 2027, art. 7-I and 7-IV-14°)
   - Article 160 bis (rental withholding)
+  - Article 247-XXXXVII (2027–2030 transitional schedules, Loi de finances n° 60-26)
+- [Loi de finances n° 60-26 pour l'année budgétaire 2027, BO n° 7568 bis du 11 décembre 2026 (texte arabe)](https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf)
 
 ## Tests
 
@@ -332,6 +360,8 @@ ceiling and the 20 % rental option. `ir_patrimoine.yaml` covers the property
 profit computation, both exemptions, the foreign-income base and the two foreign
 capital rates.
 
-`openfisca_morocco/tests/test_ir_categories_gating.py` checks that the
+`openfisca_morocco/tests/test_ir_historical.py` checks the 2027–2031 annual and
+monthly schedules, the 45 % professional-expense forfait and the 700 DH family
+deduction; `openfisca_morocco/tests/test_ir_categories_gating.py` checks that the
 2026-only rules raise before 2026 and that professional net income applies in
 2025.

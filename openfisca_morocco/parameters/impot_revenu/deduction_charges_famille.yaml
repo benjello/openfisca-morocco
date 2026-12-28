@@ -11,13 +11,15 @@
 #   - 500 DH en 2025, plafond de 3 000 DH (LF n° 60-24 pour 2025, art. 8) ;
 #   - 600 DH en 2026, plafond de 3 600 DH (LF n° 50-25 pour 2026, art. 7) ;
 #   - 700 DH à partir de 2027, plafond de 4 200 DH = 6 × 700 (LF n° 60-26 pour
-#     2027, art. 7, CGI art. 74-I, BO n° 7568 bis p. 9545).
+#     2027, art. 7-I et 7-IV-14°, CGI art. 74-I, BO n° 7568 bis p. 9545 et
+#     9566).
 description: Déduction pour charges de famille - article 74 du CGI
 documentation: |-
   Déduction pour charges de famille de l'article 74 : 700 DH par personne à
-  charge depuis 2027 (600 DH en 2026, 500 DH en 2025, 360 DH de 2009 à 2024, 180 DH en
-  2007–2008), dans la limite de six personnes. La déduction s'impute sur l'IR
-  brut, après le barème ; ce n'est pas un quotient familial.
+  charge depuis 2027 (600 DH en 2026, 500 DH en 2025, 360 DH de 2009 à 2024,
+  180 DH en 2007–2008), dans la limite de six personnes (plafond annuel de
+  4 200 DH depuis 2027). La déduction s'impute sur l'IR brut, après le barème ;
+  ce n'est pas un quotient familial.
 montant_par_personne:
   description: Montant annuel déduit par personne à charge
   unit: currency-MAD
@@ -47,8 +49,16 @@ montant_par_personne:
           href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=25
       2027-01-01:
         - title: >-
-            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 74-I), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9545 — 700 DH par personne, plafond de 4 200 DH
+            Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+            n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 74-I), BO
+            n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9545 — 700 DH par
+            personne, plafond de 4 200 DH
           href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=17
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-14°
+            (entrée en vigueur de l'art. 74-I au 1er janvier 2027), BO n° 7568
+            bis du 11 décembre 2026 (texte arabe), p. 9566
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   values:
     2007-01-01:
       value: 180.0
@@ -87,6 +97,18 @@ nombre_maximum_personnes:
             Loi de finances n° 50-25 pour l'année budgétaire 2026, BO n° 7465 bis
             (plafond de 3 600 DH, soit 6 personnes à 600 DH), p. 3833
           href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=25
+      2027-01-01:
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+            n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 74-I), BO
+            n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9545 — plafond de
+            4 200 DH, soit 6 personnes à 700 DH
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=17
+        - title: >-
+            Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-14°
+            (entrée en vigueur de l'art. 74-I au 1er janvier 2027), BO n° 7568
+            bis du 11 décembre 2026 (texte arabe), p. 9566
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   values:
     2007-01-01:
       value: 6

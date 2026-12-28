@@ -292,9 +292,10 @@
     deduction_charges_famille: 3000  # 6 × 500, et non 7 × 500
     impot_sur_le_revenu: 2000
 
-# LF n° 60-26 pour 2027, art. 7 (BO n° 7568 bis du 11 décembre 2026, texte arabe,
-# pp. 9544-9545 et 9554-9555). Salarié type : brut imposable 120 000 DH, sans
-# cotisations, une personne à charge.
+# LF n° 60-26 pour 2027, art. 7-I et 7-IV-11°, 13°, 14° (BO n° 7568 bis du
+# 11 décembre 2026, texte arabe, pp. 9541, 9544-9545, 9554-9555 et 9566).
+# Salarié type : brut imposable 120 000 DH, sans cotisations, une personne à
+# charge.
 # Frais professionnels (art. 59-I-A) : 45 % × 120 000 = 54 000 → plafonné à 35 000.
 # Net imposable : 120 000 − 35 000 = 85 000.
 - name: 2027 — barème transitoire (art. 247-XXXXVII), frais pro 45 %, déduction 700 DH
@@ -317,12 +318,29 @@
   period: 2027
   absolute_error_margin: 0.01
   input:
-    salaire_brut_global: 90000
+    salaire_brut_global: 60000
     elements_exoneres: 0
     cotisations_sociales_obligatoires: 0
     nombre_personnes_a_charge: 0
   output:
-    frais_professionnels: 35000  # 45 % × 90 000 = 40 500, plafonné
+    frais_professionnels: 27000  # 45 % × 60 000, sous le plafond de 35 000
+    salaire_net_imposable: 33000
+    ir_brut: 0
+    impot_sur_le_revenu: 0
+
+- name: 2027 — seuil d'exonération annuel exact de 60 000 DH de net imposable
+  period: 2027
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 95000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 0
+  output:
+    frais_professionnels: 35000  # 45 % × 95 000 = 42 750, plafonné
+    salaire_net_imposable: 60000
+    ir_brut: 0
+    impot_sur_le_revenu: 0
 
 - name: 2027 — plafond de 6 personnes à charge (4 200 DH = 6 × 700)
   period: 2027
@@ -349,3 +367,18 @@
     ir_brut: 2500  # (85 000 − 60 000) × 10 %
     deduction_charges_famille: 700
     impot_sur_le_revenu: 1800
+
+- name: 2031 — barème cible, tranche haute à 30 % au-delà de 500 000 DH
+  period: 2031
+  absolute_error_margin: 0.01
+  input:
+    salaire_brut_global: 600000
+    elements_exoneres: 0
+    cotisations_sociales_obligatoires: 0
+    nombre_personnes_a_charge: 0
+  output:
+    frais_professionnels: 35000
+    salaire_net_imposable: 565000
+    # 10 % × 90 000 + 20 % × 350 000 + 30 % × 65 000 = 9 000 + 70 000 + 19 500
+    ir_brut: 98500
+    impot_sur_le_revenu: 98500

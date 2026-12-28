@@ -6,7 +6,7 @@
 # modélisation : seuils et sommes à déduire divisés par douze, seuils arrondis
 # au centime).
 #
-# Sept régimes sont encodés :
+# Neuf régimes sont encodés :
 #   - du 2007-01-01 au 2008-12-31 (barème annuel de la Loi de finances n° 43-06
 #     pour 2007, BO n° 5487 bis p. 36, divisé par 12) :
 #       0 % jusqu'à 2 000 DH ; 15 % de 2 000 à 2 500 ;
@@ -32,8 +32,8 @@
 #       34 % de 8 333,33 à 15 000 ; 37 % au-delà.
 #     (sommes à déduire : 0 / 333,33 / 833,33 / 1 500 / 1 833,33 / 2 283,33)
 #   - 2027 à 2030 (barèmes transitoires de l'article 247-XXXXVII, LF n° 60-26,
-#     BO n° 7568 bis p. 9554-9555, divisés par 12 ; la loi ne publie aucune
-#     table mensuelle) :
+#     art. 7-I, BO n° 7568 bis p. 9554-9555, divisés par 12 ; la loi ne publie
+#     aucune table mensuelle) :
 #       2027 : 0 % jusqu'à 5 000 DH ; 10 % de 5 000 à 6 666,67 ;
 #              20 % de 6 666,67 à 8 333,33 ; 34 % de 8 333,33 à 15 000 ;
 #              37 % au-delà.
@@ -44,7 +44,7 @@
 #       2030 : 0 % jusqu'à 5 000 ; 10 % de 5 000 à 12 500 ;
 #              20 % de 12 500 à 16 666,67 ; 30 % au-delà.
 #   - à partir du 2031-01-01 (barème cible de l'article 73-I modifié, LF
-#     n° 60-26, BO n° 7568 bis p. 9544, divisé par 12) :
+#     n° 60-26, art. 7-IV-13°, BO n° 7568 bis p. 9544 et 9566, divisé par 12) :
 #       0 % jusqu'à 5 000 ; 10 % de 5 000 à 12 500 ;
 #       20 % de 12 500 à 41 666,67 ; 30 % au-delà.
 #   Les tranches inutilisées d'un barème plus court sont neutralisées par
@@ -53,7 +53,7 @@
 # Les seuils mensuels sont arrondis au centime. La retenue est calculée sur le
 # salaire net imposable du mois, après cotisations sociales et frais
 # professionnels ; la déduction pour charges de famille est appliquée ensuite.
-description: Barème mensuel de la retenue à la source sur les salaires - article 73-I du CGI
+description: Barème mensuel de la retenue à la source sur les salaires - articles 73-I et 247-XXXXVII du CGI
 metadata:
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
@@ -61,7 +61,7 @@ metadata:
     Barème mensuel dérivé de la retenue à la source (choix de modélisation :
     barème annuel de l'article 73-I divisé par douze avec seuils arrondis au
     centime ; faute de table mensuelle ou de règle de conversion publiée au
-    Bulletin officiel). Sept régimes couvrent 2007–2008, 2009, 2010–2024,
+    Bulletin officiel). Neuf régimes couvrent 2007–2008, 2009, 2010–2024,
     2025–2026, 2027, 2028, 2029, 2030 (barèmes transitoires distincts) et 2031
     et après. C'est une estimation de paie : la régularisation annuelle
     et le crédit des retenues mensuelles ne sont pas modélisés. Avec un salaire
@@ -96,16 +96,57 @@ metadata:
         href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
     2027-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 247-XXXXVII — table mensuelle dérivée du barème transitoire 2027 divisé par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9554
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          table mensuelle dérivée du barème transitoire 2027 divisé par douze :
+          choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9554
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=26
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-I
+          (entrée en vigueur au 1er janvier 2027 des modifications de la CGI,
+          dont l'art. 247), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+          p. 9541
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=13
     2028-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 247-XXXXVII — tables mensuelles dérivées des barèmes transitoires 2028–2030 divisés par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9555
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          table mensuelle dérivée du barème transitoire 2028 divisé par douze :
+          choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
+    2029-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          table mensuelle dérivée du barème transitoire 2029 divisé par douze :
+          choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
+    2030-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          table mensuelle dérivée du barème transitoire 2030 divisé par douze :
+          choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
     2031-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour 2027, art. 7 (CGI art. 73-I modifié, à partir de 2031 — table mensuelle dérivée du barème cible divisé par douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 73-I modifié,
+          barème cible — table mensuelle dérivée du barème annuel divisé par
+          douze : choix de modélisation), BO n° 7568 bis du 11 décembre 2026
+          (texte arabe), p. 9544
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-13°
+          (entrée en vigueur du barème de l'art. 73-I au 1er janvier 2031,
+          sous réserve des barèmes transitoires 2027–2030 de l'art.
+          247-XXXXVII), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+          p. 9566
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   threshold_unit: currency-MAD
   rate_unit: /1
 brackets:

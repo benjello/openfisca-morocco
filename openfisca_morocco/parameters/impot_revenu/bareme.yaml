@@ -1,7 +1,7 @@
 # Barème progressif annuel de l'impôt sur le revenu (IR).
 # Article 73-I du Code Général des Impôts (Loi n° 43-06).
 #
-# Sept régimes sont encodés :
+# Neuf régimes sont encodés :
 #   - du 2007-01-01 au 2008-12-31 (LF n° 43-06 pour 2007, BO n° 5487 bis p. 36) :
 #       ≤ 24 000 DH : 0 % ; 24 001–30 000 : 15 % ; 30 001–45 000 : 25 % ;
 #       45 001–60 000 : 35 % ; 60 001–120 000 : 40 % ; > 120 000 : 42 %
@@ -15,7 +15,7 @@
 #       ≤ 40 000 DH : 0 % ; 40 001–60 000 : 10 % ; 60 001–80 000 : 20 % ;
 #       80 001–100 000 : 30 % ; 100 001–180 000 : 34 % ; > 180 000 : 37 %
 #   - 2027 à 2030 : barèmes transitoires de l'article 247-XXXXVII du CGI (LF
-#     n° 60-26 pour 2027, art. 7, BO n° 7568 bis p. 9554-9555), un par année :
+#     n° 60-26 pour 2027, art. 7-I, BO n° 7568 bis p. 9554-9555), un par année :
 #       2027 : ≤ 60 000 : 0 % ; 60 001–80 000 : 10 % ; 80 001–100 000 : 20 % ;
 #              100 001–180 000 : 34 % ; > 180 000 : 37 %
 #       2028 : ≤ 60 000 : 0 % ; 60 001–100 000 : 10 % ; 100 001–200 000 : 25 % ;
@@ -25,22 +25,23 @@
 #       2030 : ≤ 60 000 : 0 % ; 60 001–150 000 : 10 % ; 150 001–200 000 : 20 % ;
 #              > 200 000 : 30 %
 #   - à partir du 2031-01-01 : barème cible de l'article 73-I modifié (LF
-#     n° 60-26, BO n° 7568 bis p. 9544) :
+#     n° 60-26, art. 7-IV-13°, BO n° 7568 bis p. 9544 et 9566) :
 #       ≤ 60 000 : 0 % ; 60 001–150 000 : 10 % ; 150 001–500 000 : 20 % ;
 #       > 500 000 : 30 %
 #   Les tranches inutilisées d'un barème plus court sont neutralisées par
 #   `value: null`.
-description: Barème de l'impôt sur le revenu - article 73-I du CGI
+description: Barème de l'impôt sur le revenu - articles 73-I et 247-XXXXVII du CGI
 metadata:
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
   documentation: |-
-    Barème progressif annuel de l'IR (article 73-I du CGI). Sept régimes sont
-    encodés : CGI 2007 (2007–2008), LF n° 40-08 (2009), LF n° 48-09 (2010–2024),
-    LF n° 60-24 (2025–2026), barèmes transitoires 2027, 2028, 2029 et 2030 de
-    l'article 247-XXXXVII (LF n° 60-26), puis barème cible de l'article 73-I à
-    partir de 2031 (tranches inutilisées neutralisées par `null`). Le barème s'applique au revenu global
-    imposable déjà calculé ; le quotient familial n'est pas modélisé.
+    Barème progressif annuel de l'IR (articles 73-I et 247-XXXXVII du CGI).
+    Neuf régimes sont encodés : CGI 2007 (2007–2008), LF n° 40-08 (2009),
+    LF n° 48-09 (2010–2024), LF n° 60-24 (2025–2026), barèmes transitoires
+    2027, 2028, 2029 et 2030 de l'article 247-XXXXVII (LF n° 60-26), puis
+    barème cible de l'article 73-I à partir de 2031 (tranches inutilisées
+    neutralisées par `null`). Le barème s'applique au revenu global imposable
+    déjà calculé ; le quotient familial n'est pas modélisé.
   reference:
     2007-01-01:
       - title: >-
@@ -65,16 +66,52 @@ metadata:
         href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
     2027-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 247-XXXXVII — barème transitoire 2027), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9554
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          barème transitoire 2027), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9554
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=26
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-I
+          (entrée en vigueur au 1er janvier 2027 des modifications de la CGI,
+          dont l'art. 247), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+          p. 9541
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=13
     2028-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 247-XXXXVII — barèmes transitoires 2028, 2029 et 2030), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9555
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          barème transitoire 2028), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
+    2029-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          barème transitoire 2029), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
+    2030-01-01:
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 247-XXXXVII —
+          barème transitoire 2030), BO n° 7568 bis du 11 décembre 2026 (texte
+          arabe), p. 9555
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=27
     2031-01-01:
       - title: >-
-          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7 (CGI art. 73-I modifié — barème cible à partir du 1er janvier 2031, art. 7-XIII), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9544
+          Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+          n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 73-I modifié —
+          barème cible), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+          p. 9544
         href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=16
+      - title: >-
+          Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV-13°
+          (entrée en vigueur du barème de l'art. 73-I au 1er janvier 2031,
+          sous réserve des barèmes transitoires 2027–2030 de l'art.
+          247-XXXXVII), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+          p. 9566
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
   threshold_unit: currency-MAD
   rate_unit: /1
 brackets:
