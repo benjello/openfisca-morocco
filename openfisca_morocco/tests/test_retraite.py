@@ -436,6 +436,54 @@ def test_rcar_pension_caps_samcr_at_salaire_plafond():
     )
 
 
+def test_cnss_vieillesse_no_minimum_before_1996_and_minimum_from_1996():
+    # Loi n° 18-96 and décret n° 2-96-318: the 500 DH minimum starts 1996-01-01.
+    pre = _person(
+        period="1995-12",
+        birth=_birth(60, period="1995-12"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 600),
+    )
+    post = _person(
+        period="1996-01",
+        birth=_birth(60, period="1996-01"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 600),
+    )
+    assert _value(pre, "pension_vieillesse_cnss", period="1995-12") == pytest.approx(
+        300
+    )
+    assert _value(post, "pension_vieillesse_cnss", period="1996-01") == pytest.approx(
+        500
+    )
+
+
+def test_cnss_invalidite_no_minimum_before_1996_and_minimum_from_1996():
+    # Loi n° 18-96 and décret n° 2-96-318: the 500 DH minimum starts 1996-01-01.
+    pre = _person(
+        period="1995-12",
+        birth=_birth(40, period="1995-12"),
+        invalidite_reconnue=("month", True),
+        duree_assurance_retraite=("year", 1080),
+        jours_assurance_douze_mois_invalidite=("year", 108),
+        salaire_moyen_reference_retraite=("month", 600),
+    )
+    post = _person(
+        period="1996-01",
+        birth=_birth(40, period="1996-01"),
+        invalidite_reconnue=("month", True),
+        duree_assurance_retraite=("year", 1080),
+        jours_assurance_douze_mois_invalidite=("year", 108),
+        salaire_moyen_reference_retraite=("month", 600),
+    )
+    assert _value(pre, "pension_invalidite_cnss", period="1995-12") == pytest.approx(
+        300
+    )
+    assert _value(post, "pension_invalidite_cnss", period="1996-01") == pytest.approx(
+        500
+    )
+
+
 def test_cnss_and_rcar_effective_date_boundaries():
     cnss = SYSTEM.parameters.prestations_sociales.retraites.cnss
     with pytest.raises(ParameterNotFoundError):

@@ -33,7 +33,7 @@ model later grows a career reconstruction engine, it can move to
 | Invalidity duration | 1 080 days, of which 108 in the twelve months before the incapacity; waived for an accident | art. 47 |
 | Invalidity rate | 50 % + 1 % per 216-day period beyond 3 240 days, capped at 70 %; + 10 % of the average salary for permanent third-person assistance | arts. 50-52 |
 | Survivors | 1 320 days minimum since 1 January 2023 (3 240 days before; loi 02-24 art. 57 / arts. 11 & 13); 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 57, 60-61, loi 02-24 |
-| Minimum pension | 500 DH (`1996-01-01`, décret 2-96-318); 600 DH (`2008-07-01`, décret 2-08-360); 1 000 DH (`2011-07-01`, décret 2-11-342); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
+| Minimum pension | No statutory minimum before `1996-01-01` (loi 18-96 and décret 2-96-318); 500 DH (`1996-01-01`); 600 DH (`2008-07-01`, décret 2-08-360); 1 000 DH (`2011-07-01`, décret 2-11-342); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
 | 2020 revalorisation | + 5 % on pensions in force before 1 January 2020, with a 100 DH monthly floor | décret 2-22-910 |
 
 The reference salary is the average of the salaries subject to contribution
@@ -102,8 +102,9 @@ Tracked in #258.
 ## Parameters and dates
 
 Every parameter file is dated in `openfisca_morocco/data/parameter_vintage.json`.
-The CNSS pension rules start on 27 July 1972, the RCAR rules on 4 October 1977, the
-minimum pension in 1996 (raised in 2002), the RCAR revision on 27 July 2021 and
-the CNSS 2020 revalorisation with effect from 1 January 2020. Simulating a
-period before the first encoded date raises `ParameterNotFoundError` instead of
-applying an anachronistic rate.
+The CNSS rules start on 27 July 1972, the RCAR rules on 4 October 1977, the
+statutory minimum pension on 1 January 1996 (loi 18-96 and décret 2-96-318;
+old-age and invalidity pensions use no minimum before that date), the RCAR
+revision on 27 July 2021 and the CNSS 2020 revalorisation with effect from
+1 January 2020. Simulating a period before the first encoded date raises
+`ParameterNotFoundError` instead of applying an anachronistic rate.
