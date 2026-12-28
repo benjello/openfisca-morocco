@@ -60,8 +60,8 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| SMIG and SMAG floors, seniority bonus, legal severance | `modeled` | `salaire_conforme_smig`, `salaire_conforme_smag`, `prime_anciennete_legale`, `indemnite_licenciement_legale` (2004-07+) | Code du travail arts. 350, 353, 356–358, 52–53 | Missing pay items and prorating: #259 |
-| Overtime, allowances, benefits in kind, paid leave | `modeled` | `remuneration_heures_supplementaires`, `heures_supplementaires_conformes`, `conges_jours_acquis`; benefits and allowances enter `salaire_brut_global` (2004-07+) | Code du travail arts. 196–202, 231–232, 238; Décret 2-04-570 | Missing pay items and prorating: #259 |
+| SMIG and SMAG floors, seniority bonus and reconstruction, legal severance, termination pay | `modeled` | `salaire_conforme_smig`, `salaire_conforme_smag`, `prime_anciennete_legale`, `anciennete_annees` (reconstructed or input), `indemnite_licenciement_legale` (2004-07+), `indemnite_preavis` (2005-01+), `dommages_interets_licenciement_abusif` (2004-07+) | Code du travail arts. 41, 43, 51–53, 55–58, 60–61, 350–353, 356–358; Décret 2-04-469 | — |
+| Overtime, allowances, benefits in kind, paid leave | `modeled` | `remuneration_heures_supplementaires` (cap enforced from 2005-01), `heures_supplementaires_conformes`, `conges_jours_acquis`, `indemnite_conges_payes`, `indemnite_conges_payes_solde_contrat`; benefits and allowances enter `salaire_brut_global` (2004-07+) | Code du travail arts. 196–202, 231–255; Décret 2-04-570 | — |
 
 ## Registration duties
 

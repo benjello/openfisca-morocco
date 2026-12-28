@@ -1,0 +1,112 @@
+# Délais de préavis de licenciement — décret n° 2-04-469 du 29 décembre 2004
+# (16 kaada 1425), BO n° 5280 du 6 janvier 2005, p. 23 (texte arabe au BO
+# n° 5279 du 3 janvier 2005, p. 11).
+#
+# Article 1er : pour la rupture unilatérale d'un contrat à durée indéterminée
+# (article 43 du Code du travail), le délai de préavis est de :
+# - cadres et assimilés : un mois pour moins d'un an d'ancienneté, deux mois de
+#   un à cinq ans, trois mois au-delà de cinq ans ;
+# - employés et ouvriers : huit jours pour moins d'un an d'ancienneté, un mois
+#   de un à cinq ans, deux mois au-delà de cinq ans.
+#
+# Le décret ne comporte pas de disposition expresse d'entrée en vigueur ; la
+# date 2005-01-01 est un choix de modélisation aligné sur le décret n° 2-04-570
+# (voir `debuts_modelisation.py`). L'article 2 abroge l'arrêté du 9 kaada 1370
+# (13 août 1951) et le décret n° 2-74-526 du 6 février 1975.
+description: Délais de préavis de licenciement - décret n° 2-04-469
+documentation: |-
+  Délais de préavis de licenciement du décret n° 2-04-469 (article 1er) :
+  cadres et assimilés (1, 2 ou 3 mois selon l'ancienneté) et employés et
+  ouvriers (8 jours, 1 mois ou 2 mois). Les montants en mois sont exprimés en
+  mois de salaire ; les 8 jours sont rapportés au mois de 26 jours ouvrables de
+  l'article 238 du Code du travail (`code_travail.conge_paye.jours_mensuels`).
+cadre_moins_1_an:
+  description: Préavis des cadres et assimilés ayant moins d'un an d'ancienneté
+  unit: month
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 1
+cadre_1_5_ans:
+  description: Préavis des cadres et assimilés ayant de un à cinq ans d'ancienneté
+  unit: month
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 2
+cadre_plus_5_ans:
+  description: Préavis des cadres et assimilés ayant plus de cinq ans d'ancienneté
+  unit: month
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 3
+employe_moins_1_an:
+  description: Préavis des employés et ouvriers ayant moins d'un an d'ancienneté
+  unit: day
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 8
+employe_1_5_ans:
+  description: Préavis des employés et ouvriers ayant de un à cinq ans d'ancienneté
+  unit: month
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 1
+employe_plus_5_ans:
+  description: Préavis des employés et ouvriers ayant plus de cinq ans d'ancienneté
+  unit: month
+  metadata:
+    reference:
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-469 du 29 décembre 2004, article 1er, BO n° 5280 du
+            6 janvier 2005, p. 23 (BO arabe n° 5279 du 3 janvier 2005, p. 11 ;
+            date d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur son entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=23
+  values:
+    2005-01-01:
+      value: 2

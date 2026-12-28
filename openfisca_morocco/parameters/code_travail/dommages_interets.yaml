@@ -1,0 +1,45 @@
+# Dommages-intérêts pour licenciement abusif — article 41 du Code du travail
+# (Loi n° 65-99, BO n° 5167 du 8 décembre 2003, p. 3989).
+#
+# En cas de licenciement abusif, le tribunal peut ordonner la réintégration ou
+# allouer des dommages-intérêts fixés à un mois et demi de salaire par année
+# de travail ou fraction d'année, dans la limite de trente-six mois. Entrée en
+# vigueur statutaire le 8 juin 2004 (article 589, p. 4135) ; la date
+# 2004-07-01 est un choix de modélisation correspondant au premier mois complet
+# (voir `debuts_modelisation.py`).
+description: Dommages-intérêts pour licenciement abusif - article 41 du Code du travail
+documentation: |-
+  Dommages-intérêts de l'article 41 : un mois et demi de salaire par année de
+  travail ou fraction d'année, plafonnés à trente-six mois de salaire. Le
+  licenciement abusif est constaté par le juge ; l'article 60 exclut ces
+  dommages-intérêts (comme l'indemnité de préavis) lorsque le salarié peut
+  prétendre à une pension de vieillesse à l'âge de la retraite, sauf régime
+  contractuel plus favorable.
+mois_par_annee:
+  description: Mois de salaire par année de travail ou fraction d'année (licenciement abusif)
+  unit: month
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail, article 41 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 3989 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=23
+  values:
+    2004-07-01:
+      value: 1.5
+plafond_mois:
+  description: Plafond des dommages-intérêts pour licenciement abusif, en mois de salaire
+  unit: month
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail, article 41 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 3989 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=23
+  values:
+    2004-07-01:
+      value: 36
