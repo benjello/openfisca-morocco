@@ -3,11 +3,13 @@
 Tests the statutory rules encoded from:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
+- Décrets n° 2-78-622, 2-79-691 modifié (dont 2-87-745, 2-91-51, 2-94-529,
+  2-96-808 et 2-01-2722) : montants et condition de salaire fixes depuis 1979
 - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715
   (condition de salaire de l'article 2 et montants)
 - Historical statutory schedules as a cross-check; the
-  amounts and ages follow Décrets 2-08-358 / 2-19-750 / 2-23-715 and 2-72-541
-  art. 6.
+  amounts follow Décrets 2-78-622, 2-87-745, 2-91-51, 2-94-529, 2-96-808,
+  2-08-358, 2-19-750 and 2-23-715, and the ages follow Décret 2-72-541 art. 6.
 """
 
 import pytest
@@ -94,11 +96,11 @@ def test_family_allowances_direct_input_override(tbs):
 
 
 def test_family_allowances_flat_rate_above_smig_threshold(tbs):
-    """Statutory check: above 60 % of the SMIG, the allowance is flat rate per child.
+    """Statutory check: above the 60 % SMIG/SMAG floor, the allowance is flat rate per child.
 
     The employer pays 6.40% contribution on gross salary, while the employee receives
     the statutory allowance regardless of whether their gross salary is just above
-    the 60 % SMIG threshold (3,000 DH), at the CNSS ceiling (6,000 DH), or high
+    the 60 % SMIG/SMAG threshold (3,000 DH), at the CNSS ceiling (6,000 DH), or high
     above the ceiling (50,000 DH).
     """
     sb = SimulationBuilder()

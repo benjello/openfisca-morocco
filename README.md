@@ -18,15 +18,15 @@ benefit system, grounded in primary legal sources (*Bulletin officiel* and CGI).
 
 | Domain | Scope | From | Reference |
 |---|---|---|---|
-| **Income tax (IR)** | Salaries (progressive scale, professional expenses, family deductions, monthly withholding); professional (net réel, net simplifié, CPU, auto-entrepreneur), rental, capital, property and pension income | 2010 / 2026 | [IR categories](docs/legislation/impot-revenu-categories.md) |
-| **Corporate tax (IS)** | Progressive/convergence rates (2023–2026) and minimum contribution (*cotisation minimale*) | 2023 / 2026 | [Corporate tax](docs/legislation/impot-societes.md) |
+| **Income tax (IR)** | Salaries (progressive scale, professional expenses, family deductions, monthly withholding); professional (net réel, net simplifié, CPU, auto-entrepreneur), rental, capital, property and pension income | 2007 / 2026 | [IR categories](docs/legislation/impot-revenu-categories.md) |
+| **Corporate tax (IS)** | Historical rates (2007–2022) and progressive/convergence rates (2023–2026); minimum contribution (*cotisation minimale*) rates and 1,500/3,000 DH minimum | 2007 / 2026 | [Corporate tax](docs/legislation/impot-societes.md) |
 | **Value-added tax (TVA)** | Monthly declaration, dated rates and transitional schedules, annual Article 104 deduction prorata | 2004 | [TVA prorata](docs/legislation/tva-prorata.md) |
-| **CNSS & AMO contributions** | Employee and employer contributions, ceilings, employer cost; TNS lump-sum contributions | 2002 / 2016 | [Coverage](docs/legislation/coverage.md) |
+| **CNSS & AMO contributions** | Employee and employer contributions, ceilings, employer cost; TNS lump-sum contributions | 2002 / 2006 | [Coverage](docs/legislation/coverage.md) |
 | **Short-term & health benefits** | CNSS IJM, maternity allowance (IJMat), death grant; bounded AMO reimbursement (TNR) | 1972 / 2005 | [Coverage matrix](docs/legislation/coverage-matrix.md) |
-| **Family allowances & ASD** | CNSS family allowances (6-child cap, 60 % SMIG condition); Direct Social Assistance (monthly, school-return, placement, exceptional) | 2008 / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
+| **Family allowances & ASD** | CNSS family allowances (6-child cap, 60 % SMIG/SMAG condition); Direct Social Assistance (monthly, school-return, placement, exceptional) | 1979 / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
 | **Unemployment & pensions** | Unemployment benefit (IPE); CNSS old-age (incl. Loi 02-24), invalidity & survivor pensions; RCAR general scheme | 1972 / 2014 | [IPE](docs/legislation/indemnite-perte-emploi.md) · [Retirement](docs/legislation/retraite.md) |
-| **Local taxes** | *Taxe d'habitation*, *taxe de services communaux*, *taxe professionnelle*, TNB, *taxe de séjour*, *taxe sur les débits de boissons* | 2008 / 2021 | [Local taxes](docs/legislation/taxes-locales.md) |
-| **Registration, stamp & excises** | Registration duties, land conservation fees, stamp duty, insurance tax, TIC & price compensation | 2026 | [Registration](docs/legislation/enregistrement.md) · [Other taxes](docs/legislation/autres-droits.md) · [Excises](docs/legislation/accises.md) |
+| **Local taxes** | *Taxe d'habitation* (taxe urbaine before 2008), *taxe de services communaux* (taxe d'édilité before 2008), *taxe professionnelle* (impôt des patentes before 2008), TNB, *taxe de séjour*, *taxe sur les débits de boissons* | 1976 / 2021 | [Local taxes](docs/legislation/taxes-locales.md) |
+| **Registration, stamp & excises** | Registration duties, land conservation fees, stamp duty, insurance tax, TIC & price compensation | 2021 / 2026 | [Registration](docs/legislation/enregistrement.md) · [Other taxes](docs/legislation/autres-droits.md) · [Excises](docs/legislation/accises.md) |
 | **Labour code** | SMIG/SMAG floors, overtime, paid leave, seniority bonus, severance pay | 2004 | [Labour code](docs/legislation/code-travail.md) |
 
 Entities: `Person`, `Household`, `Company`. See the

@@ -196,6 +196,8 @@ marginal rate for the household.
 
 ## Before 2026
 
+Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
+
 - The salarial pipeline uses the historical scales from 2007 (2007–2008, 2009,
   2010–2024), the corresponding professional-expense deduction on gross taxable
   pay before contributions (17 % capped at 24 000 DH in 2007–2008; 20 % capped
@@ -220,9 +222,10 @@ marginal rate for the household.
 - The AMO and pension contributions on forfait income are modelled from 2019
   (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
   follow the 2026 regimes.
-- The default CNSS/AMO chain starts in 2016. For 2007–2015, supply
-  `cotisations_sociales_obligatoires` explicitly; otherwise the contribution
-  layer raises before the IR is calculated.
+- The default CNSS/AMO chain starts in 2002-04 (CNSS) and 2006-01 (AMO).
+  From 2007 the annual contribution deduction computes from monthly
+  `salaire_brut` without an explicit override; before 2006-01 the AMO
+  parameters are absent.
 - From 2026, foreign income is taken at its gross positive amount: a negative
   `revenus_etrangers_bruts` is clamped to zero; before 2026 a nonzero negative
   input raises. Foreign capital income must use
@@ -257,6 +260,8 @@ withholding here, which is lost because no restitution is modelled.
    total.
 
 ## Not modelled
+
+Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
 
 - the art. 40-I last paragraph and art. 42 bis: the surplus of service turnover
   above 80,000 DH for a single client, withheld at 30 % (art. 73-II-G-8°); the

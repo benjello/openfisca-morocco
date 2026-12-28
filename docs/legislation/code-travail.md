@@ -1,4 +1,4 @@
-# Code du travail: pay items, overtime, paid leave and SMIG
+# Code du travail: pay items, overtime, paid leave and SMIG/SMAG
 
 This page documents the labour-code pay items computed on the `Person` entity
 for **monthly** or **annual** periods from **July 2004**:
@@ -7,15 +7,17 @@ for **monthly** or **annual** periods from **July 2004**:
 - the statutory **severance pay** (*indemnité de licenciement*, arts. 52–53);
 - **overtime** pay and its annual cap (arts. 196–202, décret n° 2-04-570);
 - **paid leave** accrual (arts. 231–232, 238);
-- the **SMIG** floor and a compliance check (art. 356).
+- the **SMIG and SMAG** floors and compliance checks (arts. 356–358).
 
 The rules are encoded from Loi n° 65-99 portant Code du travail (BO n° 5167 du
 8 décembre 2003, complété par le BO n° 5210) and décret n° 2-04-570 du
 29 décembre 2004 (BO n° 5280). The Code entered into force on **8 June 2004**,
 six months after publication (article 589); the model starts in July 2004, the
-first full month and the start of the SMIG series. The SMIG series is taken from the decrees fixing
-the non-agricultural minimum wage, including décret n° 2.24.1122 for 2025
-(BO n° 7367) and décret n° 2.25.983 for 2026 (BO n° 7469).
+first full month and the start of the SMIG/SMAG series. The SMIG and SMAG
+series are taken from the decrees fixing the non-agricultural and agricultural
+minimum wages (arts. 356–358), including décret n° 2.24.1122 for 2025
+(BO n° 7367) and décret n° 2.25.983 for 2026 (BO n° 7469); the 2025 and 2026
+SMAG increases take effect on 1 April.
 
 ## Gross pay and taxable pay
 
@@ -209,6 +211,8 @@ An annual `salaire_de_base` is divided over the months like the other salary
 inputs.
 
 ## Limitations
+
+Missing pay items and prorating gaps are tracked in #259.
 
 - **Article 353 base is caller-built.** The package does not sort salary
   components into the included and excluded categories; `salaire_de_base` is

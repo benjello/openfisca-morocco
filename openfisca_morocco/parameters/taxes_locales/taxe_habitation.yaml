@@ -1,14 +1,24 @@
 # Taxe d'habitation (loi n° 47-06 relative à la fiscalité des collectivités
-# territoriales, articles 19 à 32).
+# territoriales, articles 19 à 32) et, avant 2008, taxe urbaine (loi n° 37-89
+# relative à la taxe urbaine, BO n° 4027 du 3 janvier 1990).
 #
-# Sources : loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
-# articles 22 (exonérations), 24 (abattement), 27 (barème) et 28 (franchise),
-# p. 1266-1268 ; loi n° 07-20, BO n° 7014 du 19 août 2021, article 28
-# (franchise portée à 200 DH), p. 1191.
+# Sources :
+# - loi n° 37-89, BO n° 4027 du 3 janvier 1990 (dahir n° 1-89-228), articles 4
+#   (exonération de cinq ans), 12 (abattement de 75 %), 13 (barème et
+#   non-recouvrement des cotisations inférieures à 10 DH), p. 29-30 ;
+# - dahir n° 1-63-339 du 16 novembre 1963, BO n° 2670 du 27 décembre 1963,
+#   article 3 (réduction de moitié dans l'ex-province de Tanger), p. 2019 ;
+# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195), articles 22
+#   (exonérations), 24 (abattement), 27 (barème) et 28 (franchise), p. 1266-1268 ;
+# - loi n° 07-20, BO n° 7014 du 19 août 2021, article 28 (franchise portée à
+#   200 DH), p. 1191.
 #
-# Le barème de l'article 27 est marginal : la DGI le publie avec les montants à
-# déduire (500, 2 500 et 6 500 DH), qui rétablissent la continuité entre les
-# tranches. La première tranche (0 à 5 000 DH) est exonérée.
+# Le barème de l'article 27 de la loi n° 47-06 est marginal : la DGI le publie
+# avec les montants à déduire (500, 2 500 et 6 500 DH), qui rétablissent la
+# continuité entre les tranches. La première tranche (0 à 5 000 DH) est
+# exonérée. Le barème de l'article 13 de la loi n° 37-89 (taxe urbaine) est
+# également progressif par tranches (0 / 3 000 / 6 000 / 12 000 / 24 000 /
+# 36 000 / 60 000 DH).
 #
 # La valeur locative n'est pas un taux national : elle est fixée localement par
 # la commission de recensement (article 23), puis révisée de 2 % tous les cinq
@@ -28,12 +38,19 @@ abattement_residence_principale:
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 37-89 relative à la taxe urbaine (dahir n° 1-89-228),
+            BO n° 4027 du 3 janvier 1990, article 12, p. 30
+          href: https://www.sgg.gov.ma/BO/bo_fr/1990/bo_4027_fr.pdf#page=30
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 24, p. 1267
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=13
   values:
+    1990-01-01:
+      value: 0.75
     2008-01-01:
       value: 0.75
 
@@ -42,28 +59,44 @@ reduction_ex_province_tanger:
   unit: /1
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Dahir n° 1-63-339 du 16 novembre 1963 instituant des mesures
+            d'atténuation fiscale en matière d'impôts directs dans la province
+            de Tanger, BO n° 2670 du 27 décembre 1963, article 3, p. 2019
+          href: https://www.sgg.gov.ma/BO/bo_fr/1963/bo_2670_fr.pdf#page=3
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 22-I-B, p. 1267
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=13
   values:
+    1990-01-01:
+      value: 0.5
     2008-01-01:
       value: 0.5
 
 duree_exoneration_construction_neuve:
   description: >-
-    Durée de l'exonération des constructions neuves affectées à l'habitation
-    principale, en années suivant celle de l'achèvement
+    Durée de l'exonération des constructions neuves, des additions de
+    constructions et des machines ou appareils affectés à la production de biens
+    ou de services, en années à compter de l'année d'achèvement ou d'installation
   unit: year
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 37-89 relative à la taxe urbaine (dahir n° 1-89-228),
+            BO n° 4027 du 3 janvier 1990, article 4, p. 29
+          href: https://www.sgg.gov.ma/BO/bo_fr/1990/bo_4027_fr.pdf#page=29
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 22-II, p. 1267
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=13
   values:
+    1990-01-01:
+      value: 5
     2008-01-01:
       value: 5
 
@@ -72,6 +105,12 @@ franchise:
   unit: currency-MAD
   metadata:
     reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 37-89 relative à la taxe urbaine (dahir n° 1-89-228),
+            BO n° 4027 du 3 janvier 1990, article 13 (cotisations inférieures à
+            10 DH non recouvrées), p. 30
+          href: https://www.sgg.gov.ma/BO/bo_fr/1990/bo_4027_fr.pdf#page=30
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
@@ -83,6 +122,8 @@ franchise:
             19 août 2021, article 28 (franchise portée à 200 DH), p. 1191
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=9
   values:
+    1990-01-01:
+      value: 10.0
     2008-01-01:
       value: 100.0
     2021-01-01:
@@ -124,3 +165,60 @@ bareme:
     threshold:
       2008-01-01:
         value: 40000.0
+
+bareme_taxe_urbaine:
+  description: >-
+    Barème marginal annuel de la taxe urbaine sur la valeur locative de
+    l'habitation (loi n° 37-89, article 13), applicable avant 2008
+  metadata:
+    threshold_unit: currency-MAD
+    rate_unit: /1
+    reference:
+      1990-01-01:
+        - title: >-
+            Loi n° 37-89 relative à la taxe urbaine (dahir n° 1-89-228),
+            BO n° 4027 du 3 janvier 1990, article 13, p. 30
+          href: https://www.sgg.gov.ma/BO/bo_fr/1990/bo_4027_fr.pdf#page=30
+  brackets:
+  - rate:
+      1990-01-01:
+        value: 0.0
+    threshold:
+      1990-01-01:
+        value: 0.0
+  - rate:
+      1990-01-01:
+        value: 0.10
+    threshold:
+      1990-01-01:
+        value: 3000.0
+  - rate:
+      1990-01-01:
+        value: 0.16
+    threshold:
+      1990-01-01:
+        value: 6000.0
+  - rate:
+      1990-01-01:
+        value: 0.20
+    threshold:
+      1990-01-01:
+        value: 12000.0
+  - rate:
+      1990-01-01:
+        value: 0.24
+    threshold:
+      1990-01-01:
+        value: 24000.0
+  - rate:
+      1990-01-01:
+        value: 0.28
+    threshold:
+      1990-01-01:
+        value: 36000.0
+  - rate:
+      1990-01-01:
+        value: 0.30
+    threshold:
+      1990-01-01:
+        value: 60000.0

@@ -35,7 +35,10 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES",
         "impot_revenu.frais_professionnels.taux_basse_remuneration",
     ),
-    ("DEBUT_RETENUE_MENSUELLE", "prestations_sociales.cotisations.amo"),
+    (
+        "DEBUT_RETENUE_MENSUELLE",
+        "impot_revenu.bareme_mensuel",
+    ),
     (
         "DEBUT_REVENUS_FONCIERS",
         "impot_revenu.revenus_categories.revenus_fonciers.abattement",
@@ -53,6 +56,38 @@ LIES_A_UN_PARAMETRE = [
     (
         "DEBUT_ABATTEMENT_PENSIONS_SEUIL",
         "impot_revenu.pensions.seuil_premiere_tranche",
+    ),
+    (
+        "DEBUT_IMPOT_SOCIETES",
+        "impot_societes.taux",
+    ),
+    (
+        "DEBUT_COTISATION_MINIMALE_IS",
+        "impot_societes.cotisation_minimale.taux_normal",
+    ),
+    (
+        "DEBUT_TAUX_REDUIT_CA",
+        "impot_societes.taux.taux_reduit_chiffre_affaires_3m",
+    ),
+    (
+        "DEBUT_TAUX_REDUIT_BENEFICE",
+        "impot_societes.taux.taux_reduit_benefice_300k",
+    ),
+    (
+        "DEBUT_IS_BAREME_TRANCHES",
+        "impot_societes.taux.seuil_tranche_3",
+    ),
+    (
+        "DEBUT_REFORME_IS_2023",
+        "impot_societes.taux.seuil_taux_eleve",
+    ),
+    (
+        "DEBUT_CM_TAUX_MAJORE",
+        "impot_societes.cotisation_minimale.taux_majore",
+    ),
+    (
+        "DEBUT_CM_TAUX_REDUIT_RESULTAT_POSITIF",
+        "impot_societes.cotisation_minimale.taux_reduit_resultat_positif",
     ),
     (
         "DEBUT_REGIMES_PROFESSIONNELS",
@@ -73,6 +108,30 @@ LIES_A_UN_PARAMETRE = [
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
+    (
+        "DEBUT_TAXE_URBAINE",
+        "taxes_locales.taxe_habitation.bareme_taxe_urbaine",
+    ),
+    (
+        "DEBUT_TAXE_EDILITE",
+        "taxes_locales.taxe_services_communaux.taux_urbain",
+    ),
+    (
+        "DEBUT_TAXE_DEBITS_BOISSONS",
+        "taxes_locales.taxe_debits_boissons.taux_maximum",
+    ),
+    (
+        "DEBUT_TAXE_SEJOUR",
+        "taxes_locales.taxe_sejour.tarif_communal",
+    ),
+    (
+        "DEBUT_TAXE_TERRAINS_URBAINS_NON_BATIS",
+        "taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal.zone_immeuble.minimum",
+    ),
+    (
+        "DEBUT_PATENTE",
+        "taxes_locales.patente.taux.tableau_a_hors_classe",
+    ),
 ]
 
 # Modelling decisions: no parameter starts at that date. The completeness
@@ -80,6 +139,10 @@ LIES_A_UN_PARAMETRE = [
 # constant listed here really has no parameter.
 SANS_PARAMETRE = {
     "DEBUT_REVENUS_ETRANGERS",
+    "DEBUT_IS_TAUX_PROGRESSIFS",
+    "DEBUT_IS_TAUX_PROPORTIONNELS_2022",
+    "DEBUT_CESSATION_TEMPORAIRE_CM",
+    "DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS",
 }
 
 # A period start compared with a number is a start guard that bypasses

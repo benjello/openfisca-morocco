@@ -23,6 +23,11 @@
 #
 # La valeur locative est déterminée localement (immeubles, matériel, outillage :
 # article 8) ; elle est une entrée du modèle, jamais un paramètre national.
+#
+# Avant 2008, l'impôt des patentes du dahir n° 1-61-442 s'applique au même
+# champ : ses taux, droit minimum et seuil de non-recouvrement sont encodés
+# dans ``patente.yaml`` ; les classes Tableau A/B ne se projettent pas sur les
+# classes C1/C2/C3 de 2008 (aucune correspondance légale).
 
 description: Taxe professionnelle
 documentation: |-
