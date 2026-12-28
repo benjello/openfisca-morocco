@@ -18,6 +18,9 @@ Legal references:
   n° 2-79-691 modifié (dont 2-87-745, 2-91-51, 2-94-529, 2-96-808 et 2-01-2722)
 - Décret n° 2-08-358, article 2 (salaire mensuel au moins égal à 60 % du SMIG/SMAG),
   modifié par les décrets n° 2-19-750 et n° 2-23-715 (300 DH/1-3, 100 DH/4-6 depuis 2023)
+- Dispenses de la condition de salaire : décret n° 2-72-541 art. 8 (rédaction du
+  décret n° 2-82-667, pensionnés CNSS depuis le 1er avril 1983) et loi n° 03-14
+  art. 40 (bénéficiaires de l'IPE depuis le 1er décembre 2014)
 """
 
 import time

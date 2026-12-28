@@ -627,7 +627,7 @@ names the article it comes from.
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
 | Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 113, 147) et Décrets 2-05-734 / 2-07-233 / 2-14-707 |
-| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-63-426 (16 DH et 80 DH en 1963), n° 1007-65 (24 DH au 1er janvier 1966), n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
+| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41 ; article 40 modifié par la Loi n° 17-02, dahir n° 1-04-127, puis par la Loi n° 03-14, BO n° 6292 du 18 septembre 2014), Décret n° 2-72-541 art. 6 (âges) et art. 8 (rédaction du décret n° 2-82-667, BO n° 3670 du 2 mars 1983, dispense de salaire pour les pensionnés), Décrets n° 2-63-426 (16 DH et 80 DH en 1963), n° 1007-65 (24 DH au 1er janvier 1966), n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». Pre-2008: loi n° 37-89 (BO n° 4027 du 3 janvier 1990, p. 29–30), dahir n° 1-63-339 (BO n° 2670, p. 2019), loi n° 30-89 (BO n° 4023 du 6 décembre 1989, pp. 368, 372–374), dahir n° 1-61-442 (BO n° 2566 bis), LF 1976 n° 1-75-464 (BO n° 3295 bis, p. 1546) and dahir royal n° 370-65 (BO n° 2751, p. 926). The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Indirect local taxes (taxe sur les débits de boissons, taxe de séjour) | Loi n° 47-06 arts. 64–76, BO n° 5584 du 6 décembre 2007, p. 1273-1274; loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1194–1197 (riads from 2021); pre-2008 loi n° 30-89 arts. 49–54 and 119–125, BO n° 4023 du 6 décembre 1989, pp. 369–370 and 374 (entry into force art. 211, pp. 378–379). The communal rate/tariff is a caller input clamped to the legal bounds; the 2007 taxe de séjour nightly-price cap uses `prix_nuitee_par_personne` |
@@ -690,17 +690,21 @@ Stated plainly, because they determine what you may conclude from a simulation:
   n° 2-08-358 (see below); the allowance calculations and six-child cap start
   in 1979.
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
-  when at least one `adults`-role member meets both the wage and affiliation
-  conditions, and only for `children`-role members with a known birth date who
-  are under 12; 12–20 and declared `enfant_scolarise_cnss` (or its subset
-  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared
-  `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
-  caller to date from before the applicable age limit) and without income
-  (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
-  art. 2 (monthly salary at least 60 % of the SMIG, or SMAG when
-  `secteur_agricole` is true) is modelled by `remplit_condition_salaire_af`
-  from `salaire_brut`; the seasonal agricultural averaging rule is not
-  modelled. The 108-day affiliation condition is exposed as the input
+  when at least one `adults`-role member meets both the wage/waiver and
+  affiliation conditions, and only for `children`-role members with a known
+  birth date who are under 12; 12–20 and declared `enfant_scolarise_cnss` (or
+  its subset `enfant_etudes_superieures_cnss`, a study variant); 12–17 and
+  declared `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`,
+  asserted by the caller to date from before the applicable age limit) and
+  without income (`enfant_handicape_sans_revenu_cnss`). The wage condition of
+  Décret n° 2-08-358 art. 2 (monthly salary at least 60 % of the SMIG, or
+  SMAG when `secteur_agricole` is true) is modelled by
+  `remplit_condition_salaire_af` from `salaire_brut`; it is waived from
+  1983-04-01 for a CNSS old-age or invalidity pensioner (Décret n° 2-72-541
+  art. 8 as rewritten by Décret n° 2-82-667) and from 2014-12-01 for an IPE
+  recipient (Dahir n° 1-72-184 art. 40 as rewritten by Loi n° 03-14). The
+  seasonal agricultural averaging rule, AT/MP annuities of at least 70 % and
+  survivors' beneficiaries are not modelled. The 108-day affiliation condition is exposed as the input
   `remplit_condition_108_jours_af` (true by default) because the model cannot
   infer it from its data. Moroccan residence, the under-12 “charge exclusive et
   effective” condition, the father-income condition of loi n° 07-92 art. 21 for
