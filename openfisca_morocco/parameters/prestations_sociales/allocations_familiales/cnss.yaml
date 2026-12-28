@@ -14,6 +14,13 @@
 #   9 septembre 1996, BO n° 4418 du 3 octobre 1996, p. 635, effet 1er janvier
 #   1996) : âges limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les
 #   études, sans limite pour l'enfant handicapé).
+# - Décret n° 2-72-541, article 8, rédaction du décret n° 2-82-667 (BO
+#   n° 3670 du 2 mars 1983, art. 1 p. 196 ; effet 1er avril 1983, art. 2
+#   p. 197) : dispense de la condition de salaire pour l'assuré titulaire d'une
+#   pension de vieillesse ou d'invalidité.
+# - Loi n° 03-14 (BO n° 6292 du 18 septembre 2014, art. 40, p. 4085 ;
+#   entrée en vigueur le 1er décembre 2014, art. 4) : dispense de la condition
+#   de salaire pour le bénéficiaire de l'IPE, quel qu'en soit le montant.
 # - Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649) : art. 2, salaire
 #   mensuel au moins égal à 60 % du SMIG/SMAG ; 200 DH pour chacun des trois
 #   premiers enfants et 36 DH pour les suivants, au 1er juillet 2008 ; modifié
@@ -52,9 +59,13 @@ documentation: |-
   décret 2-08-358 modifié) : montant mensuel par enfant pour les rangs 1 à 3 et
   4 à 6, dans la limite de six enfants à charge. La condition de salaire
   mensuel au moins égal à 60 % du SMIG (SMAG en agriculture) est modélisée par
-  `remplit_condition_salaire_af` (décret 2-08-358, article 2). La condition
-  d'affiliation de 108 jours reste déclarée par l'appelant
-  (`remplit_condition_108_jours_af`, vrai par défaut).
+  `remplit_condition_salaire_af` (décret 2-08-358, article 2), dispensée pour
+  le titulaire d'une pension CNSS de vieillesse ou d'invalidité depuis le
+  1er avril 1983 (décret 2-72-541, article 8 rédigé par le décret 2-82-667) et
+  pour le bénéficiaire de l'IPE depuis le 1er décembre 2014 (dahir 1-72-184,
+  article 40 rédigé par la loi 03-14). La condition d'affiliation de 108 jours
+  reste déclarée par l'appelant (`remplit_condition_108_jours_af`, vrai par
+  défaut).
 
 part_smig_minimale:
   description: >-

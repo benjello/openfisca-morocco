@@ -43,9 +43,10 @@ Conditions d'ouverture du droit modélisées :
   60 % du SMIG non agricole ou du SMAG agricole (Décret 2-08-358, art. 2),
   modélisé par `remplit_condition_salaire_af` (dispensés : titulaire d'une
   pension CNSS de vieillesse ou d'invalidité depuis le 1er avril 1983,
-  décret 2-72-541 art. 8 rédigé par le décret 2-82-667 ; bénéficiaire de l'IPE depuis
-  2014-12, dahir 1-72-184 art. 40 rédigé par la loi 03-14 ; rente AT/MP
-  ≥ 70 % et ayants cause d'un assuré décédé non modélisés), à partir de `salaire_brut`,
+  décret 2-72-541 art. 8 rédigé par le décret 2-82-667 ; bénéficiaire de l'IPE
+  depuis le 1er décembre 2014, dahir 1-72-184 art. 40 rédigé par la loi
+  n° 03-14 ; rente AT/MP ≥ 70 % et ayants cause d'un assuré décédé non
+  modélisés), à partir de `salaire_brut`,
   `secteur_agricole` (`False` par défaut), `code_travail.smig.smig_mensuel`
   et `code_travail.smag.smag_mensuel` (convention de 26 jours/mois). Les
   travailleurs saisonniers (moyenne sur six mois, art. 2 al. 2) ne sont pas
@@ -73,7 +74,7 @@ Le rang est la position parmi les enfants éligibles, et non l'ordre de
 naissance : des enfants devenus inéligibles ne consomment pas de rang.
 
 Entités :
-- `remplit_condition_salaire_af` : Salaire mensuel au moins égal à 60 % du SMIG (ou du SMAG en secteur agricole) (Person, bool, MONTH)
+- `remplit_condition_salaire_af` : Condition de salaire des allocations familiales CNSS (salaire mensuel au moins égal à 60 % du SMIG ou du SMAG en secteur agricole, ou dispense pour pensionné CNSS depuis le 1er avril 1983 ou bénéficiaire de l'IPE depuis le 1er décembre 2014) (Person, bool, MONTH)
 - `remplit_condition_108_jours_af` : Affiliation de 108 jours déclarée par l'appelant (Person, bool, MONTH, défaut vrai)
 - `nombre_enfants` : Nombre d'enfants à charge ouvrant droit (Household, entier, MONTH)
 - `allocations_familiales` : Montant mensuel servi au ménage (Household, float, MONTH)
@@ -171,17 +172,18 @@ class remplit_condition_salaire_af(Variable):
     entity = Person
     definition_period = MONTH
     label = (
-        "Assuré percevant un salaire mensuel au moins égal à 60 % du SMIG "
-        "(ou du SMAG en secteur agricole) — condition d'ouverture des "
-        "allocations familiales CNSS"
+        "Assuré remplissant la condition de salaire des allocations "
+        "familiales CNSS : salaire mensuel au moins égal à 60 % du SMIG "
+        "(ou du SMAG en secteur agricole), ou dispense pour titulaire d'une "
+        "pension CNSS de vieillesse ou d'invalidité depuis le 1er avril 1983 "
+        "ou bénéficiaire de l'IPE depuis le 1er décembre 2014"
     )
     reference = (
-        "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7",
-        # Décret 2-08-358, art. 2
+        "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7",  # Décret 2-08-358, art. 2
+        # Loi n° 03-14, art. 40 (BO n° 6292 du 18 septembre 2014, pp. 4085-4086, PDF p. 11)
         "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf#page=11",
-        # Loi n° 03-14, art. 40 (BO 6292, pp. 4085-4086) ; décret 2-72-541,
-        # art. 8 rédigé par le décret 2-82-667, art. 1 p. 196 (effet 1er avril
-        # 1983, art. 2 p. 197, PDF page 9)
+        # Décret 2-72-541, art. 8 rédaction du décret 2-82-667, art. 1 p. 196
+        # (effet 1er avril 1983, art. 2 p. 197, PDF p. 9)
         "https://www.sgg.gov.ma/BO/bo_fr/1983/BO_3670_fr.pdf#page=8",
     )
 
@@ -198,13 +200,13 @@ class remplit_condition_salaire_af(Variable):
     def formula_1983_04_01(person, period, parameters):
         """Depuis le 1er avril 1983 : le titulaire d'une pension CNSS est dispensé.
 
-        Décret 2-72-541, art. 8, rédaction du décret 2-82-667 (BO n° 3670,
-        1983, art. 1 p. 196 ; effet au 1er avril 1983, art. 2 p. 197) :
-        allocation due pour les enfants de l'assuré titulaire d'une pension
-        d'invalidité ou de vieillesse. Rente AT/MP ≥ 70 % et ayants cause de
-        l'assuré décédé non modélisés. Avant le 1er juillet 2008 : montant fixe
-        (80 DH, puis 500 DH au 21 mars 2002, décret 2-01-2722) ; ensuite 60 %
-        du SMIG/SMAG (décret 2-08-358, art. 2).
+        Décret 2-72-541, art. 8, rédaction du décret 2-82-667 (BO n° 3670
+        du 2 mars 1983, art. 1 p. 196 ; effet au 1er avril 1983, art. 2
+        p. 197) : allocation due pour les enfants de l'assuré titulaire d'une
+        pension d'invalidité ou de vieillesse. Rente AT/MP ≥ 70 % et ayants
+        cause de l'assuré décédé non modélisés. Avant le 1er juillet 2008 :
+        montant fixe (80 DH, puis 500 DH au 21 mars 2002, décret 2-01-2722) ;
+        ensuite 60 % du SMIG/SMAG (décret 2-08-358, art. 2).
         """
         return _titulaire_pension_cnss(person, period) | _condition_salaire_forfait(
             person, period, parameters
@@ -218,9 +220,10 @@ class remplit_condition_salaire_af(Variable):
     def formula_2014_12_01(person, period, parameters):
         """Depuis le 1er décembre 2014 : le bénéficiaire de l'IPE est dispensé aussi.
 
-        Dahir 1-72-184, art. 40 (loi n° 03-14, BO n° 6290, 2014, p. 6811) :
-        l'allocation est versée pendant la perception de l'IPE, quel qu'en
-        soit le montant mensuel.
+        Dahir 1-72-184, art. 40, rédaction de la loi n° 03-14 (BO n° 6292 du
+        18 septembre 2014, p. 4085 ; entrée en vigueur le 1er décembre 2014,
+        art. 4) : l'allocation est versée pendant la perception de l'IPE, quel
+        qu'en soit le montant mensuel.
         """
         return (
             person("eligible_ipe", period)
