@@ -235,10 +235,13 @@ Missing pay items and prorating gaps are tracked in #259.
   seniority. The model always applies the statutory steps, so a caller in that
   case should supply `salaire_brut_global` directly instead of
   `salaire_de_base`; the direct input overrides the bonus formula.
-- **Non-agricultural overtime bands and full-time schedule.** SMAG and the
-  agricultural CNSS family-allowance floor are modelled, but agricultural
-  overtime night bands (20 h–5 h), seasonal 6-month averaging for family
-  allowances (Décret 2-08-358 art. 2 al. 2), and part-time prorating are not.
+- **Non-agricultural overtime bands and full-time schedule.** SMAG, the
+  agricultural CNSS family-allowance floor and the seasonal 6-month and annual
+  averages are modelled, but agricultural overtime night bands (20 h–5 h) and
+  part-time prorating are not. Seasonal family-allowance eligibility requires
+  explicit `travailleur_saisonnier_af` and average inputs
+  (`salaire_moyen_saisonnier_12_mois_af`, `salaire_moyen_saisonnier_6_mois_af`);
+  the package does not reconstruct them from payroll history.
 - **Overtime cap is reported, not enforced.** `heures_supplementaires_conformes`
   is a boolean; the model does not refuse or reprice hours beyond the cap.
 - **Paid leave is accrual only.** `conges_jours_acquis` assumes a full year of

@@ -553,3 +553,298 @@
     households:
       famille:
         allocations_familiales: 300.0  # rang 1, 300 DH depuis 2019-07 (décret 2-19-750)
+
+# Résidence, charge exclusive et effective, fille ou sœur, handicap et saisonniers.
+# Sources : dahir 1-72-184 art. 40 (BO 3121 p. 1153, PDF p. 5) ;
+# décret 2-72-541 art. 6 (BO 3140 p. 59) et 2-96-319 (BO 4418 p. 635, PDF p. 69) ;
+# loi 07-92 art. 21 et 29 (BO 4225 p. 560, PDF p. 8, effet 20 avril 1994) ;
+# décrets 2-01-2722 (BO 4988 p. 159, PDF p. 11) et 2-08-358 art. 2 (BO 5649 p. 2235, PDF p. 7).
+
+- name: Adulte non résident au Maroc — allocation nulle (dahir 1-72-184, art. 40)
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+        reside_au_maroc: false
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 0.0
+
+- name: Enfant non résident exclu, frère résident compté (dahir 1-72-184, art. 40 ; décret 2-72-541, art. 6)
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant_non_resident:
+        birth: 2015-01-01
+        reside_au_maroc: false
+      enfant_resident:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant_non_resident, enfant_resident]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 300.0
+
+- name: Enfant de moins de 12 ans sans charge exclusive et effective — exclu (décret 2-72-541, art. 6(a))
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2015-01-01
+        enfant_charge_exclusive_effective_cnss: false
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 0
+        allocations_familiales: 0.0
+
+- name: Enfant de 12 ans scolarisé — la condition de charge exclusive ne s'applique pas
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2013-01-01
+        enfant_scolarise_cnss: true
+        enfant_charge_exclusive_effective_cnss: false
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 300.0
+
+- name: Fille ou sœur de 20 ans déclarée — allocation servie (décret 2-72-541, art. 6(e))
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2005-01-01
+        enfant_fille_ou_soeur_cnss: true
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 300.0
+
+- name: Fille ou sœur de 21 ans — hors limite d'âge, allocation nulle
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2004-01-01
+        enfant_fille_ou_soeur_cnss: true
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 0
+        allocations_familiales: 0.0
+
+- name: Enfant handicapé de 25 ans — ressources du père suffisantes, allocation nulle (loi 07-92, art. 21 ; décret 2-96-319)
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2000-01-01
+        enfant_handicape_cnss: true
+        enfant_handicape_sans_revenu_cnss: true
+        pere_ressources_insuffisantes_handicape_cnss: false
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 0
+        allocations_familiales: 0.0
+
+- name: Enfant handicapé de 25 ans — ressources du père insuffisantes, allocation servie sans limite d'âge (décret 2-96-319, effet 1996-01-01)
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 2000-01-01
+        enfant_handicape_cnss: true
+        enfant_handicape_sans_revenu_cnss: true
+        pere_ressources_insuffisantes_handicape_cnss: true
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 300.0
+
+- name: Enfant handicapé de 25 ans en 1994-04 — ancien régime, allocation nulle avant le 20 avril 1994
+  period: 1994-04
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 1969-01-01
+        enfant_handicape_cnss: true
+        enfant_handicape_sans_revenu_cnss: true
+        pere_ressources_insuffisantes_handicape_cnss: true
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 0
+        allocations_familiales: 0.0
+
+- name: Enfant handicapé de 25 ans en 1994-05 — premier mois plein d'application de la loi 07-92, art. 21 (80 DH)
+  period: 1994-05
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      enfant1:
+        birth: 1969-01-01
+        enfant_handicape_cnss: true
+        enfant_handicape_sans_revenu_cnss: true
+        pere_ressources_insuffisantes_handicape_cnss: true
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 80.0
+
+- name: Travailleur saisonnier en 2002-03 — règle saisonnière pas encore en vigueur, allocation nulle
+  period: 2002-03
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        travailleur_saisonnier_af: true
+        salaire_moyen_saisonnier_12_mois_af: 500
+      enfant1:
+        birth: 1995-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: false
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: Travailleur saisonnier en 2002-04 — moyenne annuelle de 500 DH, allocation servie (décret 2-01-2722, BO 4988 p. 159)
+  period: 2002-04
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        travailleur_saisonnier_af: true
+        salaire_moyen_saisonnier_12_mois_af: 500
+      enfant1:
+        birth: 1995-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 150.0
+
+- name: Travailleur saisonnier en 2008-06 — moyenne annuelle de 500 DH, allocation servie (150 DH)
+  period: 2008-06
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        travailleur_saisonnier_af: true
+        salaire_moyen_saisonnier_12_mois_af: 500
+      enfant1:
+        birth: 2005-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 150.0
+
+- name: Travailleur saisonnier en 2008-07 — moyenne sur six mois au seuil de 60 % du SMIG, allocation servie (décret 2-08-358, BO 5649 p. 2235)
+  period: 2008-07
+  input:
+    persons:
+      parent1:
+        salaire_brut: 0
+        travailleur_saisonnier_af: true
+        salaire_moyen_saisonnier_6_mois_af: 1162.044
+      enfant1:
+        birth: 2005-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    persons:
+      parent1:
+        remplit_condition_salaire_af: true
+    households:
+      famille:
+        allocations_familiales: 200.0
