@@ -19,9 +19,9 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C categories and withholding completeness: #257; historical depth: #256 |
-| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2007+) | CGI arts. 73-I, 74 (monthly scale derived from the annual barème divided by twelve) | reconciliation/credit: #257 |
-| Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | Art. 59 B/C categories: #257 |
+| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+, including the 2027–2031 LF 60-26 schedules, 45 % professional expenses and 700 DH family deduction), including overtime, allowances and benefits in kind | CGI arts. 56–74, 247-XXXXVII; LF n° 60-26 (BO n° 7568 bis) | Art. 59 B/C categories and withholding completeness: #257; historical depth: #256 |
+| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2007+) | CGI arts. 73-I, 247-XXXXVII, 74 (monthly scale derived from the annual barème divided by twelve) | reconciliation/credit: #257 |
+| Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 (flat 45 % from 2027) | Art. 59 B/C categories: #257 |
 | Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | Pre-2026: #256; per-payer/refund: #257 |
 | Capital and investment income (liberatory) | `modeled` | `impot_capitaux_mobiliers`, `impot_sur_le_revenu_menage` | CGI | 2026+; pre-2026: #256 |
 | Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+; pre-2026: #256 |

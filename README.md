@@ -18,7 +18,7 @@ benefit system, grounded in primary legal sources (*Bulletin officiel* and CGI).
 
 | Domain | Scope | From | Reference |
 |---|---|---|---|
-| **Income tax (IR)** | Salaries (progressive scale, professional expenses, family deductions, monthly withholding); professional (net réel, net simplifié, CPU, auto-entrepreneur), rental, capital, property and pension income | 2007 / 2026 | [IR categories](docs/legislation/impot-revenu-categories.md) |
+| **Income tax (IR)** | Salaries (progressive scale including the 2027–2031 LF 60-26 schedules, professional expenses, family deductions, monthly withholding); professional (net réel, net simplifié, CPU, auto-entrepreneur), rental, capital, property and pension income | 2007 / 2026 | [IR categories](docs/legislation/impot-revenu-categories.md) |
 | **Corporate tax (IS)** | Historical rates (2007–2022) and progressive/convergence rates (2023–2026); minimum contribution (*cotisation minimale*) rates and 1,500/3,000 DH minimum | 2007 / 2026 | [Corporate tax](docs/legislation/impot-societes.md) |
 | **Value-added tax (TVA)** | Monthly declaration, dated rates and transitional schedules, annual Article 104 deduction prorata | 2004 | [TVA prorata](docs/legislation/tva-prorata.md) |
 | **CNSS & AMO contributions** | Employee and employer contributions (family-allowance rate from 1961; other CNSS contributions from 2002), ceilings, employer cost; TNS lump-sum contributions | 1961 / 2006 | [Coverage](docs/legislation/coverage.md) |

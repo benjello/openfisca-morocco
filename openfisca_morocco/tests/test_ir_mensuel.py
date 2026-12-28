@@ -1,4 +1,4 @@
-"""Monthly IR withholding (retenue à la source) — CGI arts. 73-I and 74."""
+"""Monthly IR withholding (retenue à la source) — CGI arts. 73-I, 247-XXXXVII and 74."""
 
 import pytest
 from openfisca_core.simulations import SimulationBuilder
@@ -43,6 +43,43 @@ def test_monthly_scale_2025():
     assert simulation.calculate("ir_prelevement_source_mensuel", "2025-01")[
         0
     ] == pytest.approx(5887.50, abs=0.02)
+
+
+def test_monthly_scale_2027_to_2031():
+    expectations = {
+        "2027-01": (5387.50, 5212.50),
+        "2028-01": (4420.83, 4245.83),
+        "2029-01": (3645.83, 3470.83),
+        "2030-01": (3208.33, 3033.33),
+        "2031-01": (2666.67, 2491.67),
+    }
+    for period, (gross_tax, withholding) in expectations.items():
+        simulation = simulate(monthly(25000, dependents=3, period=period))
+        assert simulation.calculate("frais_professionnels_mensuel", period)[
+            0
+        ] == pytest.approx(2916.67, abs=0.01)
+        assert simulation.calculate("salaire_net_imposable_mensuel", period)[
+            0
+        ] == pytest.approx(22083.33, abs=0.02)
+        assert simulation.calculate("ir_brut_mensuel", period)[0] == pytest.approx(
+            gross_tax, abs=0.02
+        )
+        assert simulation.calculate("deduction_charges_famille_mensuelle", period)[
+            0
+        ] == pytest.approx(175, abs=0.01)
+        assert simulation.calculate("ir_prelevement_source_mensuel", period)[
+            0
+        ] == pytest.approx(withholding, abs=0.02)
+
+
+def test_monthly_family_deduction_cap_2027():
+    simulation = simulate(monthly(25000, dependents=7, period="2027-01"))
+    assert simulation.calculate("deduction_charges_famille_mensuelle", "2027-01")[
+        0
+    ] == pytest.approx(350, abs=0.01)
+    assert simulation.calculate("ir_prelevement_source_mensuel", "2027-01")[
+        0
+    ] == pytest.approx(5037.50, abs=0.02)
 
 
 def test_monthly_family_deduction_is_prorated_and_capped():
@@ -318,3 +355,19 @@ def test_monthly_withholding_does_not_change_the_annual_tax():
     assert simulation.calculate_add("ir_prelevement_source_mensuel", "2025")[
         0
     ] == pytest.approx(9000, abs=0.02)
+
+
+def test_monthly_withholding_reconciles_with_annual_tax_2027_to_2031():
+    expected_annual = {2027: 3000, 2028: 2500, 2029: 2500, 2030: 2500, 2031: 2500}
+    for year, expected in expected_annual.items():
+        person = monthly(10000, period=f"{year}-01")
+        person["salaire_brut_global"] = {
+            f"{year}-{month:02d}": 10000 for month in range(1, 13)
+        }
+        simulation = simulate(person)
+        annual_tax = simulation.calculate("impot_sur_le_revenu", str(year))[0]
+        withheld = simulation.calculate_add("ir_prelevement_source_mensuel", str(year))[
+            0
+        ]
+        assert annual_tax == pytest.approx(expected, abs=0.02)
+        assert withheld == pytest.approx(annual_tax, abs=0.05)

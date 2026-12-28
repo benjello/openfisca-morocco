@@ -32,7 +32,8 @@ DEBUT_RETENUE_MENSUELLE = 2007
 """First year of monthly IR withholding (``impot_revenu.bareme_mensuel``).
 The monthly barème is the annual article 73-I scale divided by twelve
 (a modelling choice: no distinct monthly table is published), with the
-2007–2008, 2009, 2010–2024 and 2025 scales."""
+2007–2008, 2009, 2010–2024, 2025–2026, 2027–2030 transitional and 2031
+target scales."""
 
 DEBUT_REVENUS_FONCIERS = 2026
 """First year of the rental income rules
