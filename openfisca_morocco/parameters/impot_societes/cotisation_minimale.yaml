@@ -18,16 +18,21 @@
 #     porté à 3 000 DH depuis 2014 (LF n° 110-13).
 #
 # Le taux de 6 % (4 % depuis 2023) de l'article 144-I-D vise les professions
-# des articles 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à
-# l'entité `Company` et n'est pas encodé ici.
+# des articles 89-I-12° et 91-VI-1° soumises à l'IR : il relève de l'entité
+# `Person` (régimes professionnels) et non de `Company`.
+# Fenêtre d'exonération de démarrage (art. 144-I-C-1°) : 36 premiers mois
+# suivant le début d'exploitation, dans la limite de 60 mois depuis la
+# constitution (LF n° 43-06, BO n° 5487 bis p. 69).
 description: Cotisation minimale - article 144 du CGI
 documentation: |-
   Cotisation minimale de l'IS (article 144) : historique des taux normaux et
   réduits de 2007 à 2022, taux unifiés de 0,25 % (normal) et 0,15 % (produits
   listés) depuis 2023, minimum de 1 500 DH jusqu'en 2013 puis 3 000 DH depuis
   2014. Les modulations 0,60 % / 0,40 % de 2020–2022 sont pilotées par des
-  indicateurs booléens explicites ; les exonérations restent une entrée
-  (`exonere_cotisation_minimale`).
+  indicateurs booléens explicites. L'exonération de démarrage (36 mois
+  d'exploitation, plafonnés à 60 mois depuis la constitution) est calculée à
+  partir des dates fournies (`exonere_cotisation_minimale` reste surchargeable
+  par l'appelant).
 
 taux_normal:
   description: Taux normal de la cotisation minimale
@@ -136,6 +141,42 @@ minimum_societe:
       value: 1500.0
     2014-01-01:
       value: 3000.0
+
+duree_exoneration_debut_exploitation_mois:
+  description: >-
+    Durée de l'exonération de cotisation minimale à compter de la date de début
+    d'exploitation (36 premiers mois)
+  unit: month
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (Dahir n° 1-06-232 du 31 décembre
+            2006), CGI art. 144-I-C-1°, BO n° 5487 bis du 1er janvier 2007,
+            p. 69 — exonération de la cotisation minimale pendant les
+            trente-six (36) premiers mois suivant la date de début d'exploitation
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+  values:
+    2007-01-01:
+      value: 36
+
+plafond_exoneration_depuis_constitution_mois:
+  description: >-
+    Plafond de l'exonération de cotisation minimale à compter de la date de
+    constitution (60 premiers mois)
+  unit: month
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (Dahir n° 1-06-232 du 31 décembre
+            2006), CGI art. 144-I-C-1°, BO n° 5487 bis du 1er janvier 2007,
+            p. 69 — limite des soixante (60) premiers mois suivant la date de
+            constitution de la société
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+  values:
+    2007-01-01:
+      value: 60
 
 taux_majore:
   description: >-

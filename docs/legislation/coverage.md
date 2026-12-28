@@ -28,7 +28,9 @@ real-estate acquisitions and company capital start in **2021** (gratuitous
 transmissions from **2026**). The **impôt sur les sociétés (IS)** and
 **cotisation minimale (CM)** on the `Company` entity cover the **2007–2026**
 rate history (flat, reduced, proportional and progressive IS schedules;
-CM normal/reduced rates and the 1,500/3,000 DH minimum). The
+CM normal/reduced rates and the 1,500/3,000 DH minimum), the art. 16 forfait,
+dated CM start-up exemption, temporary cessation, split 35 % exclusions,
+microfinance five-year clock and credit-imputation residuals. The
 **Code du travail** pay items — seniority bonus, severance, overtime, paid
 leave and the SMIG/SMAG floors — are modelled for **monthly** (and, for paid
 leave, **annual**) periods from **July 2004**. **Local taxes** cover the
@@ -632,7 +634,7 @@ names the article it comes from.
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–358 (BO n° 5167 (8 décembre 2003)); SMIG/SMAG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
 | IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward) |
-| IS and cotisation minimale | CGI 2026 arts. 19 and 144 read with Lois de finances 43-06 (BO n° 5487 bis), 38-07 (BO n° 5591 bis), 43-10 (BO n° 5904 bis), 115-12 (BO n° 6113 bis), 110-13 (BO n° 6217 bis), 70-15 (BO n° 6423 bis), 68-17 (BO n° 6633 bis), 80-18 (BO n° 6736 bis), 70-19 (BO n° 6838 bis), 76-21 (BO n° 7049 bis) and 50-22 (BO n° 7154 bis): 2007–2022 IS schedules and CM rates/minimums plus the 2023–2026 convergence (20 % / 35 % at 100,000,000 DH / 40 % financial, CM 0.25 % / 0.15 %); see [`impot-societes.md`](impot-societes.md) |
+| IS and cotisation minimale | CGI 2026 arts. 9, 16, 19 and 144 read with Lois de finances 43-06 (BO n° 5487 bis), 38-07 (BO n° 5591 bis), 43-10 (BO n° 5904 bis), 115-12 (BO n° 6113 bis), 110-13 (BO n° 6217 bis), 70-15 (BO n° 6423 bis), 68-17 (BO n° 6633 bis), 80-18 (BO n° 6736 bis), 70-19 (BO n° 6838 bis), 76-21 (BO n° 7049 bis), 50-22 (BO n° 7154 bis), 55-23 (BO n° 7259 bis) and 50-25 (BO n° 7465 bis): 2007–2022 IS schedules and CM rates/minimums, 2023–2026 convergence (20 % / 35 % at 100,000,000 DH / 40 % financial), art. 16 8 % forfait with CM exclusion, 36/60-month CM start-up exemption, temporary-cessation minimum waiver, split 35 % exclusions, five-year microfinance clock and credit-imputation residuals (CM 0.25 % / 0.15 %); see [`impot-societes.md`](impot-societes.md) |
 | Aide sociale directe (ASD) | Loi n° 58-23 (BO n° 7253), Décrets n° 2-23-1067 / 2-23-1068, 2-24-706 (BO n° 7321), 2-25-1064 (BO n° 7468), Loi n° 41-26 (BO n° 7523) and Décret n° 2-26-434 (BO n° 7530), with the ANSS published schedules; parameter references carry the BO number and date |
 | Stamp duties and insurance contract tax | CGI 2026 arts. 249–253 and 283–284, read in the 2026 consolidated edition (BO n° 7465 bis); parameter references point to the CGI edition and the DGI pages |
 | Parameter values | `metadata.reference` (title + href) on each parameter, or on each of its dated values, under `openfisca_morocco/parameters/` — enforced by `openfisca_morocco/tests/test_parameter_provenance.py` |
@@ -733,15 +735,23 @@ Stated plainly, because they determine what you may conclude from a simulation:
 - **IR before 2007 is not modelled.** Earlier IGR scales, rates and thresholds
   are not encoded; an IR simulation for 2006 or before raises an error. Tracked
   in #256.
-- **IS/CM inputs and caller assertions.** `benefice_fiscal` is supplied, not
-  reconstructed; the three-year condition, the 35 % exclusions, the CM start-up
-  exemption, the microfinance five-year exclusion, the 2020–2022 CM modulation
-  indicators and the 4 % (6 % before 2023) IR-profession CM rate are not
-  computed. Temporary and sector-specific IS rates (sector list, export free
-  zones, offshore/CFC, listed sectors and industry 2019–2022) are out of scope.
+- **IS/CM scope and caller assertions.** `benefice_fiscal` is supplied, not
+  reconstructed from accounting. The model computes the 8 % art. 16 forfait
+  with the art. 144-I-A CM exclusion, the 36/60-month CM start-up exemption
+  from supplied dates (excluding public-service concessionaires), the
+  temporary-cessation minimum waiver, the microfinance five-year clock from the
+  first operating exercise, the three split 35 % exclusion grounds and the
+  excess-credit residual. The three-year condition, the microfinance qualifying
+  status, investment-convention compliance, the 2020–2022 CM modulation
+  indicators and the rate consequence of the art. 19-I-B disposal-gain
+  carve-out (indicator exposed, rate not wired) remain caller assertions or
+  documented modelling choices. Temporary and sector-specific IS rates (sector
+  list, export free zones, offshore/CFC, listed sectors and industry 2019–2022)
+  are out of scope, as are CM instalments and the IS withholding/instalment
+  schedule; the 4 % (6 % before 2023) IR-profession CM rate lives on `Person`.
   Money is stored as float32, so a profit within a few dirhams of 100,000,000 DH
-  should set `benefice_atteint_100m` explicitly. Tracked in #261
-  (scope/computation). See [`impot-societes.md`](impot-societes.md).
+  should set `benefice_atteint_100m` explicitly. Scope reviewed in #261.
+  See [`impot-societes.md`](impot-societes.md).
 - **TVA category history is snapshot-scoped.** Articles 91, 92 and 99 support
   exact item IDs for editions 2007, 2010, 2014, 2018, 2021, 2024 and 2026; they
   do not classify descriptions or fill the periods between snapshots. The

@@ -543,3 +543,225 @@
     companies:
       Societe:
         cotisation_minimale: 8000
+
+- name: Article 16 — imposition forfaitaire à 8 % et exclusion de la CM
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 50000000}
+        chiffre_affaires_annuel: {2026: 1000000000}
+        option_imposition_forfaitaire_art_16: true
+        montant_marches_art_16_ht: {2026: 10000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.08
+        is_theorique: 800000
+        cotisation_minimale: 0
+        is_du_brut: 800000
+        is_net_a_payer: 800000
+
+- name: Article 16 — forfait 8 % en 2007, prioritaire sur le taux financier
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2007: 1000000}
+        chiffre_affaires_annuel: {2007: 1000000}
+        est_etablissement_financier: true
+        option_imposition_forfaitaire_art_16: true
+        montant_marches_art_16_ht: {2007: 5000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.08
+        is_theorique: 400000
+        cotisation_minimale: 0
+
+- name: Crédit d'impôt supérieur à l'IS dû — excédent arithmétique exposé
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 500000}
+        chiffre_affaires_annuel: {2026: 2000000}
+        credit_impot: {2026: 150000}
+  output:
+    companies:
+      Societe:
+        is_du_brut: 100000
+        credit_impot_impute: 100000
+        credit_impot_non_impute: 50000
+        is_net_a_payer: 0
+
+- name: CM — exonérée pendant les 36 premiers mois (dans la limite de 60 mois depuis la constitution)
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 0}
+        chiffre_affaires_annuel: {2026: 100000}
+        date_debut_exploitation: {ETERNITY: "2025-01-01"}
+        date_constitution_societe: {ETERNITY: "2024-01-01"}
+  output:
+    companies:
+      Societe:
+        exonere_cotisation_minimale: true
+        cotisation_minimale: 0
+
+- name: CM — exonération terminée au 37e mois
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 0}
+        chiffre_affaires_annuel: {2026: 100000}
+        date_debut_exploitation: {ETERNITY: "2023-01-01"}
+        date_constitution_societe: {ETERNITY: "2022-01-01"}
+  output:
+    companies:
+      Societe:
+        exonere_cotisation_minimale: false
+        cotisation_minimale: 3000
+
+- name: CM — plafond de 60 mois depuis la constitution
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 0}
+        chiffre_affaires_annuel: {2026: 100000}
+        date_debut_exploitation: {ETERNITY: "2025-01-01"}
+        date_constitution_societe: {ETERNITY: "2021-01-01"}
+  output:
+    companies:
+      Societe:
+        exonere_cotisation_minimale: false
+        cotisation_minimale: 3000
+
+- name: CM — concessionnaire de service public exclu de l'exonération de démarrage
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 0}
+        chiffre_affaires_annuel: {2026: 100000}
+        date_debut_exploitation: {ETERNITY: "2025-01-01"}
+        date_constitution_societe: {ETERNITY: "2024-01-01"}
+        est_concessionnaire_service_public: true
+  output:
+    companies:
+      Societe:
+        exonere_cotisation_minimale: false
+        cotisation_minimale: 3000
+
+- name: CM — cessation temporaire (art. 150 bis) écarte le minimum mais pas la cotisation d'assiette
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 0}
+        chiffre_affaires_annuel: {2026: 100000}
+        declaration_cessation_temporaire_art_150_bis: true
+  output:
+    companies:
+      Societe:
+        cotisation_minimale: 250
+
+- name: Convergence — exclusion du taux de 35 % pour une société de services CFC
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 150000000}
+        chiffre_affaires_annuel: {2026: 1000000000}
+        exclusion_taux_35_cfc_service: true
+  output:
+    companies:
+      Societe:
+        exclusion_taux_35: true
+        taux_is_applique: 0.20
+        is_theorique: 30000000
+
+- name: LF 2026 — microfinance SA exclue pendant cinq exercices à compter du premier exercice d'exploitation
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 50000000}
+        chiffre_affaires_annuel: {2026: 100000000}
+        est_etablissement_financier: true
+        est_institution_microfinance_sa_apport: true
+        date_debut_exploitation: {ETERNITY: "2026-01-01"}
+  output:
+    companies:
+      Societe:
+        exclusion_taux_financier_microfinance: true
+        taux_is_applique: 0.20
+
+- name: LF 2026 — microfinance SA — hors fenêtre des cinq exercices en 2031
+  period: 2031
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2031: 50000000}
+        chiffre_affaires_annuel: {2031: 100000000}
+        est_etablissement_financier: true
+        est_institution_microfinance_sa_apport: true
+        date_debut_exploitation: {ETERNITY: "2026-01-01"}
+  output:
+    companies:
+      Societe:
+        exclusion_taux_financier_microfinance: false
+        taux_is_applique: 0.40
+
+- name: LF 2024 — indicateur de franchissement du seuil par les cessions d'immobilisations (effet de taux non câblé)
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 120000000}
+        chiffre_affaires_annuel: {2026: 100000000}
+        produits_non_courants_cession_immobilisations_art_9_ic1: {2026: 30000000}
+  output:
+    companies:
+      Societe:
+        franchissement_seuil_100m_par_produits_cession_non_courants: true
+        taux_is_applique: 0.35

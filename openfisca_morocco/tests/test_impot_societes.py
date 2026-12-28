@@ -14,7 +14,10 @@ def _company(year=2026, **inputs):
         "companies": {
             "Societe": {
                 "membres": ["Gerant"],
-                **{name: {year: value} for name, value in inputs.items()},
+                **{
+                    name: value if isinstance(value, dict) else {year: value}
+                    for name, value in inputs.items()
+                },
             }
         },
     }
@@ -739,3 +742,636 @@ def test_microfinance_exclusion_vectorized_and_parameters():
     assert list(sim.calculate("taux_is_applique", "2026")) == pytest.approx(
         [0.40, 0.20, 0.35, 0.20]
     )
+
+
+# --- Compléments #261 : forfait, crédits, exonérations et exclusions -------
+
+
+def test_parameter_history_for_new_is_cm_rules():
+    taux_2007 = SYSTEM.parameters("2007-01-01").impot_societes.taux
+    cm_2007 = SYSTEM.parameters("2007-01-01").impot_societes.cotisation_minimale
+    assert taux_2007.taux_forfaitaire_art_16 == pytest.approx(0.08)
+    assert cm_2007.duree_exoneration_debut_exploitation_mois == 36
+    assert cm_2007.plafond_exoneration_depuis_constitution_mois == 60
+    assert SYSTEM.parameters(
+        "2026-01-01"
+    ).impot_societes.taux.taux_forfaitaire_art_16 == pytest.approx(0.08)
+
+
+def test_forfait_art_16_rate_excludes_cm_and_uses_contract_base():
+    simulation = _company(
+        benefice_fiscal=500_000,
+        chiffre_affaires_annuel=1_000_000_000,
+        option_imposition_forfaitaire_art_16=True,
+        montant_marches_art_16_ht=10_000_000,
+    )
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.08)
+    assert simulation.calculate("is_theorique", "2026")[0] == pytest.approx(800_000)
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == 0
+    assert simulation.calculate("is_du_brut", "2026")[0] == pytest.approx(800_000)
+
+
+@pytest.mark.parametrize("year", [2007, 2018, 2022, 2026])
+def test_forfait_art_16_precedes_every_is_schedule(year):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=10_000_000,
+        chiffre_affaires_annuel=20_000_000,
+        est_etablissement_financier=True,
+        option_imposition_forfaitaire_art_16=True,
+        montant_marches_art_16_ht=10_000_000,
+    )
+    assert simulation.calculate("taux_is_applique", str(year))[0] == pytest.approx(0.08)
+    assert simulation.calculate("is_theorique", str(year))[0] == pytest.approx(800_000)
+
+
+def test_forfait_without_contract_amount_yields_zero():
+    simulation = _company(
+        benefice_fiscal=5_000_000,
+        chiffre_affaires_annuel=20_000_000,
+        option_imposition_forfaitaire_art_16=True,
+    )
+    assert simulation.calculate("is_theorique", "2026")[0] == 0
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == 0
+    assert simulation.calculate("is_du_brut", "2026")[0] == 0
+
+
+def test_forfait_negative_contract_is_clamped_to_zero():
+    simulation = _company(
+        benefice_fiscal=5_000_000,
+        chiffre_affaires_annuel=20_000_000,
+        option_imposition_forfaitaire_art_16=True,
+        montant_marches_art_16_ht=-10_000_000,
+    )
+    assert simulation.calculate("is_theorique", "2026")[0] == 0
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == 0
+    assert simulation.calculate("is_du_brut", "2026")[0] == 0
+
+
+def test_forfait_vectorized_with_ordinary_company():
+    situation = {
+        "persons": {"G1": {}, "G2": {}},
+        "companies": {
+            "Forfait": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 500_000},
+                "chiffre_affaires_annuel": {2026: 1_000_000_000},
+                "option_imposition_forfaitaire_art_16": {2026: True},
+                "montant_marches_art_16_ht": {2026: 10_000_000},
+            },
+            "Ordinaire": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 500_000},
+                "chiffre_affaires_annuel": {2026: 1_000_000_000},
+            },
+        },
+    }
+    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(simulation.calculate("is_theorique", "2026")) == pytest.approx(
+        [800_000, 100_000]
+    )
+    assert list(simulation.calculate("cotisation_minimale", "2026")) == pytest.approx(
+        [0, 2_500_000]
+    )
+
+
+def test_forfait_before_2007_raises():
+    simulation = _company(
+        year=2006,
+        option_imposition_forfaitaire_art_16=True,
+        montant_marches_art_16_ht=1_000_000,
+    )
+    with pytest.raises(ValueError):
+        simulation.calculate("is_theorique", "2006")
+
+
+@pytest.mark.parametrize(
+    ("credit", "impute", "residual", "net"),
+    [
+        (0, 0, 0, 100_000),
+        (20_000, 20_000, 0, 80_000),
+        (100_000, 100_000, 0, 0),
+        (150_000, 100_000, 50_000, 0),
+        (-20_000, 0, 0, 100_000),
+    ],
+)
+def test_credit_imputation_and_residual(credit, impute, residual, net):
+    simulation = _company(
+        benefice_fiscal=500_000,
+        chiffre_affaires_annuel=1_000_000,
+        credit_impot=credit,
+    )
+    assert simulation.calculate("credit_impot_impute", "2026")[0] == pytest.approx(
+        impute
+    )
+    assert simulation.calculate("credit_impot_non_impute", "2026")[0] == pytest.approx(
+        residual
+    )
+    assert simulation.calculate("is_net_a_payer", "2026")[0] == pytest.approx(net)
+
+
+def test_credit_residuals_are_vectorized():
+    situation = {
+        "persons": {"G1": {}, "G2": {}, "G3": {}},
+        "companies": {
+            "Faible": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 500_000},
+                "chiffre_affaires_annuel": {2026: 1_000_000},
+                "credit_impot": {2026: 20_000},
+            },
+            "Eleve": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 500_000},
+                "chiffre_affaires_annuel": {2026: 1_000_000},
+                "credit_impot": {2026: 150_000},
+            },
+            "Negatif": {
+                "membres": ["G3"],
+                "benefice_fiscal": {2026: 500_000},
+                "chiffre_affaires_annuel": {2026: 1_000_000},
+                "credit_impot": {2026: -20_000},
+            },
+        },
+    }
+    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(simulation.calculate("credit_impot_impute", "2026")) == pytest.approx(
+        [20_000, 100_000, 0]
+    )
+    assert list(
+        simulation.calculate("credit_impot_non_impute", "2026")
+    ) == pytest.approx([0, 50_000, 0])
+    assert list(simulation.calculate("is_net_a_payer", "2026")) == pytest.approx(
+        [80_000, 0, 100_000]
+    )
+
+
+@pytest.mark.parametrize(
+    ("year", "debut", "constitution", "exempt", "floor"),
+    [
+        (2010, "2010-01-01", "2009-01-01", True, 1500),
+        (2012, "2010-01-01", "2009-01-01", True, 1500),
+        (2013, "2010-01-01", "2009-01-01", False, 1500),
+        (2012, "2012-01-01", "2008-01-01", True, 1500),
+        (2013, "2012-01-01", "2008-01-01", False, 1500),
+        (2014, "2012-01-01", "2008-01-01", False, 3000),
+        (2026, "2025-01-01", "2024-01-01", True, 3000),
+    ],
+)
+def test_cm_startup_exemption_month_boundaries(
+    year, debut, constitution, exempt, floor
+):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": debut},
+        date_constitution_societe={"ETERNITY": constitution},
+    )
+    assert (
+        bool(simulation.calculate("exonere_cotisation_minimale", str(year))[0])
+        is exempt
+    )
+    expected_cm = 0 if exempt else floor
+    assert simulation.calculate("cotisation_minimale", str(year))[0] == pytest.approx(
+        expected_cm
+    )
+
+
+def test_cm_startup_exemption_excludes_public_service_concessionaire():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2025-01-01"},
+        date_constitution_societe={"ETERNITY": "2024-01-01"},
+        est_concessionnaire_service_public=True,
+    )
+    assert not simulation.calculate("exonere_cotisation_minimale", "2026")[0]
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == pytest.approx(
+        3_000
+    )
+
+
+def test_cm_startup_exemption_requires_both_dates():
+    without_constitution = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2025-01-01"},
+    )
+    without_debut = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_constitution_societe={"ETERNITY": "2024-01-01"},
+    )
+    no_dates = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+    )
+    for simulation in (without_constitution, without_debut, no_dates):
+        assert not simulation.calculate("exonere_cotisation_minimale", "2026")[0]
+        assert simulation.calculate("cotisation_minimale", "2026")[0] == pytest.approx(
+            3_000
+        )
+
+
+def test_cm_startup_exemption_remains_overridable():
+    disabled = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2025-01-01"},
+        date_constitution_societe={"ETERNITY": "2024-01-01"},
+        exonere_cotisation_minimale=False,
+    )
+    assert not disabled.calculate("exonere_cotisation_minimale", "2026")[0]
+    assert disabled.calculate("cotisation_minimale", "2026")[0] == pytest.approx(3_000)
+
+    enabled = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        exonere_cotisation_minimale=True,
+    )
+    assert enabled.calculate("cotisation_minimale", "2026")[0] == 0
+
+
+def test_cm_startup_exemption_uses_calendar_month_indices():
+    # Day-of-month is ignored: 2020-01-15 to 2023-01-01 is a 36-month index
+    # difference, so the exemption is closed for 2023.
+    closed = _company(
+        year=2023,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2020-01-15"},
+        date_constitution_societe={"ETERNITY": "2019-01-01"},
+    )
+    assert not closed.calculate("exonere_cotisation_minimale", "2023")[0]
+
+    opened = _company(
+        year=2022,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2020-01-15"},
+        date_constitution_societe={"ETERNITY": "2019-01-01"},
+    )
+    assert opened.calculate("exonere_cotisation_minimale", "2022")[0]
+
+
+def test_cm_startup_exemption_before_2007_raises():
+    simulation = _company(
+        year=2006,
+        chiffre_affaires_annuel=100_000,
+        date_debut_exploitation={"ETERNITY": "2006-01-01"},
+        date_constitution_societe={"ETERNITY": "2005-01-01"},
+    )
+    with pytest.raises(ValueError):
+        simulation.calculate("exonere_cotisation_minimale", "2006")
+
+
+def test_temporary_cessation_waives_only_the_minimum():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        declaration_cessation_temporaire_art_150_bis=True,
+    )
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == pytest.approx(250)
+    assert simulation.calculate("is_du_brut", "2026")[0] == pytest.approx(250)
+
+
+def test_temporary_cessation_zero_turnover_returns_zero():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=0,
+        declaration_cessation_temporaire_art_150_bis=True,
+    )
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == 0
+
+
+def test_temporary_cessation_default_keeps_the_minimum():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+    )
+    assert simulation.calculate("cotisation_minimale", "2026")[0] == pytest.approx(
+        3_000
+    )
+
+
+def test_temporary_cessation_is_vectorized():
+    situation = {
+        "persons": {"G1": {}, "G2": {}},
+        "companies": {
+            "Cessation": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 0},
+                "chiffre_affaires_annuel": {2026: 100_000},
+                "declaration_cessation_temporaire_art_150_bis": {2026: True},
+            },
+            "Normale": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 0},
+                "chiffre_affaires_annuel": {2026: 100_000},
+            },
+        },
+    }
+    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(simulation.calculate("cotisation_minimale", "2026")) == pytest.approx(
+        [250, 3_000]
+    )
+
+
+@pytest.mark.parametrize(("year", "floor"), [(2010, 1_500), (2017, 3_000), (2018, 500)])
+def test_temporary_cessation_only_applies_from_2018(year, floor):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=0,
+        chiffre_affaires_annuel=100_000,
+        declaration_cessation_temporaire_art_150_bis=True,
+    )
+    assert simulation.calculate("cotisation_minimale", str(year))[0] == pytest.approx(
+        floor
+    )
+
+
+@pytest.mark.parametrize(
+    "flag",
+    [
+        "exclusion_taux_35_cfc_service",
+        "exclusion_taux_35_zone_acceleration_industrielle",
+        "exclusion_taux_35_convention_investissement",
+    ],
+)
+def test_each_narrow_35_exclusion_ground_returns_20_percent(flag):
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=1_000_000,
+        **{flag: True},
+    )
+    assert simulation.calculate("exclusion_taux_35", "2026")[0]
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+
+
+def test_narrow_35_exclusion_also_applies_below_threshold():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=1_000_000,
+        benefice_sous_seuil_trois_ans=False,
+        exclusion_taux_35_zone_acceleration_industrielle=True,
+    )
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+
+
+def test_legacy_35_aggregate_remains_overridable():
+    disabled = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=1_000_000,
+        exclusion_taux_35_cfc_service=True,
+        exclusion_taux_35=False,
+    )
+    assert not disabled.calculate("exclusion_taux_35", "2026")[0]
+    assert disabled.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.35)
+
+    enabled = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=1_000_000,
+        exclusion_taux_35=True,
+    )
+    assert enabled.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+
+
+def test_narrow_35_exclusion_has_no_effect_before_2023():
+    simulation = _company(
+        year=2022,
+        benefice_fiscal=150_000_000,
+        chiffre_affaires_annuel=1_000_000,
+        exclusion_taux_35_cfc_service=True,
+    )
+    assert simulation.calculate("taux_is_applique", "2022")[0] == pytest.approx(0.31)
+
+
+@pytest.mark.parametrize(
+    ("year", "debut", "expected_flag", "expected_rate"),
+    [
+        (2025, "2024-01-01", False, 0.3925),
+        (2026, "2026-01-01", True, 0.20),
+        (2030, "2026-01-01", True, 0.20),
+        (2031, "2026-01-01", False, 0.40),
+        (2026, "2024-01-01", True, 0.20),
+        (2028, "2024-01-01", True, 0.20),
+        (2029, "2024-01-01", False, 0.40),
+        (2026, "2022-01-01", True, 0.20),
+        (2027, "2022-01-01", False, 0.40),
+        (2026, "1970-01-01", False, 0.40),
+    ],
+)
+def test_microfinance_exclusion_five_year_clock(
+    year, debut, expected_flag, expected_rate
+):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        est_institution_microfinance_sa_apport=True,
+        date_debut_exploitation={"ETERNITY": debut},
+    )
+    assert (
+        bool(
+            simulation.calculate("exclusion_taux_financier_microfinance", str(year))[0]
+        )
+        is expected_flag
+    )
+    assert simulation.calculate("taux_is_applique", str(year))[0] == pytest.approx(
+        expected_rate
+    )
+
+
+def test_microfinance_requires_the_qualifying_status():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        est_institution_microfinance_sa_apport=False,
+        date_debut_exploitation={"ETERNITY": "2026-01-01"},
+    )
+    assert not simulation.calculate("exclusion_taux_financier_microfinance", "2026")[0]
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.40)
+
+
+def test_microfinance_flag_remains_overridable():
+    disabled = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        est_institution_microfinance_sa_apport=True,
+        date_debut_exploitation={"ETERNITY": "2026-01-01"},
+        exclusion_taux_financier_microfinance=False,
+    )
+    assert disabled.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.40)
+
+    enabled = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+    )
+    assert enabled.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+
+
+def test_microfinance_exclusion_requires_financial_status_for_rate():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=False,
+        est_institution_microfinance_sa_apport=True,
+        date_debut_exploitation={"ETERNITY": "2026-01-01"},
+    )
+    assert simulation.calculate("exclusion_taux_financier_microfinance", "2026")[0]
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+
+
+def test_microfinance_clock_is_vectorized():
+    situation = {
+        "persons": {"G1": {}, "G2": {}, "G3": {}},
+        "companies": {
+            "Exclue": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 50_000_000},
+                "chiffre_affaires_annuel": {2026: 100_000_000},
+                "est_etablissement_financier": {2026: True},
+                "est_institution_microfinance_sa_apport": {2026: True},
+                "date_debut_exploitation": {"ETERNITY": "2026-01-01"},
+            },
+            "HorsFenetre": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 50_000_000},
+                "chiffre_affaires_annuel": {2026: 100_000_000},
+                "est_etablissement_financier": {2026: True},
+                "est_institution_microfinance_sa_apport": {2026: True},
+                "date_debut_exploitation": {"ETERNITY": "2020-01-01"},
+            },
+            "Banque": {
+                "membres": ["G3"],
+                "benefice_fiscal": {2026: 50_000_000},
+                "chiffre_affaires_annuel": {2026: 100_000_000},
+                "est_etablissement_financier": {2026: True},
+            },
+        },
+    }
+    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(simulation.calculate("taux_is_applique", "2026")) == pytest.approx(
+        [0.20, 0.40, 0.40]
+    )
+
+
+def test_threshold_crossing_indicator_from_disposal_gains():
+    crossed = _company(
+        year=2026,
+        benefice_fiscal=120_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        produits_non_courants_cession_immobilisations_art_9_ic1=30_000_000,
+    )
+    assert crossed.calculate(
+        "franchissement_seuil_100m_par_produits_cession_non_courants", "2026"
+    )[0]
+    # Le taux n'est pas encore câblé sur l'indicateur (revue juridique).
+    assert crossed.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.35)
+
+    at_threshold = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        produits_non_courants_cession_immobilisations_art_9_ic1=10_000_000,
+    )
+    assert at_threshold.calculate(
+        "franchissement_seuil_100m_par_produits_cession_non_courants", "2026"
+    )[0]
+
+
+@pytest.mark.parametrize(
+    ("benefice", "produits"),
+    [
+        (120_000_000, 10_000_000),
+        (90_000_000, 30_000_000),
+        (120_000_000, 0),
+        (120_000_000, -5_000_000),
+    ],
+)
+def test_threshold_crossing_indicator_false_cases(benefice, produits):
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=benefice,
+        chiffre_affaires_annuel=100_000_000,
+        produits_non_courants_cession_immobilisations_art_9_ic1=produits,
+    )
+    assert not simulation.calculate(
+        "franchissement_seuil_100m_par_produits_cession_non_courants", "2026"
+    )[0]
+
+
+@pytest.mark.parametrize("year", [2022, 2023])
+def test_threshold_crossing_indicator_false_before_2024(year):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=150_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        produits_non_courants_cession_immobilisations_art_9_ic1=60_000_000,
+    )
+    assert not simulation.calculate(
+        "franchissement_seuil_100m_par_produits_cession_non_courants", str(year)
+    )[0]
+
+
+def test_threshold_crossing_indicator_true_from_2024():
+    simulation = _company(
+        year=2024,
+        benefice_fiscal=120_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        produits_non_courants_cession_immobilisations_art_9_ic1=30_000_000,
+    )
+    assert simulation.calculate(
+        "franchissement_seuil_100m_par_produits_cession_non_courants", "2024"
+    )[0]
+
+
+def test_threshold_crossing_indicator_is_vectorized():
+    situation = {
+        "persons": {"G1": {}, "G2": {}},
+        "companies": {
+            "Franchit": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 120_000_000},
+                "produits_non_courants_cession_immobilisations_art_9_ic1": {
+                    2026: 30_000_000
+                },
+            },
+            "ResteAuDessus": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 120_000_000},
+                "produits_non_courants_cession_immobilisations_art_9_ic1": {
+                    2026: 10_000_000
+                },
+            },
+        },
+    }
+    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(
+        simulation.calculate(
+            "franchissement_seuil_100m_par_produits_cession_non_courants", "2026"
+        )
+    ) == [True, False]

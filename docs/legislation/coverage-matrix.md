@@ -34,7 +34,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2007–2026 IS schedules and CM rates/minimums, 2023–2026 convergence) | CGI arts. 19, 144, 247-XXXVII-A; finance laws 2007–2026 | #261 (scope/computation) |
+| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2007–2026 IS schedules and CM rates/minimums, 2023–2026 convergence, art. 16 8 % forfait, date-based CM exemption, temporary cessation, split 35 % exclusions, microfinance clock, credit residuals) | CGI arts. 9, 16, 19, 144, 247-XXXVII-A; finance laws 2007–2026 | remaining accounting/instalment/legal-review gaps documented in `impot-societes.md` (scope reviewed in #261) |
 
 ## Indirect taxation
 
