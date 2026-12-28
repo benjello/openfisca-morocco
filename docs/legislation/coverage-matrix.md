@@ -34,7 +34,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2023–2026 convergence trajectory and CM rates; the 3,000 DH CM minimum parameter dates from 2014-01-01) | CGI arts. 19, 144, 247-XXXVII-A | #254 (pre-2023 rates), #261 (scope/computation) |
+| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2007–2026 IS schedules and CM rates/minimums, 2023–2026 convergence) | CGI arts. 19, 144, 247-XXXVII-A; finance laws 2007–2026 | #261 (scope/computation) |
 
 ## Indirect taxation
 

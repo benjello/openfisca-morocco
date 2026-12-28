@@ -1,31 +1,39 @@
 # Taux de l'impôt sur les sociétés (IS).
 #
-# Article 19 et article 247-XXXVII-A du Code Général des Impôts (LF n° 50-22
-# pour 2023, BO n° 7154 bis du 23 décembre 2022, pp. 2153 et 2164–2165) :
-# convergence progressive de 2023 à 2026 vers les taux cibles :
-#   - 20 % (19-I-A) pour les bénéfices < 100 000 000 DH :
-#       * <= 300 000 DH : 12,5 % (2023), 15 % (2024), 17,5 % (2025), 20 % (2026)
-#       * 300 001 à 1 000 000 DH : 20 % (2023 à 2026)
-#       * 1 000 001 à < 100 000 000 DH : 28,25 % (2023), 25,5 % (2024),
-#         22,75 % (2025), 20 % (2026)
-#   - 35 % (19-I-B) lorsque le bénéfice net est >= 100 000 000 DH :
-#       32 % (2023), 33 % (2024), 34 % (2025), 35 % (2026), sous réserve des
-#       exclusions de cet article ;
-#   - 40 % (19-I-C) pour les établissements de crédit et organismes assimilés,
-#       Bank Al-Maghrib, la CDG et les entreprises d'assurances et de
-#       réassurance : 37,75 % (2023), 38,5 % (2024), 39,25 % (2025), 40 % (2026).
+# Article 19 et article 247-XXXVII-A du Code Général des Impôts.
 #
-# Le taux normal ne s'applique à un bénéfice inférieur à 100 000 000 DH que
-# si ce bénéfice est resté inférieur à ce montant pendant trois exercices
-# consécutifs (19-I-B, alinéas finaux). Cette condition est portée par
-# `benefice_sous_seuil_trois_ans` ; les exclusions du taux de 35 % par
-# `exclusion_taux_35`.
+# Historique vérifié au Bulletin officiel (2007–2026) :
+#   - 2007 : 35 % droit commun, 39,6 % établissements financiers (LF n° 43-06,
+#     BO n° 5487 bis p. 19) ;
+#   - 2008–2010 : 30 % droit commun, 37 % financiers (LF n° 38-07, BO n° 5591
+#     bis p. 1751) ;
+#   - 2011–2012 : 30 % / 37 %, taux réduit de 15 % automatique pour les
+#     sociétés dont le CA ≤ 3 000 000 DH HT (LF n° 43-10, art. 19-II-D,
+#     BO n° 5904 bis p. 2168) ;
+#   - 2013–2015 : 30 % / 37 %, taux réduit de 10 % pour les sociétés dont le
+#     bénéfice fiscal ≤ 300 000 DH (LF n° 115-12, art. 19-II-B, BO n° 6113 bis
+#     p. 3023) ;
+#   - 2016–2017 : barème proportionnel 10 % (≤ 300 000), 20 % (≤ 1 000 000),
+#     30 % (≤ 5 000 000), 31 % (> 5 000 000), financiers 37 % (LF n° 70-15) ;
+#   - 2018–2021 : barème progressif par tranches 10 % / 20 % (17,5 % en 2019) /
+#     31 %, financiers 37 % (LF n° 68-17 et LF n° 80-18, LF n° 70-19) ;
+#   - 2022 : barème proportionnel 10 % / 20 % / 31 %, financiers 37 %
+#     (LF n° 76-21, art. 6-I et 19-I-A, BO n° 7049 bis p. 2618) ;
+#   - 2023–2026 : convergence progressive vers 20 % (< 100 M DH), 35 % (≥ 100 M
+#     DH) et 40 % (financiers) (LF n° 50-22, BO n° 7154 bis pp. 2153 et
+#     2164–2165).
+#
+# Les taux sectoriels ou temporaires (liste sectorielle à 17,5 %, export ZFE,
+# offshore/CFC, secteurs listés 2019–2022, industrie 2020–2022, exclusions
+# 2023+) sont hors périmètre sauf l'exclusion microfinance de 2026.
 description: Taux de l'impôt sur les sociétés - articles 19 et 247-XXXVII-A du CGI
 documentation: |-
-  Taux de l'IS (articles 19 et 247-XXXVII-A) : convergence 2023-2026 vers 20 %
-  normal, 35 % au-delà de 100 millions de DH de bénéfice net, 40 % pour les
-  établissements financiers. Le modèle s'applique à l'entité `Company`. Les
-  régimes particuliers (zones d'accélération industrielle, sociétés exonérées,
+  Taux de l'IS (articles 19 et 247-XXXVII-A) : historique 2007–2022 (taux
+  proportionnels, réduits sur chiffre d'affaires ou bénéfice, barèmes progressif
+  et proportionnel) et convergence 2023–2026 vers 20 % normal, 35 % au-delà de
+  100 millions de DH de bénéfice net, 40 % pour les établissements financiers.
+  Le modèle s'applique à l'entité `Company`. Les régimes particuliers (zones
+  d'accélération industrielle, sociétés exonérées, taux sectoriels listés,
   etc.) ne sont pas modélisés.
 
 taux_normal_tranche_1:
@@ -33,6 +41,23 @@ taux_normal_tranche_1:
   unit: /1
   metadata:
     reference:
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — taux proportionnel de 10 % pour un bénéfice <= 300 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
+      2022-01-01:
+        - title: >-
+            Loi de finances n° 76-21 pour 2022, art. 6-I et 19-I-A, BO n° 7049
+            bis du 20 décembre 2021, p. 2618 — taux proportionnel de 10 % pour
+            un bénéfice <= 300 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf#page=14
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
@@ -58,6 +83,10 @@ taux_normal_tranche_1:
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2016-01-01:
+      value: 0.10
+    2022-01-01:
+      value: 0.10
     2023-01-01:
       value: 0.125
     2024-01-01:
@@ -68,10 +97,63 @@ taux_normal_tranche_1:
       value: 0.20
 
 taux_normal:
-  description: Taux normal de l'impôt sur les sociétés (tranche 300 001 – 1 000 000 DH et taux unifié à compter de 2026)
+  description: >-
+    Taux normal de l'IS (droit commun 2007–2015, deuxième tranche 300 001 –
+    1 000 000 DH de 2016 à 2025, taux unifié à compter de 2026)
   unit: /1
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 19, BO n° 5487 bis
+            du 1er janvier 2007, p. 19 — taux droit commun de 35 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=19
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008 (Dahir n° 1-07-211 du 27 décembre
+            2007), CGI art. 19, BO n° 5591 bis du 31 décembre 2007, p. 1751 —
+            taux droit commun ramené à 30 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=7
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — taux proportionnel de 20 % pour un bénéfice de 300 001 à
+            1 000 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
+      2019-01-01:
+        - title: >-
+            Loi de finances n° 80-18 pour 2019 (Dahir n° 1-18-104 du 20 décembre
+            2018), CGI art. 19-I-A, BO n° 6736 bis du 21 décembre 2018, p. 1970
+            — taux de la deuxième tranche progressif porté à 17,5 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=12
+        - title: >-
+            Loi de finances n° 80-18 pour 2019, art. 7-I, BO n° 6736 bis du
+            21 décembre 2018, p. 1968 — dispositions de l'article 19 applicables
+            à compter du 1er janvier 2019
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=10
+      2020-01-01:
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, CGI art. 19-I-A, BO n° 6838 bis
+            du 14 décembre 2019, p. 2404 — taux de la deuxième tranche progressif
+            de 20 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=10
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, art. IV-6, BO n° 6838 bis du
+            14 décembre 2019, p. 2419 — applicable aux exercices ouverts à
+            compter du 1er janvier 2020
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=25
+      2022-01-01:
+        - title: >-
+            Loi de finances n° 76-21 pour 2022, art. 6-I et 19-I-A, BO n° 7049
+            bis du 20 décembre 2021, p. 2618 — taux proportionnel de 20 % pour
+            un bénéfice de 300 001 à 1 000 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf#page=14
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
@@ -82,14 +164,59 @@ taux_normal:
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — tranche 300 001 – 1 000 000 DH à 20 %
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2007-01-01:
+      value: 0.35
+    2008-01-01:
+      value: 0.30
+    2016-01-01:
+      value: 0.20
+    2019-01-01:
+      value: 0.175
+    2020-01-01:
+      value: 0.20
+    2022-01-01:
+      value: 0.20
     2023-01-01:
       value: 0.20
 
 taux_normal_tranche_3:
-  description: Taux normal de l'IS pour la tranche de bénéfice net de 1 000 001 à < 100 000 000 DH
+  description: >-
+    Taux normal de l'IS pour la tranche supérieure à 1 000 000 DH (barème
+    2018+, plafonné à < 100 000 000 DH depuis 2023) et taux proportionnel de
+    30 % pour 1 000 001 à 5 000 000 DH (2016–2017)
   unit: /1
   metadata:
     reference:
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — taux proportionnel de 30 % pour un bénéfice de 1 000 001
+            à 5 000 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
+      2018-01-01:
+        - title: >-
+            Loi de finances n° 68-17 pour 2018 (Dahir n° 1-17-110 du 25 décembre
+            2017), CGI art. 19-I-A, BO n° 6633 bis du 25 décembre 2017, p. 1464
+            — taux progressif de 31 % pour la tranche supérieure à 1 000 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_Fr.pdf#page=12
+        - title: >-
+            Loi de finances n° 68-17 pour 2018, art. III-5, BO n° 6633 bis du
+            25 décembre 2017, p. 1484 — applicable aux bénéfices réalisés au
+            titre des exercices ouverts à compter du 1er janvier 2018
+          href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_Fr.pdf#page=32
+      2022-01-01:
+        - title: >-
+            Loi de finances n° 76-21 pour 2022, art. 6-I et 19-I-A, BO n° 7049
+            bis du 20 décembre 2021, p. 2618 — taux proportionnel de 31 % pour
+            un bénéfice supérieur à 1 000 000 DH (sous réserve des taux
+            sectoriels et du taux industriel de 26 % non modélisés)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf#page=14
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
@@ -115,6 +242,12 @@ taux_normal_tranche_3:
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2016-01-01:
+      value: 0.30
+    2018-01-01:
+      value: 0.31
+    2022-01-01:
+      value: 0.31
     2023-01-01:
       value: 0.2825
     2024-01-01:
@@ -125,32 +258,172 @@ taux_normal_tranche_3:
       value: 0.20
 
 seuil_tranche_1:
-  description: Plafond de la première tranche du barème proportionnel de l'IS (<= 300 000 DH)
+  description: >-
+    Plafond de la première tranche du barème de l'IS (<= 300 000 DH ; seuil du
+    taux réduit de 2013–2015 et plafond de la première tranche depuis 2016)
   unit: currency-MAD
   metadata:
     reference:
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour 2013 (Dahir n° 1-12-57 du 28 décembre
+            2012), CGI art. 19-II-B, BO n° 6113 bis du 31 décembre 2012, p. 3023
+            — seuil de bénéfice fiscal de 300 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_fr.pdf#page=61
+        - title: >-
+            Loi de finances n° 115-12 pour 2013, art. IV-2, BO n° 6113 bis du
+            31 décembre 2012, p. 3034 — applicable aux bénéfices réalisés au
+            titre des exercices ouverts à compter du 1er janvier 2013
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_fr.pdf#page=72
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 300 000 DH
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2013-01-01:
+      value: 300000.0
     2023-01-01:
       value: 300000.0
 
 seuil_tranche_2:
-  description: Plafond de la deuxième tranche du barème proportionnel de l'IS (<= 1 000 000 DH)
+  description: >-
+    Plafond de la deuxième tranche du barème de l'IS (<= 1 000 000 DH)
   unit: currency-MAD
   metadata:
     reference:
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — borne de 1 000 000 DH du barème proportionnel
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 1 000 000 DH
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2016-01-01:
+      value: 1000000.0
     2023-01-01:
       value: 1000000.0
+
+seuil_tranche_3:
+  description: >-
+    Plafond de la troisième tranche du barème proportionnel de l'IS
+    (<= 5 000 000 DH, exercices 2016–2017)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — borne de 5 000 000 DH du barème proportionnel
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
+  values:
+    2016-01-01:
+      value: 5000000.0
+
+taux_tranche_4:
+  description: >-
+    Taux de l'IS pour la fraction de bénéfice supérieure à 5 000 000 DH
+    (barème proportionnel 2016–2017)
+  unit: /1
+  metadata:
+    reference:
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour 2016 (Dahir n° 1-15-150 du 19 décembre
+            2015), CGI art. 19-I-A et II-B, BO n° 6423 bis du 21 décembre 2015,
+            p. 4831 — taux proportionnel de 31 % pour un bénéfice supérieur à
+            5 000 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=7
+        - title: >-
+            Loi de finances n° 70-15 pour 2016, art. IV-2, BO n° 6423 bis du
+            21 décembre 2015, p. 4847 — applicable aux exercices ouverts à
+            compter du 1er janvier 2016
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=23
+  values:
+    2016-01-01:
+      value: 0.31
+
+taux_reduit_chiffre_affaires_3m:
+  description: >-
+    Taux réduit de l'IS pour les sociétés dont le chiffre d'affaires est
+    inférieur ou égal à 3 000 000 DH hors TVA (exercices 2011–2012)
+  unit: /1
+  metadata:
+    reference:
+      2011-01-01:
+        - title: >-
+            Loi de finances n° 43-10 pour 2011 (Dahir n° 1-10-200 du 29 décembre
+            2010), CGI art. 19-II-D, BO n° 5904 bis du 30 décembre 2010,
+            p. 2168 — taux réduit de 15 % pour un CA <= 3 000 000 DH hors TVA
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=14
+        - title: >-
+            Loi de finances n° 43-10 pour 2011, art. II-2 (dates d'effet), BO n° 5904
+            bis du 30 décembre 2010, p. 2175 — dispositions de l'article 19-II-D
+            applicables aux exercices ouverts à compter du 1er janvier 2011
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=21
+  values:
+    2011-01-01:
+      value: 0.15
+
+seuil_chiffre_affaires_taux_reduit:
+  description: >-
+    Seuil de chiffre d'affaires hors TVA ouvrant droit au taux réduit de 15 %
+    (exercices 2011–2012)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2011-01-01:
+        - title: >-
+            Loi de finances n° 43-10 pour 2011 (Dahir n° 1-10-200 du 29 décembre
+            2010), CGI art. 19-II-D, BO n° 5904 bis du 30 décembre 2010,
+            p. 2168 — seuil de 3 000 000 DH hors TVA
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=14
+        - title: >-
+            Loi de finances n° 43-10 pour 2011, art. II-2 (dates d'effet), BO n° 5904
+            bis du 30 décembre 2010, p. 2175 — dispositions de l'article 19-II-D
+            applicables aux exercices ouverts à compter du 1er janvier 2011
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=21
+  values:
+    2011-01-01:
+      value: 3000000.0
+
+taux_reduit_benefice_300k:
+  description: >-
+    Taux réduit de l'IS pour les sociétés dont le bénéfice fiscal est inférieur
+    ou égal à 300 000 DH (exercices 2013–2015)
+  unit: /1
+  metadata:
+    reference:
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour 2013 (Dahir n° 1-12-57 du 28 décembre
+            2012), CGI art. 19-II-B, BO n° 6113 bis du 31 décembre 2012,
+            p. 3023 — taux réduit de 10 % pour un bénéfice fiscal <= 300 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_fr.pdf#page=61
+        - title: >-
+            Loi de finances n° 115-12 pour 2013, art. IV-2, BO n° 6113 bis du
+            31 décembre 2012, p. 3034 — applicable aux bénéfices réalisés au
+            titre des exercices ouverts à compter du 1er janvier 2013
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_fr.pdf#page=72
+  values:
+    2013-01-01:
+      value: 0.10
 
 taux_eleve:
   description: Taux applicable aux bénéfices nets égaux ou supérieurs au seuil
@@ -198,6 +471,18 @@ taux_financier:
   unit: /1
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 19, BO n° 5487 bis
+            du 1er janvier 2007, p. 19 — taux de 39,6 % pour les établissements
+            financiers
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=19
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008 (Dahir n° 1-07-211 du 27 décembre
+            2007), CGI art. 19, BO n° 5591 bis du 31 décembre 2007, p. 1751 —
+            taux des établissements financiers ramené à 37 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=7
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
@@ -223,6 +508,10 @@ taux_financier:
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
+    2007-01-01:
+      value: 0.396
+    2008-01-01:
+      value: 0.37
     2023-01-01:
       value: 0.3775
     2024-01-01:
