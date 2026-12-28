@@ -423,3 +423,439 @@
       Menage:
         # 11 m² × 20 DH (article 43), au-dessus de la franchise.
         taxe_terrains_urbains_non_batis: 220
+
+# Fiscalité locale antérieure à la loi n° 47-06 (applicable jusqu'au
+# 31 décembre 2007) et frontière 2007/2008.
+
+- name: Taxe d'habitation 2007 — taxe urbaine, résidence secondaire, valeur locative 36 000 DH
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+  output:
+    households:
+      Menage:
+        # Barème de l'article 13 de la loi n° 37-89 : 10 % de 3 000,
+        # 16 % de 6 000, 20 % de 12 000 et 24 % de 12 000.
+        taxe_habitation: 6540
+
+- name: Taxe d'habitation 2007 — habitation principale, abattement de 75 %
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+        habitation_principale: {2007: true}
+  output:
+    households:
+      Menage:
+        # Base de 9 000 DH : 10 % de 3 000 + 16 % de 3 000.
+        taxe_habitation: 780
+
+- name: Taxe d'habitation 2007 — résidence principale à Tanger, réduction cumulée
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+        habitation_principale: {2007: true}
+        immeuble_ex_province_tanger: {2007: true}
+  output:
+    households:
+      Menage:
+        # Choix de modélisation : la réduction de moitié du dahir n° 1-63-339
+        # s'applique aussi après l'abattement de 75 % de la taxe urbaine.
+        taxe_habitation: 390
+
+- name: Taxe d'habitation 2007 — résidence secondaire achevée depuis 3 ans, exonérée
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+        annees_depuis_achevement_construction: {2007: 3}
+  output:
+    households:
+      Menage:
+        # L'article 4 de la loi n° 37-89 exonère toutes les constructions
+        # neuves pendant cinq ans, sans limiter l'exonération à l'habitation
+        # principale.
+        taxe_habitation: 0
+
+- name: Taxe d'habitation 2008 — résidence secondaire achevée depuis 3 ans, imposable
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2008: 36000}
+        annees_depuis_achevement_construction: {2008: 3}
+  output:
+    households:
+      Menage:
+        # En 2008, l'exonération de l'article 22-II est réservée à l'habitation
+        # principale : 10 % de 15 000 + 20 % de 16 000.
+        taxe_habitation: 4700
+
+- name: Taxe d'habitation 2007 — franchise de 10 DH, seuil inclus et exclu
+  period: 2007
+  input:
+    persons:
+      Parent1: {}
+      Parent2: {}
+    households:
+      Sous_seuil:
+        adults: [Parent1]
+        valeur_locative_logement: {2007: 3060}
+      Au_seuil:
+        adults: [Parent2]
+        valeur_locative_logement: {2007: 3100}
+  output:
+    households:
+      Sous_seuil:
+        # 6 DH, inférieurs à 10 DH (article 13 de la loi n° 37-89).
+        taxe_habitation: 0
+      Au_seuil:
+        # 10 DH, égaux au seuil : la cotisation est recouvrée.
+        taxe_habitation: 10
+
+- name: Taxe de services communaux 2007 — taxe d'édilité sur construction neuve exonérée de taxe urbaine
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+        habitation_principale: {2007: true}
+        annees_depuis_achevement_construction: {2007: 3}
+  output:
+    households:
+      Menage:
+        # Base 9 000 DH (abattement de 75 %) au taux de 10 % (loi n° 30-89,
+        # articles 26 à 28).
+        taxe_services_communaux: 900
+
+- name: Taxe de services communaux 2008 — même construction, taux de 10,50 %
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2008: 36000}
+        habitation_principale: {2008: true}
+        annees_depuis_achevement_construction: {2008: 3}
+  output:
+    households:
+      Menage:
+        taxe_services_communaux: 945
+
+- name: Taxe de services communaux 2007 — construction de 6 ans, hors exonération temporaire
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 36000}
+        habitation_principale: {2007: true}
+        annees_depuis_achevement_construction: {2007: 6}
+  output:
+    households:
+      Menage:
+        # La taxe d'édilité ne frappe que les biens temporairement exonérés
+        # de taxe urbaine (article 26 de la loi n° 30-89).
+        taxe_services_communaux: 0
+
+- name: Taxe de services communaux 2007 — zone périphérique, taux de 6 %
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2007: 20000}
+        habitation_principale: {2007: true}
+        bien_situe_zone_peripherique: {2007: true}
+        annees_depuis_achevement_construction: {2007: 2}
+  output:
+    households:
+      Menage:
+        # Base 5 000 DH au taux de 6 %.
+        taxe_services_communaux: 300
+
+- name: Impôt des patentes 2007 — tableau A hors classe, commune urbaine de plus de 150 000 habitants
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2007: 100000}
+        classe_patente: {2007: tableau_a_hors_classe}
+        categorie_commune_patente: {2007: commune_urbaine_plus_150k}
+  output:
+    companies:
+      Societe:
+        # Taux de 30 % (article 5 modifié en 1976).
+        taxe_professionnelle: 30000
+
+- name: Impôt des patentes 2007 — droit minimum dû sans paiement anticipé
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2007: 100}
+        classe_patente: {2007: tableau_a_5e_classe}
+        categorie_commune_patente: {2007: commune_rurale}
+  output:
+    companies:
+      Societe:
+        # 10 % de 100 = 10 DH, relevé au droit minimum rural de la 5e classe
+        # (25 DH, article 9).
+        taxe_professionnelle: 25
+
+- name: Impôt des patentes 2007 — 6e classe sans droit minimum encodé et seuil de 10 DH
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Au_seuil:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2007: 100}
+        classe_patente: {2007: tableau_a_6e_classe}
+      Sous_seuil:
+        valeur_locative_professionnelle: {2007: 50}
+        classe_patente: {2007: tableau_a_6e_classe}
+  output:
+    companies:
+      Au_seuil:
+        # 10 % de 100 = 10 DH, égal au seuil de non-recouvrement.
+        taxe_professionnelle: 10
+      Sous_seuil:
+        # 10 % de 50 = 5 DH, inférieurs à 10 DH (article 9 bis).
+        taxe_professionnelle: 0
+
+- name: Impôt des patentes 2007 — 7e classe, exonération des personnes physiques
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Exoneree:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2007: 1000}
+        classe_patente: {2007: tableau_a_7e_classe}
+        patente_personne_physique_7e_classe: {2007: true}
+      Imposable:
+        valeur_locative_professionnelle: {2007: 1000}
+        classe_patente: {2007: tableau_a_7e_classe}
+  output:
+    companies:
+      Exoneree:
+        taxe_professionnelle: 0
+      Imposable:
+        # Taux de 5 % de la 7e classe.
+        taxe_professionnelle: 50
+
+- name: Impôt des patentes 2007 — tableau B 1re classe, taux de 20 %
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2007: 10000}
+        classe_patente: {2007: tableau_b_1re_classe}
+  output:
+    companies:
+      Societe:
+        taxe_professionnelle: 2000
+
+- name: Taxe professionnelle 2008 — classe 2, taux de 20 %, classe patente ignorée
+  period: 2008
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        valeur_locative_professionnelle: {2008: 10000}
+        classe_taxe_professionnelle: {2008: classe_2}
+        classe_patente: {2008: tableau_a_hors_classe}
+  output:
+    companies:
+      Societe:
+        taxe_professionnelle: 2000
+
+- name: TUB 2007 — zone immeuble, tarif maximum de 4 DH/m², pas d'arrondi
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2007: 100.25}
+        zone_tub: {2007: zone_immeuble}
+        taux_communal_tub: {2007: 4}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 4
+        taux_communal_tub_dans_intervalle_legal: true
+        # 100,25 m² x 4 DH : l'article 91 de la loi n° 30-89 ne prévoit pas
+        # d'arrondi des fractions de mètre carré.
+        taxe_terrains_urbains_non_batis: 401
+
+- name: TUB 2008 — même terrain, arrondi au m² supérieur et nouveau plafond
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2008: 100.25}
+        zone_tub: {2008: zone_immeuble}
+        taux_communal_tub: {2008: 4}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 4
+        taux_tub_legal_maximum: 20
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 404
+
+- name: TUB 2007 — zone villa, tarif hors plafond de 2 DH/m² signalé
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2007: 100}
+        zone_tub: {2007: zone_villa_et_autres}
+        taux_communal_tub: {2007: 3}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 2
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 300
+
+- name: TUB 2007 — cote égale à 200 DH non recouvrée
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2007: 50}
+        zone_tub: {2007: zone_immeuble}
+        taux_communal_tub: {2007: 4}
+  output:
+    households:
+      Menage:
+        taxe_terrains_urbains_non_batis: 0
+
+- name: TUB 2007 — cote de 201 DH recouvrée
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2007: 50.25}
+        zone_tub: {2007: zone_immeuble}
+        taux_communal_tub: {2007: 4}
+  output:
+    households:
+      Menage:
+        taxe_terrains_urbains_non_batis: 201
+
+- name: TUB 1991 — avant l'entrée en vigueur de 1992, aucun tarif ni taxe
+  period: 1991
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {1991: 100}
+        zone_tub: {1991: zone_immeuble}
+        taux_communal_tub: {1991: 4}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 0
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 0
+
+- name: TUB 2007 — zone équipée hors période avec taux omis, intervalle faux
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2007: 100}
+        zone_tub: {2007: zone_equipee}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 0
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 0
+
+- name: TUB 2026 — ancienne zone villa hors période avec taux omis, intervalle faux
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 100}
+        zone_tub: {2026: zone_villa_et_autres}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 0
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 0
