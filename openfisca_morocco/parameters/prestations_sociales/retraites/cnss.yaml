@@ -8,8 +8,11 @@
 #   d'invalidité ou de vieillesse, BO n° 4432.
 # - Décret n° 2-96-318 du 14 octobre 1996 fixant ce montant minimum,
 #   BO n° 4432.
-# - Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
-#   minimum, BO n° 4988.
+# - Décret n° 2-01-2847 du 12 mars 2002 portant augmentation des pensions
+#   servies par la CNSS (supplément de 100 DH aux pensions d'invalidité ou de
+#   vieillesse servies avant le 1er avril 2002, y compris celles servant de
+#   base aux pensions de survivants), BO n° 4988 du 21 mars 2002, pp. 158-159
+#   (effet au 1er juillet 2001, art. 4).
 # - Décret n° 2-22-910 du 25 novembre 2022 relatif à l'augmentation des
 #   pensions versées par la CNSS (5 % à compter du 1er janvier 2020, avec un
 #   minimum de 100 DH par mois), BO n° 7344, p. 2501.
@@ -25,8 +28,10 @@
 #   vieillesse (600 à 1 000 DH) et minimum de 1 000 DH (art. 2).
 #
 # Le plafond de l'assiette de cotisation (6 000 DH par mois) est encodé dans
-# prestations_sociales/cotisations/cnss.yaml ; il plafonne aussi le salaire de
-# référence de la pension.
+# prestations_sociales/cotisations/cnss.yaml à compter du 1er avril 2002.
+# Il n'est pas appliqué automatiquement à `salaire_moyen_reference_retraite`,
+# que l'appelant fournit déjà plafonné ; l'historique du plafond avant le
+# 1er avril 2002 reste un point à vérifier.
 
 description: Pensions d'invalidité, de vieillesse et de survivants de la CNSS
 documentation: |-
@@ -44,7 +49,11 @@ documentation: |-
   père et de mère et 25 % par orphelin de père ou de mère, le total ne pouvant
   dépasser la pension du défunt. Le montant minimum des pensions est fixé par
   décret (1 000 DH depuis le 1er janvier 2023 pour l'invalidité et à partir de
-  2 857 jours pour la vieillesse).
+  2 857 jours pour la vieillesse). Les revalorisations des pensions déjà en
+  service — supplément de 100 DH de 2002 (décret n° 2-01-2847) et augmentation
+  de 5 % avec plancher de 100 DH de 2020 (décret n° 2-22-910) — sont encodées
+  sous `revalorisation_2002` et `revalorisation_2020` et ne s'appliquent que
+  via les drapeaux explicites prévus par les variables.
 
 minimum_mensuel:
   description: Montant mensuel minimum des pensions d'invalidité ou de vieillesse
@@ -53,11 +62,12 @@ minimum_mensuel:
     n° 2-96-318), porté à 600 DH à compter du 1er juillet 2008 (décret
     n° 2-08-360), puis à 1 000 DH à compter du 1er juillet 2011 (décret
     n° 2-11-342). Le décret n° 2-01-2847 du 12 mars 2002 (BO n° 4988,
-    pp. 158-159) a uniquement majoré de 100 DH les pensions déjà liquidées
-    avant le 1er avril 2002 (effet au 1er juillet 2001), sans modifier le
-    décret n° 2-96-318. Depuis le 1er janvier 2023 (décret n° 2-25-265
-    abrogeant le décret n° 2-96-318), le minimum d'invalidité est de
-    1 000 DH et le minimum de vieillesse est échelonné par tranches de jours.
+    pp. 158-159) a ajouté 100 DH aux pensions déjà liquidées avant le 1er avril
+    2002 (effet au 1er juillet 2001), sans modifier le décret n° 2-96-318 ;
+    ce supplément est encodé sous `revalorisation_2002`. Depuis le 1er janvier
+    2023 (décret n° 2-25-265 abrogeant le décret n° 2-96-318), le minimum
+    d'invalidité est de 1 000 DH et le minimum de vieillesse est échelonné par
+    tranches de jours.
   unit: currency-MAD
   metadata:
     reference:
@@ -94,8 +104,40 @@ minimum_mensuel:
     2023-01-01:
       value: 1000
 
+revalorisation_2002:
+  description: Supplément mensuel de 100 DH aux pensions servies avant le 1er avril 2002
+  montant_mensuel:
+    description: >-
+      Montant mensuel ajouté aux pensions d'invalidité ou de vieillesse servies
+      avant le 1er avril 2002 (et aux pensions servant de base aux pensions de
+      survivants)
+    unit: currency-MAD
+    metadata:
+      reference:
+        2001-07-01:
+          - title: >-
+              Décret n° 2-01-2847 du 27 hija 1422 (12 mars 2002), articles 1er
+              et 4, BO n° 4988 du 21 mars 2002, p. 158 (art. 1er) et p. 159
+              (art. 4) (effet au 1er juillet 2001 ; pensions servies avant le
+              1er avril 2002, art. 3)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=10
+          - title: >-
+              Décret n° 2-01-2847, articles 2 et 3, BO n° 4988, p. 159
+              (supplément appliqué à la pension servant de base aux survivants ;
+              limite du 1er avril 2002)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
+    values:
+      2001-07-01:
+        value: 100
+
 revalorisation_2020:
   description: Revalorisation des pensions en vigueur avant le 1er janvier 2020
+  documentation: |-
+    Augmentation de 5 % à compter du 1er janvier 2020 des pensions
+    d'invalidité ou de vieillesse en vigueur avant cette date, avec un minimum
+    de 100 DH par mois ; la même augmentation s'applique aux pensions servant
+    de base aux pensions de survivants. Elle n'est appliquée qu'aux pensions
+    déjà en service, via les drapeaux explicites des variables.
   taux:
     description: Taux d'augmentation des pensions (5 %)
     unit: /1

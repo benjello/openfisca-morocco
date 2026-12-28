@@ -169,3 +169,119 @@
       2025: 60
   output:
     pension_retraite_rcar: 12866.40  # min(400 000, 257 328) × 60 % / 12
+
+- name: CNSS vieillesse, supplément de 100 DH des pensions servies avant 2002 (2001-07)
+  period: 2001-07
+  absolute_error_margin: 0.01
+  input:
+    birth: 1941-01-01
+    duree_assurance_retraite:
+      2001: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2002: true
+  output:
+    pension_vieillesse_cnss: 1600  # 3 000 × 50 % + 100 DH (décret 2-01-2847)
+
+- name: CNSS vieillesse, supplément de 2002 conservé pour une pension historique en 2026
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2002: true
+  output:
+    pension_vieillesse_cnss: 1600  # 3 000 × 50 % + 100 DH
+
+- name: CNSS vieillesse, revalorisation 2020 au plancher de 100 DH
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 2000
+    pension_cnss_servie_avant_2020: true
+  output:
+    pension_vieillesse_cnss: 1100  # 1 000 DH + max(50 DH, 100 DH)
+
+- name: CNSS vieillesse, revalorisation 2020 de 5 % au-dessus du plancher
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 6000
+    pension_cnss_servie_avant_2020: true
+  output:
+    pension_vieillesse_cnss: 3150  # 3 000 DH + 5 %
+
+- name: CNSS vieillesse, enchaînement des revalorisations 2002 puis 2020
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2002: true
+    pension_cnss_servie_avant_2020: true
+  output:
+    pension_vieillesse_cnss: 1700  # (1 500 + 100) + max(5 % × 1 600, 100)
+
+- name: CNSS survivants, pension de référence revalorisée avant parts et plafond
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_conjoints_survivants: 1
+    nombre_orphelins_pere_ou_mere: 1
+    pension_reference_survivants_servie_avant_2002: true
+    pension_reference_survivants_servie_avant_2020: true
+  output:
+    pension_survivants_cnss: 2441.25  # 3 255 × 75 %
+
+- name: CNSS survivants, plafond de la pension du défunt après revalorisation
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_conjoints_survivants: 1
+    nombre_orphelins_pere_et_mere: 1
+    nombre_orphelins_pere_ou_mere: 1
+    pension_reference_survivants_servie_avant_2002: true
+    pension_reference_survivants_servie_avant_2020: true
+  output:
+    pension_survivants_cnss: 3255  # parts 125 % ramenées à 100 %
+
+- name: RCAR taux annuel de revalorisation (deux tiers du salaire, plafonné par l'inflation)
+  period: 2026
+  absolute_error_margin: 0.0001
+  input:
+    croissance_salaire_annuel_moyen_regime_rcar: 0.03
+    inflation_annuelle_rcar: 0.02
+  output:
+    taux_revalorisation_annuel_rcar: 0.02
+
+- name: RCAR revalorisation annuelle optionnelle du SAMCR avant plafond
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2026: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2026: 120000
+    annees_services_valables_rcar:
+      2026: 30
+    age_liquidation_rcar:
+      2026: 60
+    appliquer_revalorisation_annuelle_samcr_rcar:
+      2026: true
+    croissance_salaire_annuel_moyen_regime_rcar:
+      2026: 0.03
+    inflation_annuelle_rcar:
+      2026: 0.02
+  output:
+    pension_retraite_rcar: 6120  # 120 000 × 1,02 × 60 % / 12

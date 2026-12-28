@@ -734,6 +734,22 @@ Stated plainly, because they determine what you may conclude from a simulation:
   and CMR pensioners are not modelled. The RCAR contribution is 2.5 % with a
   70 DH minimum and a 400 DH ceiling. `pension_nette_annuelle` subtracts only
   the IR withholding, not the AMO or other social contributions.
+- **Retirement pensions are input-driven and revalorisation is opt-in.**
+  CNSS and RCAR career averages, valid days/years and survivor counts are
+  supplied by the caller; full career reconstruction from a contribution ledger
+  is not modelled, and the CNSS reference salary is not clamped by the package
+  (the pre-2002 ceiling history is unverified). The CNSS 2002 +100 DH
+  supplement and 2020 +5 % / 100 DH floor apply only through explicit
+  historical-status flags (default false) and never to newly liquidated
+  pensions. For RCAR, `taux_revalorisation_annuel_rcar` computes
+  `max(0, min(2/3 × salary growth, CPI growth))` from caller inputs from 2022
+  (2021 partial year is a `point à vérifier`), and
+  `appliquer_revalorisation_annuelle_samcr_rcar` (default false) applies one
+  year's rate before the salary cap; no official index series is invented and
+  an already revalued SAMCR must not be revalued twice. RCAR pécule, a RCAR
+  survivor variable (no-spouse allocation and reversion still to verify), CMR,
+  the RCAR complementary regime/CIMR and AT/MP annuities are not modelled.
+  Tracked in #258. See [`retraite.md`](retraite.md).
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
   when at least one `adults`-role member meets both the wage/waiver and
   affiliation conditions, and only for `children`-role members with a known
