@@ -222,7 +222,10 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
 - The AMO and pension contributions on forfait income are modelled from 2019
   (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
   follow the 2026 regimes.
-- The default CNSS/AMO chain starts in 2002-04 (CNSS) and 2006-01 (AMO).
+- The default CNSS/AMO chain starts in 2002-04 (CNSS) and 2006-01 (AMO);
+  the employer family-allowance contribution-rate parameter is dated from
+  1961-04-01, but the other CNSS parameters needed by the chain start in
+  2002-04.
   From 2007 the annual contribution deduction computes from monthly
   `salaire_brut` without an explicit override; before 2006-01 the AMO
   parameters are absent.
