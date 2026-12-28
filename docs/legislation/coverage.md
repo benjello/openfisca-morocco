@@ -11,16 +11,22 @@ project started from the [OpenFisca Country Template](https://github.com/openfis
 
 The package models the **impôt sur le revenu (IR)** on salarial income for
 **annual** periods from **1 January 2007**, with the historical scales and
-deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform, and the
-**monthly payroll withholding** (*retenue à la source*) from **January 2007**.
+deductions of 2007–2008, 2009, 2010–2024, 2025–2026, the 2027–2030
+transitional schedules (LF n° 60-26 art. 247-XXXXVII) and the 2031 target
+schedule (art. 73-I), and the **monthly payroll withholding** (*retenue à la
+source*) from **January 2007**.
 Professional income under the
 net-réel regime is modelled from 2007, the simplified/CPU/auto-entrepreneur
 regimes from 2022, and rental, capital, property and foreign income from 2026
 (see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
-charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01), the AMO contribution withheld on
-CNSS and RCAR pensions (from 2006-01-01; thresholds 1,289/910 DH in 2006–2007, 500 DH in 2007–2011, CNSS minimum pension from October 2011; CMR pensions not modelled), the contributory **allocations familiales (CNSS)** and
+charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01; the CNSS
+family-allowance contribution-rate parameter is dated from 1961-04-01), the
+AMO contribution withheld on CNSS and RCAR pensions (from 2006-01-01;
+thresholds 1,289/910 DH in 2006–2007, 500 DH in 2007–2011, CNSS minimum
+pension from October 2011; CMR pensions not modelled), the contributory
+**allocations familiales (CNSS)** and
 **aide sociale directe (ASD)** for **monthly** periods, including the September
 school-return allowance and the placement and exceptional allowances. **TVA**
 is declared by an enterprise for **monthly** periods, with dated rates running
@@ -51,7 +57,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (family-allowance amounts and fixed wage condition), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions and AMO contribution on CNSS and RCAR pensions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1961-04-01 (CNSS family-allowance contribution-rate parameter only), 1963-11-29 (CNSS family-allowance amounts and fixed 80 DH wage condition, Décret n° 2-63-426, dated from publication; 24 DH from 1966-01-01), 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (CNSS family-allowance calculations and six-child cap), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions and AMO contribution on CNSS and RCAR pensions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM), 2008-01-01 (loi 47-06 local taxes), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -69,7 +75,7 @@ salaire_brut_global − elements_exoneres            (art. 56, 57)
     + revenus_fonciers_bruts × (1 − 40 %)           (art. 64-II)
     + revenu_etranger_imposable (gross, 2026+)       (art. 25)
     = revenu_global_imposable
-    → ir_brut via the progressive scale             (art. 73-I)
+    → ir_brut via the progressive scale             (art. 73-I and 247-XXXXVII)
     − deduction_charges_famille                     (art. 74)
     − retenue_fonciere (capped at the tax due)      (arts. 73-II, 160 bis)
     = impot_sur_le_revenu  (floored at 0)
@@ -101,13 +107,15 @@ salaire_net_a_payer = salaire_brut − cotisations_sociales_salarie
                       − ir_prelevement_source_mensuel
 ```
 
-The monthly scale is the annual art. 73-I scale divided by twelve, with the
-thresholds rounded to the centime, using the 2007–2008, 2009, 2010–2024 and
-2025 scales. Neither a distinct monthly table nor a conversion rule is
+The monthly scale is the annual scale (art. 73-I, or art. 247-XXXXVII for
+2027–2030) divided by twelve, with the thresholds rounded to the centime,
+using the 2007–2008, 2009, 2010–2024, 2025–2026, 2027–2030 transitional and
+2031 target scales. Neither a distinct monthly table nor a conversion rule is
 published in the *Bulletin officiel*: CGI art. 156 requires withholding on
 each payment, and the monthly division is a modelling choice. The
-professional-expense ceiling and the 78 000 DH switch are prorated to the
-month, and the family deduction is the annual amount divided by twelve. This
+professional-expense ceiling and the 78 000 DH switch (2023–2026; both rates
+are 45 % from 2027) are prorated to the month, and the family deduction is the
+annual amount divided by twelve. This
 is a payroll estimate: the annual `impot_sur_le_revenu` remains the
 reference, and no annual regularisation or credit for the twelve withholdings
 is modelled. With constant pay the twelve withholdings add up to the annual
@@ -123,7 +131,7 @@ tax, because every base is prorated linearly; with variable pay they do not.
 | 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2007-01-01 |
 | 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2007-01-01 |
 | 58–59 | Net taxable pay (the scale's base) | `salaire_net_imposable` | — | 2007-01-01 |
-| 73-I | Progressive annual scale | `ir_brut` | `impot_revenu.bareme` | 2007-01-01 |
+| 73-I | Progressive annual scale (art. 73-I and 247-XXXXVII) | `ir_brut` | `impot_revenu.bareme` | 2007-01-01 |
 | 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
 | 74 | Net income tax payable | `impot_sur_le_revenu` | — | 2007-01-01 |
 | 56–58 | Monthly gross taxable pay | `salaire_brut_imposable_mensuel` | — | 2007-01-01 |
@@ -145,18 +153,30 @@ The figures, for reference:
 - **Scale, 2010–2024 (art. 73-I, LF 2010):** 0 % up to 30 000 DH, then 10 %
   (30 001–50 000), 20 % (50 001–60 000), 30 % (60 001–80 000), 34 %
   (80 001–180 000), 38 % above.
-- **Scale, from 2025 (art. 73-I, LF 2025):** 0 % up to 40 000 DH, then 10 %
+- **Scale, 2025–2026 (art. 73-I, LF 2025):** 0 % up to 40 000 DH, then 10 %
   (40 001–60 000), 20 % (60 001–80 000), 30 % (80 001–100 000), 34 %
   (100 001–180 000), 37 % above.
+- **Scale, 2027 (art. 247-XXXXVII, LF 2027):** 0 % up to 60 000 DH, then 10 %
+  (60 001–80 000), 20 % (80 001–100 000), 34 % (100 001–180 000), 37 % above.
+- **Scale, 2028 (art. 247-XXXXVII, LF 2027):** 0 % up to 60 000 DH, then 10 %
+  (60 001–100 000), 25 % (100 001–200 000), 37 % above.
+- **Scale, 2029 (art. 247-XXXXVII, LF 2027):** 0 % up to 60 000 DH, then 10 %
+  (60 001–130 000), 20 % (130 001–200 000), 35 % above.
+- **Scale, 2030 (art. 247-XXXXVII, LF 2027):** 0 % up to 60 000 DH, then 10 %
+  (60 001–150 000), 20 % (150 001–200 000), 30 % above.
+- **Scale, from 2031 (art. 73-I modified, LF 2027):** 0 % up to 60 000 DH, then
+  10 % (60 001–150 000), 20 % (150 001–500 000), 30 % above.
 - **Professional expenses (art. 59):** 17 % capped at 24 000 DH in 2007–2008;
   20 % capped at 28 000 DH in 2009; 20 % of gross taxable pay before social
   contributions, capped at 30 000 DH, from 2010 to 2022; 35 % up to 78 000 DH
-  and 25 % above, capped at 35 000 DH, from 2023. The 78 000 DH threshold is a
-  switch, not a progressive band: 78 001 DH moves the whole forfait to 25 %.
+  and 25 % above, capped at 35 000 DH, from 2023 to 2026 (the 78 000 DH
+  threshold is a switch, not a progressive band: 78 001 DH moves the whole
+  forfait to 25 %); flat 45 %, capped at 35 000 DH, from 2027 (LF 2027 art.
+  59-I-A; the 25 % rate of art. 59-I-B is repealed).
 - **Family charges (art. 74):** 180 DH per dependent in 2007–2008 (1 080 DH
-  maximum), 360 DH from 2009 to 2024, 500 DH in 2025 and 600 DH from 2026, at
-  most 6 dependents (2 160 DH maximum to 2024, 3 000 DH in 2025, 3 600 DH from
-  2026).
+  maximum), 360 DH from 2009 to 2024, 500 DH in 2025, 600 DH in 2026 and
+  700 DH from 2027, at most 6 dependents (2 160 DH maximum to 2024, 3 000 DH
+  in 2025, 3 600 DH in 2026, 4 200 DH from 2027).
 
 `birth` and `age` are also available: they are factual demographics, not
 legislation, and carry no legal reference. Moroccan age-based provisions will
@@ -616,9 +636,10 @@ names the article it comes from.
 | Piece | Source |
 |---|---|
 | Code Général des Impôts (arts. 1–248) | Loi n° 43-06, Dahir n° 1-06-232 of 31 December 2006, *Bulletin Officiel* n° 5487 bis of 31 December 2006, pp. 4153–4210 |
-| Art. 73-I scale in force in 2025 | Loi de finances n° 60-24 for the 2025 budget year, Dahir n° 1-24-65 of 13 December 2024, *Bulletin Officiel* n° 7362 bis of 19 December 2024 |
+| Art. 73-I scale in force in 2025–2026 | Loi de finances n° 60-24 for the 2025 budget year, Dahir n° 1-24-65 of 13 December 2024, *Bulletin Officiel* n° 7362 bis of 19 December 2024 |
+| IR scales, professional expenses and family deduction from 2027 | Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir n° 1-26-95), art. 7-I, 7-IV-11°, 13° et 14°, *Bulletin Officiel* n° 7568 bis of 11 December 2026 (Arabic text), pp. 9541, 9544–9545, 9554–9555 and 9566: 2027–2030 transitional schedules (art. 247-XXXXVII), 2031 target schedule (art. 73-I), 45 % professional expenses and 700 DH family deduction |
 | Art. 73-I scale for 2010–2024 | Loi de finances n° 48-09 for the 2010 budget year, *Bulletin Officiel* n° 5800 bis of 31 December 2009; the same scale appears in the 2010, 2014, 2018, 2021 and 2024 consolidated CGI editions |
-| Arts. 59 and 74 figures | CGI arts. 59 and 74, read in the 2010, 2014, 2018, 2021 and 2024 consolidated editions and in Lois de finances n° 40-08 (BO n° 5695 bis), n° 48-09 (BO n° 5800 bis), n° 50-22 (BO n° 7154 bis), n° 60-24 (BO n° 7362 bis) and n° 50-25 (BO n° 7465 bis) |
+| Arts. 59 and 74 figures | CGI arts. 59 and 74, read in the 2010, 2014, 2018, 2021 and 2024 consolidated editions and in Lois de finances n° 40-08 (BO n° 5695 bis), n° 48-09 (BO n° 5800 bis), n° 50-22 (BO n° 7154 bis), n° 60-24 (BO n° 7362 bis), n° 50-25 (BO n° 7465 bis) and n° 60-26 (BO n° 7568 bis, 2027–2030 and 2031 schedules, 45 % professional expenses, 700 DH family deduction) |
 | TVA rates 2004–2026 | Consolidated finance-law dataset (`tva_rate_history.json`), where every rate carries a literal quote from the finance-law text layer; cross-checked by `openfisca_morocco/tests/test_tva_taux.py` |
 | Article 99 catalog entries | Consolidated snapshots in `tva_article_lists.json`; the package artifact preserves each selected item's quote, rate, ID and corpus path for snapshots 2007, 2010, 2014, 2018, 2021, 2024 and 2026. It has no CGI Article 99 edition for 2004. Effective dates are derived per boundary from the seven consolidated editions and the fifteen finance-law transcriptions, and each dated boundary names its instrument, artifact, SHA-256 and verbatim quote. |
 | Articles 91 and 92 exemption entries | Consolidated snapshots from the same parsed source catalog for 2007, 2010, 2014, 2018, 2021, 2024 and 2026; 606 article-level and numbered-clause rows plus 603 nested sub-item rows retain their quotes, deduction treatment and printed `(abrogé)` status. Snapshots do not establish continuous validity. |
@@ -627,14 +648,14 @@ names the article it comes from.
 | 2006 LAR Article 101 snapshot | `historical_2006_article101` in the same corpus dataset; the separate package artifact retains all 38 quotes, conditions, deduction flags, PDF and text hashes, source URLs, checked pages, and LAR Articles 212/213 citations. It remains a separate 2006 source and does not extend the Article 99 catalog. |
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
-| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 112, 113, 147) et Décrets 2-05-734 / 2-05-735 / 2-07-233 / 2-11-464 / 2-14-707 |
-| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41, article 40 dans sa rédaction issue de la Loi n° 17-02, dahir n° 1-04-127), Décret n° 2-72-541 art. 6 (âges), Décrets n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
+| Social contributions (CNSS & AMO) | Primary legal instruments and consolidated social security rates (`social_security_rates.json`) citing Dahir 1-59-148 (art. 20, 85), Décrets 2-60-312, 1008-65, 2-72-543 and 2-78-623 (family-allowance rate history), Dahir 1-72-184, Décret 2-01-2723, Loi 03-14, Décret 2-73-633 / 2-86-820, Loi 65-00 (arts. 106, 107, 112, 113, 147) et Décrets 2-05-734 / 2-05-735 / 2-07-233 / 2-11-464 / 2-14-707 |
+| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41 ; article 40 modifié par la Loi n° 17-02, dahir n° 1-04-127, puis par la Loi n° 03-14, BO n° 6292 du 18 septembre 2014), Décret n° 2-72-541 art. 6 (âges) et art. 8 (rédaction du décret n° 2-82-667, BO n° 3670 du 2 mars 1983, dispense de salaire pour les pensionnés), Décrets n° 2-63-426 (16 DH et 80 DH en 1963), n° 1007-65 (24 DH au 1er janvier 1966), n° 2-78-622, n° 2-79-691 modifié (dont n° 2-87-745, n° 2-91-51, n° 2-94-529, n° 2-96-808 et n° 2-01-2722), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) et arts. 1 à 3 (barème de 2008 : 200 DH/36 DH) modifié par les décrets n° 2-19-750 (300 DH/36 DH) et n° 2-23-715 (100 DH pour les rangs 4 à 6 depuis 2023) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». Pre-2008: loi n° 37-89 (BO n° 4027 du 3 janvier 1990, p. 29–30), dahir n° 1-63-339 (BO n° 2670, p. 2019), loi n° 30-89 (BO n° 4023 du 6 décembre 1989, pp. 368, 372–374), dahir n° 1-61-442 (BO n° 2566 bis), LF 1976 n° 1-75-464 (BO n° 3295 bis, p. 1546) and dahir royal n° 370-65 (BO n° 2751, p. 926). The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Indirect local taxes (taxe sur les débits de boissons, taxe de séjour) | Loi n° 47-06 arts. 64–76, BO n° 5584 du 6 décembre 2007, p. 1273-1274; loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1194–1197 (riads from 2021); pre-2008 loi n° 30-89 arts. 49–54 and 119–125, BO n° 4023 du 6 décembre 1989, pp. 369–370 and 374 (entry into force art. 211, pp. 378–379). The communal rate/tariff is a caller input clamped to the legal bounds; the 2007 taxe de séjour nightly-price cap uses `prix_nuitee_par_personne` |
-| Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
+| Monthly IR withholding | CGI arts. 73-I and 247-XXXXVII (annual barème divided by twelve) and art. 74, with the LF 2010, LF 2025 and LF 60-26 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–358 (BO n° 5167 (8 décembre 2003)); SMIG/SMAG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
-| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward) |
+| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward); the salary scale, professional-expense forfait and family deduction carry the LF n° 60-26 (BO n° 7568 bis) update from 2027 |
 | IS and cotisation minimale | CGI 2026 arts. 9, 16, 19 and 144 read with Lois de finances 43-06 (BO n° 5487 bis), 38-07 (BO n° 5591 bis), 43-10 (BO n° 5904 bis), 115-12 (BO n° 6113 bis), 110-13 (BO n° 6217 bis), 70-15 (BO n° 6423 bis), 68-17 (BO n° 6633 bis), 80-18 (BO n° 6736 bis), 70-19 (BO n° 6838 bis), 76-21 (BO n° 7049 bis), 50-22 (BO n° 7154 bis), 55-23 (BO n° 7259 bis) and 50-25 (BO n° 7465 bis): 2007–2022 IS schedules and CM rates/minimums, 2023–2026 convergence (20 % / 35 % at 100,000,000 DH / 40 % financial), art. 16 8 % forfait with CM exclusion, 36/60-month CM start-up exemption, temporary-cessation minimum waiver, split 35 % exclusions, five-year microfinance clock and credit-imputation residuals (CM 0.25 % / 0.15 %); see [`impot-societes.md`](impot-societes.md) |
 | Aide sociale directe (ASD) | Loi n° 58-23 (BO n° 7253), Décrets n° 2-23-1067 / 2-23-1068, 2-24-706 (BO n° 7321), 2-25-1064 (BO n° 7468), Loi n° 41-26 (BO n° 7523) and Décret n° 2-26-434 (BO n° 7530), with the ANSS published schedules; parameter references carry the BO number and date |
 | Stamp duties and insurance contract tax | CGI 2026 arts. 249–253 and 283–284, read in the 2026 consolidated edition (BO n° 7465 bis); parameter references point to the CGI edition and the DGI pages |
@@ -654,12 +675,17 @@ Stated plainly, because they determine what you may conclude from a simulation:
   art. 28 deductions, property gains and foreign income from 2026, but the
   per-client 80,000 DH withholding, the regime option procedures, treaty relief
   and foreign tax credits are not modelled, so this is still not a complete IR.
-  Tracked in #256 (historical depth) and #257 (salary/withholding completeness).
+  LF n° 60-26 provisions other than the salary scale, professional expenses
+  and family deduction are also not modelled, including the transitional
+  withholding rates of art. 247-XXXXVIII, the 50 % allowance of art.
+  247-XXXXIX and the pension amendments. Tracked in #256 (historical depth) and
+  #257 (salary/withholding completeness).
   See [`impot-revenu-categories.md`](impot-revenu-categories.md).
 - **Monthly withholding is a payroll estimate (IR).** The monthly pipeline
   applies the annual barème divided by twelve from 2007 (2007–2008, 2009,
-  2010–2024 and 2025 scales, thresholds rounded to the centime), with prorated
-  professional expenses and family deductions. No distinct monthly table or
+  2010–2024, 2025–2026, 2027–2030 transitional and 2031 target scales,
+  thresholds rounded to the centime), with prorated professional expenses
+  (flat 45 % from 2027) and family deductions. No distinct monthly table or
   conversion rule is published in the *Bulletin officiel*; the division by
   twelve is a modelling choice. For variable pay it does not reconcile with
   the annual assessment: `impot_sur_le_revenu` remains the annual tax, and no
@@ -674,20 +700,29 @@ Stated plainly, because they determine what you may conclude from a simulation:
   prorating and the other gaps above are tracked in #259. See
   [`code-travail.md`](code-travail.md).
 - **Historical IR covers salarial income, plus any professional net-réel
-  income you supply.** The 2007–2008, 2009 and 2010–2024 scales,
-  professional-expense deduction and family-charge deduction are encoded. The
-  historical professional-regime deductions and ceilings are not, and rental,
-  capital, property and foreign income start in 2026; those categories raise
-  before 2026. Tracked in #256.
+  income you supply.** The 2007–2008, 2009, 2010–2024 and 2025–2026 scales,
+  the 2027–2030 transitional schedules, the 2031 target schedule, the
+  professional-expense deduction and the family-charge deduction are encoded.
+  The historical professional-regime deductions and ceilings are not, and
+  rental, capital, property and foreign income start in 2026; those categories
+  raise before 2026. Tracked in #256.
 - **Historical payroll contributions start in 2002-04 (CNSS) and 2006-01
-  (AMO).** The employee and employer contribution chains need monthly
-  `salaire_brut` and compute from those dates. Before 2006-01 the AMO
-  parameters are absent, so the AMO-based chains raise; supply
-  `cotisations_sociales_obligatoires` explicitly if an annual deduction is
-  needed before AMO. The 6.40 % employer family-allowance rate is encoded from
-  2009-01-01 (7.50 % before) and the IPE rates from 2014-12-01 (0 % before).
-  Family-allowance amounts and the fixed pre-2008 wage condition are encoded
-  from 1979, including the 2008-07 schedule of Décret n° 2-08-358 (see below).
+  (AMO), except the family-allowance rate.** The employee and employer
+  contribution chains need monthly `salaire_brut` and compute from those
+  dates. Before 2006-01 the AMO parameters are absent, so the AMO-based chains
+  raise; supply `cotisations_sociales_obligatoires` explicitly if an annual
+  deduction is needed before AMO. The employer family-allowance rate parameter
+  is dated from 1961-04-01: 8 % (allocations familiales and maternity) with a
+  50 000-franc monthly ceiling from 1961-04-01 to 1965-12-31 (the ceiling and
+  the 9 % transitional rate of Décret n° 2-60-312 art. 3, abrogated by Décret
+  n° 2-62-221, are not modelled), 8 % uncapped (allocations familiales and
+  maternity) from 1966-01-01, 9.80 % from 1973-01-01, 10 % from 1979-01-01
+  (no intermediate text between 1979 and 2002 was verified), 7.50 % from
+  2002-04-01 and 6.40 % from 2009-01-01. The IPE rates start 2014-12-01 (0 %
+  before). Family-allowance amounts and the fixed pre-2008 wage condition are
+  parameterised from 1963-11-29 through the 2008-07 schedule of Décret
+  n° 2-08-358 (see below); the allowance calculations and six-child cap start
+  in 1979.
 - **Pension AMO contributions have historical and modelling limits.** The
   CNSS contribution uses the decree-set thresholds (1,289 DH non-agricultural
   and 910 DH agricultural from 2006-01 to 2007-07; a single 500 DH threshold
@@ -700,17 +735,21 @@ Stated plainly, because they determine what you may conclude from a simulation:
   70 DH minimum and a 400 DH ceiling. `pension_nette_annuelle` subtracts only
   the IR withholding, not the AMO or other social contributions.
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
-  when at least one `adults`-role member meets both the wage and affiliation
-  conditions, and only for `children`-role members with a known birth date who
-  are under 12; 12–20 and declared `enfant_scolarise_cnss` (or its subset
-  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared
-  `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
-  caller to date from before the applicable age limit) and without income
-  (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
-  art. 2 (monthly salary at least 60 % of the SMIG, or SMAG when
-  `secteur_agricole` is true) is modelled by `remplit_condition_salaire_af`
-  from `salaire_brut`; the seasonal agricultural averaging rule is not
-  modelled. The 108-day affiliation condition is exposed as the input
+  when at least one `adults`-role member meets both the wage/waiver and
+  affiliation conditions, and only for `children`-role members with a known
+  birth date who are under 12; 12–20 and declared `enfant_scolarise_cnss` (or
+  its subset `enfant_etudes_superieures_cnss`, a study variant); 12–17 and
+  declared `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`,
+  asserted by the caller to date from before the applicable age limit) and
+  without income (`enfant_handicape_sans_revenu_cnss`). The wage condition of
+  Décret n° 2-08-358 art. 2 (monthly salary at least 60 % of the SMIG, or
+  SMAG when `secteur_agricole` is true) is modelled by
+  `remplit_condition_salaire_af` from `salaire_brut`; it is waived from
+  1983-04-01 for a CNSS old-age or invalidity pensioner (Décret n° 2-72-541
+  art. 8 as rewritten by Décret n° 2-82-667) and from 2014-12-01 for an IPE
+  recipient (Dahir n° 1-72-184 art. 40 as rewritten by Loi n° 03-14). The
+  seasonal agricultural averaging rule, AT/MP annuities of at least 70 % and
+  survivors' beneficiaries are not modelled. The 108-day affiliation condition is exposed as the input
   `remplit_condition_108_jours_af` (true by default) because the model cannot
   infer it from its data. Moroccan residence, the under-12 “charge exclusive et
   effective” condition, the father-income condition of loi n° 07-92 art. 21 for
@@ -718,32 +757,45 @@ Stated plainly, because they determine what you may conclude from a simulation:
   without a birth date defaults to 1970 and is excluded from the age-based
   bands; the disability branch can still apply. Dependent adults and disabled
   children must be placed in the `children` role. Tracked in #260.
-- **CNSS family-allowance history starts in 1979.** Amounts and the fixed
-  pre-2008 wage condition are encoded from 1979 (Décret n° 2-78-622 and later
-  revisions) through the 2008-07 schedule of Décret n° 2-08-358 (200 DH for
-  ranks 1–3, 36 DH for ranks 4–6); pre-1979 amounts, the reserve for 1961
-  beneficiaries (Décret n° 2-78-622 art. 2 al. 2) and the older ceiling that
-  distinguished six declared and four undeclared children are not modelled. The 300 DH amount for ranks 1–3 applies
-  from 2019-07 under Décret n° 2-19-750. The six-child cap is applied from 1979,
-  the start of the modelled series; visual verification of BO n° 5266
-  (pp. 2057–2058) confirmed that Loi n° 17-02 (dahir n° 1-04-127 of 4 November
-  2004) only amended the double-payment prohibition clause in Dahir 1-72-184
-  art. 40, and that the six-child cap itself predates it in Dahir portant loi
-  n° 1-72-184 (BO n° 3121 of 23 August 1972). Tracked in #260.
+- **CNSS family-allowance values start in 1963; calculations start in 1979.**
+  Amounts and the fixed wage condition are parameterised from 1963-11-29:
+  16 DH per child and a minimum salary of 80 DH in the month under Décret
+  n° 2-63-426 (11 November 1963, art. 1 and 2, BO n° 2666 of 29 November 1963,
+  p. 1849); the decree fixes no effective date, so that date is a modelling
+  choice taken from publication. Décret royal n° 1007-65 (31 December 1965,
+  art. 1 and 2, BO n° 2778 of 26 January 1966, p. 112) raised the amount to
+  24 DH with effect from 1 January 1966. No amending text was identified
+  between 1966 and Décret n° 2-78-622 (36 DH and 80 DH from 1979-01-01);
+  later revisions continue through the 2008-07 schedule of Décret n° 2-08-358
+  (200 DH for ranks 1–3, 36 DH for ranks 4–6). The allowance formulas and the
+  six-child cap start in 1979, so `allocations_familiales` is not simulated
+  before 1979. The age rules pre-dating Décret n° 2-72-541, the reserve for
+  1961 beneficiaries (Décret n° 2-63-426 art. 2 al. 2, carried by Décret
+  n° 2-78-622 art. 2 al. 2) and the older ceiling that distinguished six
+  declared and four undeclared children are not modelled. The 300 DH amount
+  for ranks 1–3 applies from 2019-07 under Décret n° 2-19-750. Visual
+  verification of BO n° 5266 (pp. 2057–2058) confirmed that Loi n° 17-02
+  (dahir n° 1-04-127 of 4 November 2004) only amended the double-payment
+  prohibition clause in Dahir 1-72-184 art. 40, and that the six-child cap
+  itself predates it in Dahir portant loi n° 1-72-184 (BO n° 3121 of
+  23 August 1972). Tracked in #260.
 - **CNSS family-allowance amounts changed in 2023.** The 1st–3rd child
-  amount rose from 36 DH in 1979 to 54 DH in 1988, 80 DH in 1991, 100 DH in
-  July 1994, 150 DH in July 1996 and 200 DH in July 2008, then 300 DH from
-  2019-07 (Décret n° 2-19-750). The 4th–6th child amount stayed at 36 DH/month
-  from 1979 to 2022-12 and is 100 DH/month from 2023-01-01, following the
-  retroactive effect of Décret n° 2-23-715 (BO n° 7453). The maximum for six
-  children is therefore 216 DH/month in 1979, 270 in 1988, 348 in 1991, 408
-  from July 1994, 558 from July 1996, 708 from July 2008, 1,008 from July 2019
-  and 1,200 from 2023-01-01.
+  amount was 16 DH in 1963, 24 DH in 1966 and 36 DH in 1979; it rose to 54 DH
+  in 1988, 80 DH in 1991, 100 DH in July 1994, 150 DH in July 1996 and 200 DH
+  in July 2008, then 300 DH from 2019-07 (Décret n° 2-19-750). The 4th–6th
+  child amount was 16 DH in 1963, 24 DH in 1966 and 36 DH/month from 1979 to
+  2022-12, and is 100 DH/month from 2023-01-01, following the retroactive
+  effect of Décret n° 2-23-715 (BO n° 7453). For six children the parameter
+  values give 96 DH/month in 1963 and 144 DH/month in 1966 (not simulated
+  before 1979), then 216 DH/month in 1979, 270 in 1988, 348 in 1991, 408 from
+  July 1994, 558 from July 1996, 708 from July 2008, 1,008 from July 2019 and
+  1,200 from 2023-01-01.
 - **Professional-expense special categories are not modelled.** Every salaried
-  person gets the general 20 % / 35 % / 25 % rate; the art. 59 B/C rates for
-  casino staff, journalists, sales representatives, merchant navy and similar
-  categories are absent. Benefits in cash or in kind are excluded from the
-  forfait base (art. 59-I-A). Tracked in #257.
+  person gets the general forfait rate (20 % from 2010 to 2022, 35 %/25 % from
+  2023 to 2026, flat 45 % from 2027); the art. 59 B/C rates for casino staff,
+  journalists, sales representatives, merchant navy and similar categories are
+  absent. Benefits in cash or in kind are excluded from the forfait base
+  (art. 59-I-A). Tracked in #257.
 - **IR before 2007 is not modelled.** Earlier IGR scales, rates and thresholds
   are not encoded; an IR simulation for 2006 or before raises an error. Tracked
   in #256.

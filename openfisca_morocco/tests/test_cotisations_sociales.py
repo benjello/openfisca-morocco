@@ -259,10 +259,37 @@ def test_decret_2_01_2723_rates_and_ceiling_start_in_2002_04():
             _ = getattr(
                 TBS.parameters("2002-03-31").prestations_sociales.cotisations.cnss, attr
             )
-    with pytest.raises(ParameterNotFoundError):
-        _ = TBS.parameters(
+    # The family-allowance rate has an earlier history (see the test below).
+    assert (
+        TBS.parameters(
             "2002-03-31"
         ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        == pytest.approx(0.1)
+    )
+
+
+def test_family_allowance_rate_history_from_1961():
+    """Dahir 1-59-148 (BO 2465, art. 85) and décrets 2-60-312 (BO 2495), 1008-65 (BO 2778), 2-72-543 (BO 3140), 2-78-623 (BO 3469)."""
+    with pytest.raises(ParameterNotFoundError):
+        _ = TBS.parameters(
+            "1961-03-31"
+        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+    expected = {
+        "1961-04-01": 0.08,
+        "1965-12-31": 0.08,
+        "1966-01-01": 0.08,
+        "1972-12-31": 0.08,
+        "1973-01-01": 0.098,
+        "1978-12-31": 0.098,
+        "1979-01-01": 0.1,
+    }
+    for date, rate in expected.items():
+        assert (
+            TBS.parameters(
+                date
+            ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+            == pytest.approx(rate)
+        )
 
 
 def test_employer_family_allowance_rate_drops_to_6_4_percent_in_2009():

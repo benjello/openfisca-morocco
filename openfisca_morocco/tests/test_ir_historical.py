@@ -63,6 +63,74 @@ def test_2025_scale_and_family_amounts():
     assert _params(2026).deduction_charges_famille.montant_par_personne == 600
 
 
+def test_2027_lf60_26_schedules_deductions_and_forfait():
+    """LF n° 60-26 (BO n° 7568 bis) schedules, forfait and family deduction."""
+    # Art. 247-XXXXVII (2027–2030 transitional) and art. 73-I modified (2031),
+    # both from 2027-01-01 / 2031-01-01 per art. 7-IV-13°; art. 59-I-A and 74-I
+    # per art. 7-IV-11° and 14°.
+    expected = {
+        2027: (
+            [0, 60_000, 80_000, 100_000, 180_000],
+            [0, 0.10, 0.20, 0.34, 0.37],
+            [0, 5_000, 6_666.67, 8_333.33, 15_000],
+        ),
+        2028: (
+            [0, 60_000, 100_000, 200_000],
+            [0, 0.10, 0.25, 0.37],
+            [0, 5_000, 8_333.33, 16_666.67],
+        ),
+        2029: (
+            [0, 60_000, 130_000, 200_000],
+            [0, 0.10, 0.20, 0.35],
+            [0, 5_000, 10_833.33, 16_666.67],
+        ),
+        2030: (
+            [0, 60_000, 150_000, 200_000],
+            [0, 0.10, 0.20, 0.30],
+            [0, 5_000, 12_500, 16_666.67],
+        ),
+        2031: (
+            [0, 60_000, 150_000, 500_000],
+            [0, 0.10, 0.20, 0.30],
+            [0, 5_000, 12_500, 41_666.67],
+        ),
+    }
+    for year, (thresholds, rates, monthly_thresholds) in expected.items():
+        params = _params(year)
+        assert params.bareme.thresholds == thresholds
+        assert params.bareme.rates == rates
+        assert params.bareme_mensuel.thresholds == monthly_thresholds
+        assert params.bareme_mensuel.rates == rates
+        assert params.frais_professionnels.taux_basse_remuneration == pytest.approx(
+            0.45
+        )
+        assert params.frais_professionnels.taux_haute_remuneration == pytest.approx(
+            0.45
+        )
+        assert params.frais_professionnels.plafond == pytest.approx(35_000)
+        assert params.deduction_charges_famille.montant_par_personne == 700
+        assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+
+    # The 2026 rules are unchanged.
+    params_2026 = _params(2026)
+    assert params_2026.bareme.thresholds == [
+        0,
+        40_000,
+        60_000,
+        80_000,
+        100_000,
+        180_000,
+    ]
+    assert params_2026.bareme.rates == [0, 0.10, 0.20, 0.30, 0.34, 0.37]
+    assert params_2026.frais_professionnels.taux_basse_remuneration == pytest.approx(
+        0.35
+    )
+    assert params_2026.frais_professionnels.taux_haute_remuneration == pytest.approx(
+        0.25
+    )
+    assert params_2026.deduction_charges_famille.montant_par_personne == 600
+
+
 def test_forfait_base_is_gross_before_social_contributions():
     # Art. 59-I applies the rate to gross taxable pay; social contributions are
     # deducted separately (art. 59-II).

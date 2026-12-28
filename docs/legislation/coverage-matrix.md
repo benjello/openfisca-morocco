@@ -19,9 +19,9 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C categories and withholding completeness: #257; historical depth: #256 |
-| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2007+) | CGI arts. 73-I, 74 (monthly scale derived from the annual barème divided by twelve) | reconciliation/credit: #257 |
-| Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | Art. 59 B/C categories: #257 |
+| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+, including the 2027–2031 LF 60-26 schedules, 45 % professional expenses and 700 DH family deduction), including overtime, allowances and benefits in kind | CGI arts. 56–74, 247-XXXXVII; LF n° 60-26 (BO n° 7568 bis) | Art. 59 B/C categories and withholding completeness: #257; historical depth: #256 |
+| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2007+) | CGI arts. 73-I, 247-XXXXVII, 74 (monthly scale derived from the annual barème divided by twelve) | reconciliation/credit: #257 |
+| Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 (flat 45 % from 2027) | Art. 59 B/C categories: #257 |
 | Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | Pre-2026: #256; per-payer/refund: #257 |
 | Capital and investment income (liberatory) | `modeled` | `impot_capitaux_mobiliers`, `impot_sur_le_revenu_menage` | CGI | 2026+; pre-2026: #256 |
 | Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+; pre-2026: #256 |
@@ -48,9 +48,9 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*`, `cotisation_amo_pension_*` | Dahir 1-72-184, Loi 65-00 (arts. 106, 107, 112, 113, 147), Décret 2-01-2723, Décrets 2-05-734 / 2-05-735 / 2-07-233 / 2-11-464 / 2-14-707 | CMR pensions not modelled; 2011-10 pension threshold date is a modelling choice |
+| CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*`, `cotisation_amo_pension_*` | Dahir 1-59-148 (art. 20, 85), Dahir 1-72-184, Loi 65-00 (arts. 106, 107, 112, 113, 147), Décrets 2-60-312, 1008-65, 2-72-543, 2-78-623 (family-allowance rate history), 2-01-2723, Décrets 2-05-734 / 2-05-735 / 2-07-233 / 2-11-464 / 2-14-707 | CMR pensions not modelled; 2011-10 pension threshold date is a modelling choice |
 | Bounded AMO reimbursement (CNSS, TNR, ALD/ALC) | `modeled` | `remboursement_amo`, `reste_a_charge_amo`, `taux_remboursement_amo` | Loi 65-00 (art. 7–9, 12), Décret 2-05-737, Décret 2-05-733 | — |
-| Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41 (art. 40 as amended by Loi 17-02), Décrets 2-72-541 art. 6, 2-78-622, 2-79-691, 2-87-745, 2-91-51, 2-94-529, 2-96-808, 2-01-2722, 2-08-358 arts. 1–3, 2-19-750, 2-23-715 | 1979+; pre-1979 and eligibility: #260 |
+| Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41 (art. 40 as amended by Loi 17-02 and Loi 03-14), Décrets 2-72-541 art. 6 and art. 8 (as rewritten by 2-82-667), 2-63-426 (16 DH and 80 DH from 1963), 1007-65 (24 DH from 1966), 2-78-622, 2-79-691, 2-87-745, 2-91-51, 2-94-529, 2-96-808, 2-01-2722, 2-08-358 arts. 1–3, 2-19-750, 2-23-715 | 1963-11-29+ (amounts and fixed wage condition; calculations 1979+); pre-1963 and eligibility: #260 |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
 | Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-14 | — |
 | Self-employed social contributions (AMO/CNSS, Loi 98-15) | `modeled` | `amo_independant`, `retraite_independant`, `cotisations_independant` | Loi 98-15 | — |

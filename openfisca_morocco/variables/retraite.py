@@ -162,6 +162,14 @@ def _taux_cnss(jours, parametres):
     )
 
 
+def _pension_cnss(salaire, taux, eligible, minimum=None):
+    """Apply the rate and, when a statutory minimum applies, the floor."""
+    pension = salaire * taux
+    if minimum is not None:
+        pension = max_(pension, minimum)
+    return where(eligible, pension, 0.0)
+
+
 class pension_vieillesse_cnss(Variable):
     value_type = float
     entity = Person
@@ -170,7 +178,19 @@ class pension_vieillesse_cnss(Variable):
     label = "Pension de vieillesse mensuelle servie par la CNSS"
     reference = CNSS
 
-    def formula(person, period, parameters):
+    def formula_1972_10_01(person, period, parameters):
+        """Before 1996-01-01: no statutory minimum (loi n° 18-96)."""
+        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        age = person("age", period)
+        jours = max_(person("duree_assurance_retraite", period.start.year), 0)
+        salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
+        eligible = (age >= parametres.age_legal) & (
+            jours >= parametres.seuil_majoration_jours
+        )
+        return _pension_cnss(salaire, _taux_cnss(jours, parametres), eligible)
+
+    def formula_1996_01_01(person, period, parameters):
+        """From 1996-01-01: statutory minimum (loi n° 18-96, décret 2-96-318)."""
         parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
         age = person("age", period)
         jours = max_(person("duree_assurance_retraite", period.start.year), 0)
@@ -179,8 +199,7 @@ class pension_vieillesse_cnss(Variable):
         eligible = (age >= parametres.age_legal) & (
             jours >= parametres.seuil_majoration_jours
         )
-        pension = max_(salaire * _taux_cnss(jours, parametres), minimum)
-        return where(eligible, pension, 0.0)
+        return _pension_cnss(salaire, _taux_cnss(jours, parametres), eligible, minimum)
 
     def formula_2023_01_01(person, period, parameters):
         """Loi n° 02-24 (BO 7383) et Décret n° 2-25-265 (BO 7399).
@@ -247,35 +266,43 @@ class pension_invalidite_cnss(Variable):
     label = "Pension d'invalidité mensuelle servie par la CNSS"
     reference = CNSS
 
-    def formula(person, period, parameters):
-        parametres = parameters(period).prestations_sociales.retraites.cnss.invalidite
-        jours = person("duree_assurance_retraite", period.start.year)
-        jours_douze_mois = person(
-            "jours_assurance_douze_mois_invalidite", period.start.year
-        )
-        salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
-        accident = person("invalidite_origine_accident", period)
-        age = person("age", period)
+    def formula_1972_10_01(person, period, parameters):
+        """Before 1996-01-01: no statutory minimum (loi n° 18-96)."""
+        return _formule_invalidite_cnss(person, period, parameters)
+
+    def formula_1996_01_01(person, period, parameters):
+        """From 1996-01-01: statutory minimum (loi n° 18-96, décret 2-96-318)."""
         minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
-        # Article 47: at least 1 080 days of insurance, of which 108 in the
-        # twelve months before the incapacity, unless the invalidity results
-        # from an accident.
-        duree_requise = (jours >= parametres.duree_minimum_jours) & (
-            jours_douze_mois >= parametres.duree_minimum_douze_mois
-        )
-        eligible = (
-            person("invalidite_reconnue", period)
-            & (age < parametres.age_legal)
-            & (accident | duree_requise)
-        )
-        taux = _taux_cnss(jours, parametres)
-        taux = taux + where(
-            person("assistance_tierce_personne", period),
-            parametres.majoration_tierce_personne,
-            0.0,
-        )
-        pension = max_(salaire * taux, minimum)
-        return where(eligible, pension, 0.0)
+        return _formule_invalidite_cnss(person, period, parameters, minimum)
+
+
+def _formule_invalidite_cnss(person, period, parameters, minimum=None):
+    parametres = parameters(period).prestations_sociales.retraites.cnss.invalidite
+    jours = person("duree_assurance_retraite", period.start.year)
+    jours_douze_mois = person(
+        "jours_assurance_douze_mois_invalidite", period.start.year
+    )
+    salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
+    accident = person("invalidite_origine_accident", period)
+    age = person("age", period)
+    # Article 47: at least 1 080 days of insurance, of which 108 in the
+    # twelve months before the incapacity, unless the invalidity results
+    # from an accident.
+    duree_requise = (jours >= parametres.duree_minimum_jours) & (
+        jours_douze_mois >= parametres.duree_minimum_douze_mois
+    )
+    eligible = (
+        person("invalidite_reconnue", period)
+        & (age < parametres.age_legal)
+        & (accident | duree_requise)
+    )
+    taux = _taux_cnss(jours, parametres)
+    taux = taux + where(
+        person("assistance_tierce_personne", period),
+        parametres.majoration_tierce_personne,
+        0.0,
+    )
+    return _pension_cnss(salaire, taux, eligible, minimum)
 
 
 class pension_survivants_cnss(Variable):

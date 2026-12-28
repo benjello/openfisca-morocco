@@ -10,12 +10,15 @@ Pipeline encoded from the Code Général des Impôts (Loi n° 43-06):
   the base excluding benefits in cash or in kind
   (17 % capped at 24 000 DH in 2007–2008; 20 % capped at 28 000 DH in 2009;
   20 % capped at 30 000 DH from 2010 to 2022; 35 % up to 78 000 DH of gross
-  annual pay, 25 % above, both capped at 35 000 DH from 2023); social
+  annual pay, 25 % above, both capped at 35 000 DH from 2023 to 2026; flat 45 %
+  capped at 35 000 DH from 2027, the 25 % rate being repealed); social
   contributions are deducted separately, not from the forfait base
 - article 73-I: progressive annual scale on net taxable income (2007–2008,
-  2009, 2010–2024 scales and the 2025 reform)
+  2009, 2010–2024 and 2025–2026 scales; 2027–2030 transitional scales of
+  article 247-XXXXVII; 2031 target scale)
 - article 74: 180 DH deduction per dependent in 2007–2008, 360 DH from 2009 to
-  2024, 500 DH in 2025 and 600 DH from 2026, capped at 6 dependents
+  2024, 500 DH in 2025, 600 DH in 2026 and 700 DH from 2027, capped at 6
+  dependents
 
 Salary and exempt remuneration inputs are monthly amounts. Annual totals can
 still be supplied and are divided between months by OpenFisca. The taxable
@@ -473,8 +476,8 @@ class ir_brut(Variable):
     entity = Person
     definition_period = YEAR
     unit = "currency-MAD"
-    label = "Impôt brut sur le revenu selon le barème progressif annuel (article 73-I)"
-    reference = "https://www.tax.gov.ma"  # CGI, article 73-I
+    label = "Impôt brut sur le revenu selon le barème progressif annuel (articles 73-I et 247-XXXXVII)"
+    reference = "https://www.tax.gov.ma"  # CGI, articles 73-I et 247-XXXXVII
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_BAREME_IR:
@@ -488,7 +491,7 @@ class deduction_charges_famille(Variable):
     entity = Person
     definition_period = YEAR
     unit = "currency-MAD"
-    label = "Déduction pour charges de famille (180 DH en 2007-2008, 360 DH de 2009 à 2024, 500 DH en 2025, 600 DH à partir de 2026, maximum 6 personnes)"
+    label = "Déduction pour charges de famille (180 DH en 2007-2008, 360 DH de 2009 à 2024, 500 DH en 2025, 600 DH en 2026, 700 DH à partir de 2027, maximum 6 personnes)"
     reference = "https://www.tax.gov.ma"  # CGI, article 74
 
     def formula(person, period, parameters):
@@ -568,7 +571,9 @@ class frais_professionnels_mensuel(Variable):
         if period.start.year < DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES:
             taux = params.taux_2010_2022
         else:
-            # Art. 59: the annual 78 000 DH switch is prorated to the month.
+            # Art. 59: the annual 78 000 DH switch is prorated to the month for
+            # 2023–2026; from 2027 both rates are 45 %, so the switch has no
+            # effect.
             taux = where(
                 base <= params.seuil_taux_basse_remuneration / 12,
                 params.taux_basse_remuneration,
@@ -602,8 +607,8 @@ class ir_brut_mensuel(Variable):
     entity = Person
     definition_period = MONTH
     unit = "currency-MAD"
-    label = "Retenue à la source brute du mois selon le barème mensuel (article 73-I)"
-    reference = "https://www.tax.gov.ma"  # CGI, article 73-I
+    label = "Retenue à la source brute du mois selon le barème mensuel (articles 73-I et 247-XXXXVII)"
+    reference = "https://www.tax.gov.ma"  # CGI, articles 73-I et 247-XXXXVII
 
     def formula(person, period, parameters):
         bareme = parameters(period).impot_revenu.bareme_mensuel

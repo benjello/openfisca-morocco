@@ -62,8 +62,16 @@ manifest, or when its verification date is older than `latest_finance_law`.
 
 ## Record of the exercise
 
+The runbook was followed on 2026-12-28 for the 2027 finance law (LF n° 60-26,
+BO n° 7568 bis) on the salary IR parameters only: `impot_revenu/bareme.yaml`,
+`bareme_mensuel.yaml`, `deduction_charges_famille.yaml` and
+`frais_professionnels.yaml` were verified and dated 2026-12-28. The other
+parameter files keep their LF 2026 dates and have not been reviewed against
+LF n° 60-26; `latest_finance_law` stays at 2026-01-01 until that review is
+complete.
+
 The runbook was followed on 2026-12-13 against LF 2026 (BO n° 7465 bis), the
-latest finance law modelled:
+latest finance law fully reviewed:
 
 - Each of the 20 parameter files was read against its recorded references; the
   values are dated and every file cites at least one official source.

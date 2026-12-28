@@ -13,8 +13,20 @@ from openfisca_core.simulation_builder import SimulationBuilder
 from openfisca_morocco import CountryTaxBenefitSystem
 
 # 1. Survey years (ENNVM 2007, ENCDM 2014, ENNVM 2022-23) and typical-case years of the guide and the
-#    lab (2024 to 2026).
-YEARS = ["2007", "2014", "2022", "2024", "2025", "2026"]
+#    lab (2024 to 2026), plus the LF n° 60-26 horizon (2027 to 2031).
+YEARS = [
+    "2007",
+    "2014",
+    "2022",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031",
+]
 
 # 2. Variables whose input comes from another package: none.
 OUTSIDE_MODEL: set[str] = set()

@@ -3,13 +3,21 @@
 Tests the statutory rules encoded from:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
-- Décrets n° 2-78-622, 2-79-691 modifié (dont 2-87-745, 2-91-51, 2-94-529,
-  2-96-808 et 2-01-2722) : montants et condition de salaire fixes depuis 1979
+- Décret n° 2-63-426 du 11 novembre 1963 (16 DH par enfant et condition de
+  salaire de 80 DH), décret royal n° 1007-65 du 31 décembre 1965 (24 DH au
+  1er janvier 1966), Décrets n° 2-78-622, 2-79-691 modifié (dont 2-87-745,
+  2-91-51, 2-94-529, 2-96-808 et 2-01-2722) : paramètres historisés depuis
+  1963, calcul des allocations depuis 1979
 - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715
   (condition de salaire de l'article 2 et montants)
+- Dispenses de la condition de salaire : décret n° 2-72-541 art. 8 (rédaction
+  du décret n° 2-82-667, pensionnés de vieillesse ou d'invalidité depuis le
+  1er avril 1983) et loi n° 03-14 art. 40 (bénéficiaires de l'IPE depuis le
+  1er décembre 2014)
 - Historical statutory schedules as a cross-check; the
-  amounts follow Décrets 2-78-622, 2-87-745, 2-91-51, 2-94-529, 2-96-808,
-  2-08-358, 2-19-750 and 2-23-715, and the ages follow Décret 2-72-541 art. 6.
+  amounts follow Décrets 2-63-426, 1007-65, 2-78-622, 2-87-745, 2-91-51,
+  2-94-529, 2-96-808, 2-08-358, 2-19-750 and 2-23-715, and the ages follow
+  Décret 2-72-541 art. 6.
 """
 
 import pytest
@@ -440,6 +448,10 @@ def test_wage_condition_threshold_and_108_day_input(tbs):
 @pytest.mark.parametrize(
     ("period", "rangs_1_a_3", "rangs_4_a_6"),
     [
+        ("1963-12", 16, 16),  # décret 2-63-426, art. 1, BO 2666 p. 1849
+        ("1965-12", 16, 16),
+        ("1966-01", 24, 24),  # décret royal 1007-65, BO 2778 p. 112
+        ("1978-12", 24, 24),
         ("1979-01", 36, 36),  # décret 2-78-622, BO 3469 p. 258
         ("1987-12", 36, 36),
         ("1988-01", 54, 36),  # décret 2-87-745, BO 3923 p. 47
