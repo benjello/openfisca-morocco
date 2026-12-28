@@ -332,13 +332,19 @@ class pension_nette_annuelle(Variable):
     entity = Person
     definition_period = YEAR
     unit = "currency-MAD"
-    label = "Pension nette annuelle après retenue à la source"
+    label = (
+        "Pension nette annuelle après retenue à la source IR "
+        "(hors cotisations sociales, dont l'AMO)"
+    )
     reference = "https://www.tax.gov.ma"  # CGI, articles 60-I, 73-I et 156
 
     def formula(person, period, parameters):
         # La retenue est calculée sur la pension seule, comme le fait le
         # débirentier ; avec d'autres revenus, l'impôt définitif est
         # `impot_sur_le_revenu` et la régularisation annuelle peut différer.
+        # La cotisation AMO déduite (`cotisations_pensions`, art. 59-III) réduit
+        # la base imposable mais n'est pas retranchée ici : cette variable
+        # mesure le net après IR seulement.
         return person("pension_brute_annuelle", period) - person(
             "retenue_pension_annuelle", period
         )

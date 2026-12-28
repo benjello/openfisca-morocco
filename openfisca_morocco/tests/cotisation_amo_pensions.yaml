@@ -2,16 +2,145 @@
 #
 # Références :
 # - Privé (CNSS) : décret n° 2-05-734 du 18 juillet 2005, art. 3 (BO n° 5344 du
-#   18 août 2005, p. 610) : 4 % du montant global des pensions de base, due
-#   si la pension mensuelle atteint 1 289 DH (910 DH dans l'agriculture) ;
-#   décret n° 2-14-707, art. 1 et 2 : 4,52 % à compter du 1er janvier 2016.
+#   18 août 2005, p. 610) : 4 % du montant global des pensions de base, seuil
+#   de 1 289 DH hors agriculture et 910 DH en agriculture du 1er janvier 2006
+#   au 31 juillet 2007 (entrée en vigueur : loi 65-00 art. 147) ; décret
+#   n° 2-07-233 du 28 juin 2007, art. 1er et 2 (BO arabe n° 5542, p. 2308 ;
+#   BO français n° 5548, p. 985) : seuil unique de 500 DH à compter du 1er août
+#   2007 ; décret n° 2-11-464 du 6 septembre 2011, art. 1er (BO n° 5984,
+#   p. 2207) : seuil égal au minimum mensuel CNSS à compter du 1er octobre 2011
+#   (choix de modélisation) et cotisation due sur les pensions de réversion
+#   quel que soit leur montant ; décret n° 2-14-707, art. 1 et 2 : 4,52 % à
+#   compter du 1er janvier 2016.
 # - Public (RCAR) : décret n° 2-05-735 du 18 juillet 2005, art. 2 (BO n° 5344,
 #   p. 611) : 2,5 %, minimum 70 DH et plafond 400 DH par mois.
 
-- name: CNSS 2015-12, pension 1 288 DH, sous le seuil de 1 289 DH — pas de cotisation
-  period: 2015-12
+# --- 2006-01 à 2007-07 : seuils 1 289 / 910 DH, taux 4 % ---
+
+- name: CNSS 2006-01, non agricole, 1 288 DH sous le seuil de 1 289 DH — pas de cotisation
+  period: 2006-01
   input:
     pension_vieillesse_cnss: 1288
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2006-01, non agricole, au seuil exact de 1 289 DH — cotisation due
+  period: 2006-01
+  absolute_error_margin: 0.01
+  input:
+    pension_vieillesse_cnss: 1289
+  output:
+    cotisation_amo_pension_cnss: 51.56  # 1 289 × 4 %
+    cotisation_amo_pensions: 51.56
+
+- name: CNSS 2006-01, agricole, 909 DH sous le seuil de 910 DH — pas de cotisation
+  period: 2006-01
+  input:
+    secteur_agricole: true
+    pension_vieillesse_cnss: 909
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2006-01, agricole, au seuil exact de 910 DH — cotisation due
+  period: 2006-01
+  absolute_error_margin: 0.01
+  input:
+    secteur_agricole: true
+    pension_vieillesse_cnss: 910
+  output:
+    cotisation_amo_pension_cnss: 36.4  # 910 × 4 %
+
+- name: CNSS 2007-07, non agricole, 1 000 DH encore sous l'ancien seuil de 1 289 DH
+  period: 2007-07
+  input:
+    pension_vieillesse_cnss: 1000
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2007-07, agricole, 1 000 DH au-dessus de l'ancien seuil de 910 DH
+  period: 2007-07
+  input:
+    secteur_agricole: true
+    pension_vieillesse_cnss: 1000
+  output:
+    cotisation_amo_pension_cnss: 40  # 1 000 × 4 %
+
+# --- 2007-08 à 2011-09 : seuil unique de 500 DH, taux 4 % ---
+
+- name: CNSS 2007-08, non agricole, 499 DH sous le nouveau seuil unique de 500 DH
+  period: 2007-08
+  input:
+    pension_vieillesse_cnss: 499
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2007-08, non agricole, au seuil exact de 500 DH — cotisation due
+  period: 2007-08
+  input:
+    pension_vieillesse_cnss: 500
+  output:
+    cotisation_amo_pension_cnss: 20  # 500 × 4 %
+
+- name: CNSS 2007-08, agricole, seuil unique de 500 DH sans distinction de secteur
+  period: 2007-08
+  input:
+    secteur_agricole: true
+    pension_vieillesse_cnss: 500
+  output:
+    cotisation_amo_pension_cnss: 20  # 500 × 4 %
+
+- name: CNSS 2011-09, seuil de 500 DH encore applicable la veille du changement
+  period: 2011-09
+  input:
+    pension_vieillesse_cnss: 500
+  output:
+    cotisation_amo_pension_cnss: 20  # 500 × 4 %
+
+# --- 2011-10 à 2015-12 : seuil = minimum mensuel CNSS (1 000 DH), taux 4 % ---
+
+- name: CNSS 2011-10, 999 DH sous le minimum CNSS de 1 000 DH — pas de cotisation
+  period: 2011-10
+  input:
+    pension_vieillesse_cnss: 999
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2011-10, au seuil exact du minimum CNSS de 1 000 DH — cotisation due
+  period: 2011-10
+  absolute_error_margin: 0.01
+  input:
+    pension_vieillesse_cnss: 1000
+  output:
+    cotisation_amo_pension_cnss: 40  # 1 000 × 4 %
+
+- name: CNSS 2011-10, agricole, même seuil de 1 000 DH — plus de seuil agricole distinct
+  period: 2011-10
+  absolute_error_margin: 0.01
+  input:
+    secteur_agricole: true
+    pension_vieillesse_cnss: 1000
+  output:
+    cotisation_amo_pension_cnss: 40  # 1 000 × 4 %
+
+- name: CNSS 2011-10, pension de réversion de 300 DH — due quel que soit le montant
+  period: 2011-10
+  input:
+    pension_survivants_cnss: 300
+  output:
+    cotisation_amo_pension_cnss: 12  # 300 × 4 %
+
+- name: CNSS 2011-10, réversion 300 DH + vieillesse 500 DH — assiette globale 800 DH
+  period: 2011-10
+  input:
+    pension_vieillesse_cnss: 500
+    pension_survivants_cnss: 300
+  output:
+    cotisation_amo_pension_cnss: 32  # 800 × 4 %
+
+- name: CNSS 2015-12, 999 DH sous le minimum CNSS — pas de cotisation
+  period: 2015-12
+  input:
+    pension_vieillesse_cnss: 999
   output:
     cotisation_amo_pension_cnss: 0
 
@@ -23,6 +152,23 @@
     cotisation_amo_pension_cnss: 120  # 3 000 × 4 %
     cotisation_amo_pensions: 120
 
+# --- À compter de 2016-01 : taux 4,52 %, seuil CNSS et réversion inchangés ---
+
+- name: CNSS 2016-01, 999 DH sous le minimum CNSS — pas de cotisation
+  period: 2016-01
+  input:
+    pension_vieillesse_cnss: 999
+  output:
+    cotisation_amo_pension_cnss: 0
+
+- name: CNSS 2016-01, au seuil exact de 1 000 DH — 4,52 %
+  period: 2016-01
+  absolute_error_margin: 0.01
+  input:
+    pension_vieillesse_cnss: 1000
+  output:
+    cotisation_amo_pension_cnss: 45.2  # 1 000 × 4,52 %
+
 - name: CNSS 2016-01, pension 3 000 DH — 4,52 %
   period: 2016-01
   input:
@@ -30,15 +176,15 @@
   output:
     cotisation_amo_pension_cnss: 135.6  # 3 000 × 4,52 %
 
-- name: CNSS 2016-01, au seuil exact de 1 289 DH — due
+- name: CNSS 2016-01, pension de réversion de 300 DH — due quel que soit le montant
   period: 2016-01
   absolute_error_margin: 0.01
   input:
-    pension_vieillesse_cnss: 1289
+    pension_survivants_cnss: 300
   output:
-    cotisation_amo_pension_cnss: 58.26  # 1 289 × 4,52 %
+    cotisation_amo_pension_cnss: 13.56  # 300 × 4,52 %
 
-- name: CNSS, assiette = vieillesse + invalidité + survivants (montant global)
+- name: CNSS 2016-01, assiette = vieillesse + invalidité + survivants (montant global)
   period: 2016-01
   absolute_error_margin: 0.01
   input:
@@ -48,7 +194,7 @@
   output:
     cotisation_amo_pension_cnss: 63.28  # 1 400 × 4,52 %
 
-- name: CNSS agricole, pension 1 000 DH — au-dessus du seuil agricole de 910 DH
+- name: CNSS 2016-01, agricole, seuil unique de 1 000 DH
   period: 2016-01
   absolute_error_margin: 0.01
   input:
@@ -57,12 +203,7 @@
   output:
     cotisation_amo_pension_cnss: 45.2  # 1 000 × 4,52 %
 
-- name: CNSS non agricole, pension 1 000 DH — sous le seuil de 1 289 DH
-  period: 2016-01
-  input:
-    pension_vieillesse_cnss: 1000
-  output:
-    cotisation_amo_pension_cnss: 0
+# --- RCAR : 2,5 %, minimum 70 DH, plafond 400 DH ---
 
 - name: RCAR, pension 1 000 DH — 2,5 % = 25 DH, relevé au minimum de 70 DH
   period: 2026-01

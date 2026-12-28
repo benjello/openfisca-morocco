@@ -172,7 +172,8 @@ other contributions are the caller's, and the variable can still be supplied
 as an input. CMR pensions are not modelled. Applying the barème (art. 73-I), the
 family deduction (art. 74) and, in 2025, the 50 % base-scheme IR reduction
 gives `retenue_pension_annuelle`; `pension_nette_annuelle` is the pension after
-that withholding (art. 156). `pension_nette_imposable_annuelle` enters the
+that withholding (art. 156) and does not subtract the AMO or other social
+contributions. `pension_nette_imposable_annuelle` enters the
 global base, so the annual `impot_sur_le_revenu` regularises the withholding
 when the household also has other income. Pension income before 2007 raises.
 

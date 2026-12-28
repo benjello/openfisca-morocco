@@ -161,6 +161,13 @@ def test_2024_rcar_amo_deduction():
     assert sim.calculate("impot_sur_le_revenu", "2024")[0] == pytest.approx(
         0.30 * 61_920 - 14_000, abs=0.01
     )
+    # `pension_nette_annuelle` is net of IR withholding only: the 4 800 DH AMO
+    # contribution reduces the taxable base but is not subtracted here.
+    retenue = sim.calculate("retenue_pension_annuelle", "2024")[0]
+    assert retenue == pytest.approx(0.30 * 61_920 - 14_000, abs=0.01)
+    nette = sim.calculate("pension_nette_annuelle", "2024")[0]
+    assert nette == pytest.approx(192_000 - retenue, abs=0.05)
+    assert nette == pytest.approx(187_424, abs=0.05)
 
 
 def test_2025_half_ir_reduction_on_base_scheme_only():

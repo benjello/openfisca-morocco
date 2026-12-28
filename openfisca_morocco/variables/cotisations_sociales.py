@@ -12,16 +12,22 @@ et des textes législatifs et réglementaires suivants :
   113 et 147 : assiette, taux fixé par décret, charge patronale exclusive et
   entrée en vigueur)
 - Décret n° 2-05-734 du 18 juillet 2005, modifié par Décret n° 2-07-233 du
-  28 juin 2007 et Décret n° 2-14-707 du 10 novembre 2014 (AMO : cotisation de
-  base de 4 % répartie à parts égales en 2006 puis 4,52 % à compter de 2016 ;
-  participation patronale de solidarité de 1 % en 2006, 1,5 % du 1er août 2007
-  au 31 décembre 2015 et 1,85 % à compter du 1er janvier 2016)
+  28 juin 2007, Décret n° 2-11-464 du 6 septembre 2011 et Décret n° 2-14-707
+  du 10 novembre 2014 (AMO : cotisation de base de 4 % répartie à parts égales
+  en 2006 puis 4,52 % à compter de 2016 ; participation patronale de solidarité
+  de 1 % en 2006, 1,5 % du 1er août 2007 au 31 décembre 2015 et 1,85 % à
+  compter du 1er janvier 2016 ; cotisation des pensionnés CNSS de 4 % puis
+  4,52 % depuis 2016, avec seuils et règle des pensions de réversion)
+- Décret n° 2-05-735 du 18 juillet 2005 (BO n° 5344 du 18 août 2005), art. 2 :
+  AMO des pensionnés du secteur public géré par la CNOPS, 2,5 % avec minimum
+  mensuel de 70 DH et plafond mensuel de 400 DH ; seule la pension RCAR est
+  modélisée, la CMR ne l'est pas
 
 Toutes les cotisations sociales sont calculées pour des périodes MENSUELLES (MONTH),
 conformément à la périodicité de paie et de déclaration légale au Maroc.
 """
 
-from numpy import clip, minimum as min_, where
+from numpy import clip, maximum as max_, minimum as min_, where
 from openfisca_core.holders import set_input_divide_by_period
 from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
@@ -195,21 +201,29 @@ class cotisation_amo_pension_cnss(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO mensuelle prélevée sur les pensions CNSS (à la charge du pensionné)"
-    reference = "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6"  # Décret 2-05-734, art. 3 ; Décret 2-14-707 ; Loi 65-00, art. 107 et 112
+    reference = (
+        "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6",  # Décret 2-05-734, art. 3 ; Loi 65-00, art. 107 et 112
+        "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7",  # Décret 2-07-233, art. 1er
+        "https://www.sgg.gov.ma/BO/bo_fr/2011/BO_5984_Fr.pdf#page=57",  # Décret 2-11-464, art. 1er
+        "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19",  # Décret 2-14-707, art. 1er et 2
+    )
 
     # Taux × montant global des pensions de base CNSS (vieillesse, invalidité,
-    # survivants), sans plancher ni plafond, due seulement si ce montant atteint
-    # le seuil mensuel. Le seuil agricole (910 DH) s'applique si
-    # secteur_agricole est vrai pour le mois, variable définie pour les salariés
-    # et réutilisée ici comme secteur de la carrière du pensionné.
+    # survivants, montants négatifs neutralisés), sans plancher ni plafond.
+    # Du 1er janvier 2006 au 31 juillet 2007 : seuil de 1 289 DH hors
+    # agriculture et de 910 DH en agriculture. Du 1er août 2007 au
+    # 30 septembre 2011 : seuil unique de 500 DH (décret n° 2-07-233).
+    # L'exonération de seuil des pensions de réversion et le seuil égal au
+    # minimum mensuel CNSS (décret n° 2-11-464) s'appliquent à compter du
+    # 1er octobre 2011 via `formula_2011_10_01`.
     def formula(person, period, parameters):
         params = parameters(
             period
         ).prestations_sociales.cotisations.amo.pensions.secteur_prive
         pensions = (
-            person("pension_vieillesse_cnss", period)
-            + person("pension_invalidite_cnss", period)
-            + person("pension_survivants_cnss", period)
+            max_(person("pension_vieillesse_cnss", period), 0.0)
+            + max_(person("pension_invalidite_cnss", period), 0.0)
+            + max_(person("pension_survivants_cnss", period), 0.0)
         )
         seuil = where(
             person("secteur_agricole", period),
@@ -217,6 +231,30 @@ class cotisation_amo_pension_cnss(Variable):
             params.seuil_mensuel,
         )
         return where(pensions >= seuil, params.taux * pensions, 0.0)
+
+    def formula_2011_10_01(person, period, parameters):
+        params = parameters(
+            period
+        ).prestations_sociales.cotisations.amo.pensions.secteur_prive
+        seuil = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        pension_survivants = max_(person("pension_survivants_cnss", period), 0.0)
+        pensions = (
+            max_(person("pension_vieillesse_cnss", period), 0.0)
+            + max_(person("pension_invalidite_cnss", period), 0.0)
+            + pension_survivants
+        )
+        # Décret n° 2-11-464, art. 1er : cotisation due à partir du minimum
+        # mensuel CNSS des pensions d'invalidité ou de vieillesse, et due sur
+        # les pensions de réversion servies aux ayants cause qui continuent de
+        # bénéficier de l'AMO de base, quel que soit leur montant. Faute de
+        # variable modélisant la cessation de l'AMO, une pension de survivants
+        # positive approxime cette condition. Le décret n° 2-14-707 (art. 1er
+        # et 2) porte le taux à 4,52 % au 1er janvier 2016.
+        return where(
+            (pensions >= seuil) | (pension_survivants > 0),
+            params.taux * pensions,
+            0.0,
+        )
 
 
 class cotisation_amo_pension_rcar(Variable):
@@ -234,7 +272,7 @@ class cotisation_amo_pension_rcar(Variable):
         params = parameters(
             period
         ).prestations_sociales.cotisations.amo.pensions.secteur_public
-        pension = person("pension_retraite_rcar", period)
+        pension = max_(person("pension_retraite_rcar", period), 0.0)
         cotisation = clip(
             params.taux * pension, params.minimum_mensuel, params.plafond_mensuel
         )
@@ -247,7 +285,10 @@ class cotisation_amo_pensions(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO mensuelle totale prélevée sur les pensions (CNSS et RCAR)"
-    reference = "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6"  # Décrets 2-05-734 (art. 3) et 2-05-735 (art. 2)
+    reference = (
+        "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6",  # Décret 2-05-734, art. 3
+        "https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=7",  # Décret 2-05-735, art. 2
+    )
 
     def formula(person, period, parameters):
         return person("cotisation_amo_pension_cnss", period) + person(

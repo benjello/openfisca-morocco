@@ -14,31 +14,49 @@
 #   et employeur (2 % chacun) et participation patronale de solidarité de 1 % ;
 #   l'article 6 ne prévoit que la publication, l'application au 1er janvier
 #   2006 résultant de l'article 147 de la loi n° 65-00.
-# - Décret n° 2-07-233 du 28 juin 2007 (BO arabe n° 5542 du 12 juillet 2007) :
-#   art. 1er, participation patronale de solidarité portée à 1,5 % ; art. 2,
-#   entrée en vigueur le premier jour du mois suivant la publication, soit le
-#   1er août 2007. Le BO français n° 5548 du 2 août 2007 publie le décret sans
-#   la clause d'entrée en vigueur de l'article 2 ; l'édition arabe fait foi.
+# - Décret n° 2-07-233 du 28 juin 2007 (BO arabe n° 5542 du 12 juillet 2007,
+#   p. 2308 ; BO français n° 5548 du 2 août 2007, p. 985) modifiant le décret
+#   n° 2-05-734 : art. 1er, participation patronale de solidarité portée à 1,5 %
+#   et article 3 remplacé (cotisation des pensionnés du secteur privé : 4 % du
+#   montant global des pensions de base dès lors qu'il atteint 500 DH par mois,
+#   sans distinction agricole) ; art. 2, entrée en vigueur le premier jour du
+#   mois suivant la publication, soit le 1er août 2007. Le BO français publie
+#   l'article 2 sans la clause d'entrée en vigueur ; l'édition arabe fait foi.
+# - Décret n° 2-11-464 du 7 chaoual 1432 (6 septembre 2011) modifiant et
+#   complétant le décret n° 2-05-734 (BO arabe n° 5981 du 26 septembre 2011 ;
+#   BO français n° 5984 du 6 octobre 2011, p. 2207) : art. 1er, article 3
+#   remplacé (cotisation des pensionnés de 4 % due si la pension atteint le
+#   montant minimum mensuel des pensions d'invalidité ou de vieillesse CNSS
+#   fixé par la réglementation, et due aussi sur les pensions de réversion
+#   servies aux ayants cause qui continuent de bénéficier de l'AMO de base,
+#   quel que soit leur montant) ; art. 2, exécution et publication, sans
+#   clause d'entrée en vigueur. L'application au 1er octobre 2011 est un choix
+#   de modélisation documenté.
 # - Décret n° 2-14-707 du 10 novembre 2014 (BO arabe n° 6310 du 20 novembre
 #   2014 ; BO français n° 6314 du 4 décembre 2014) : art. 1er, cotisation de
 #   base portée à 4,52 % et répartie à parts égales (2,26 % salarié et 2,26 %
-#   employeur) et participation patronale de solidarité portée à 1,85 %
-#   (« La suite sans modification. ») ; art. 2, entrée en vigueur le 1er
-#   janvier 2016.
-# - Hors périmètre : l'article 1er du décret n° 2-14-707 modifie aussi les
-#   articles 2 à 4 du décret n° 2-05-734 (taux des marins pêcheurs, des
-#   pensionnés et de l'assurance volontaire) ; l'article 1er du décret
-#   n° 2-07-233 modifie aussi le taux des pensionnés ; le décret n° 2-11-464
-#   du 6 septembre 2011 (BO arabe n° 5981 du 26 septembre 2011 ; BO français
-#   n° 5984 du 6 octobre 2011) ne concerne que les titulaires de pensions et
-#   ne change pas le taux des salariés.
-# - Pensionnés : décret n° 2-05-734, art. 3 (privé, CNSS ; taux 4 % puis
-#   4,52 % depuis le 1er janvier 2016 par le décret n° 2-14-707) et décret
-#   n° 2-05-735 du 18 juillet 2005, art. 2 (public ; 2,5 %, minimum 70 DH et
-#   plafond 400 DH par mois), BO n° 5344 du 18 août 2005. Loi n° 65-00 :
-#   art. 107 (cotisation à la charge du pensionné), art. 112 (chaque régime
-#   précompte sur sa pension). Instruction : docs/notes/note-amo-pensions.md
-#   du guide.
+#   employeur), participation patronale de solidarité portée à 1,85 % et
+#   premier alinéa de l'article 3 du décret n° 2-05-734 modifié (taux des
+#   pensionnés porté à 4,52 %, « La suite sans modification » : le seuil et la
+#   règle des pensions de réversion de 2011 sont conservés) ; art. 2, entrée
+#   en vigueur le 1er janvier 2016.
+# - Hors périmètre : les articles 2 et 4 du décret n° 2-05-734 modifiés par
+#   l'article 1er du décret n° 2-14-707 (taux des marins pêcheurs et de
+#   l'assurance volontaire) ; les régimes des indépendants sont dans
+#   `independants.yaml`.
+# - Pensionnés : décret n° 2-05-734, art. 3 modifié (privé, CNSS ; taux 4 %
+#   puis 4,52 % depuis le 1er janvier 2016 par le décret n° 2-14-707 ; seuil
+#   de 1 289 DH hors agriculture et 910 DH en agriculture de 2006 au 31 juillet
+#   2007, seuil unique de 500 DH du 1er août 2007 au 30 septembre 2011 par le
+#   décret n° 2-07-233, puis seuil égal au minimum mensuel des pensions CNSS
+#   avec exonération de seuil pour les pensions de réversion par le décret
+#   n° 2-11-464 à compter du 1er octobre 2011) et décret n° 2-05-735 du
+#   18 juillet 2005, art. 2 (public ; 2,5 %, minimum 70 DH et plafond 400 DH
+#   par mois), BO n° 5344 du 18 août 2005. Loi n° 65-00 : art. 107 (cotisation
+#   à la charge du pensionné), art. 112 (chaque régime précompte sur sa
+#   pension), art. 147 (entrée en vigueur au 1er janvier suivant la publication
+#   des textes d'application, soit le 1er janvier 2006). La CMR n'est pas
+#   modélisée ; seule la pension RCAR entre dans le secteur public.
 
 description: Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité
 documentation: |-
@@ -54,13 +72,31 @@ documentation: |-
     patronale.
   Cotisation des pensionnés (nœud `pensions`, à la charge du pensionné,
   loi n° 65-00 art. 107), assise sur le montant global des pensions de base :
-  - secteur privé (CNSS), décret n° 2-05-734 art. 3 : 4 % depuis le
-    18 août 2005, 4,52 % depuis le 1er janvier 2016 (décret n° 2-14-707) ;
-    due seulement si la pension mensuelle atteint 1 289 DH (910 DH dans
-    l'agriculture) ; ni plancher ni plafond ;
+  - secteur privé (CNSS), décret n° 2-05-734 art. 3 tel que modifié par les
+    décrets n° 2-07-233 et n° 2-11-464, BO n° 5344, 5542/5548 et 5984 :
+    - du 1er janvier 2006 au 31 juillet 2007 : 4 % du montant global des
+      pensions de base, due seulement si la pension mensuelle atteint
+      1 289 DH (910 DH dans l'agriculture) ;
+    - du 1er août 2007 au 30 septembre 2011 : 4 %, due seulement si la
+      pension mensuelle atteint 500 DH, sans distinction de secteur
+      (décret n° 2-07-233, art. 1er et 2) ;
+    - à compter du 1er octobre 2011 : 4 %, due seulement si le montant global
+      des pensions de base atteint le montant minimum mensuel des pensions
+      d'invalidité ou de vieillesse servies par la CNSS fixé par la
+      réglementation (1 000 DH à cette date), et due aussi sur les pensions de
+      réversion servies aux ayants cause qui continuent de bénéficier de
+      l'AMO de base, quel que soit leur montant (décret n° 2-11-464, art. 1er).
+      Le décret ne fixant pas de date d'effet, l'application au 1er octobre
+      2011 est un choix de modélisation. L'exonération de seuil des pensions
+      de réversion est approximée par la présence d'une pension de survivants
+      CNSS positive, faute de variable modélisant la cessation de l'AMO ;
+    - taux porté à 4,52 % à compter du 1er janvier 2016 (décret n° 2-14-707,
+      art. 1er et 2), le seuil et la règle des pensions de réversion de 2011
+      restant inchangés ; ni plancher ni plafond ;
   - secteur public (CMR, RCAR, autres caisses), décret n° 2-05-735 art. 2 :
     2,5 % avec un minimum de 70 DH et un plafond de 400 DH par mois, sans
-    révision trouvée depuis 2005.
+    révision trouvée depuis 2005. Seule la pension RCAR est modélisée ; la
+    CMR ne l'est pas.
   Les régimes des indépendants sont dans `independants.yaml`. Les taux des
   marins pêcheurs et de l'assurance volontaire, modifiés par les mêmes
   décrets, ne sont pas inclus.
@@ -223,19 +259,35 @@ pensions:
   secteur_prive:
     description: Pensionnés du secteur privé (CNSS)
     taux:
-      description: Taux sur le montant global des pensions de base (4 % en 2005, 4,52 % depuis 2016)
+      description: Taux sur le montant global des pensions de base (4 % en 2006, 4,52 % depuis 2016)
       unit: /1
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
               Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 107,
               BO n° 5058 du 21 novembre 2002, p. 1347 — cotisation à la charge
               du pensionné, taux fixé par décret
             href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19
           - title: >-
-              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du 18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du
+              18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              de 4 % du montant global des pensions de base
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6
+          2011-10-01:
+          - title: >-
+              Décret n° 2-11-464 du 6 septembre 2011, article 1er, BO n° 5984
+              du 6 octobre 2011, p. 2207 — article 3 remplacé : taux de 4 %
+              maintenu, seuil fixé par référence au minimum mensuel des
+              pensions CNSS et exonération de seuil pour les pensions de
+              réversion
+            href: https://www.sgg.gov.ma/BO/bo_fr/2011/BO_5984_Fr.pdf#page=57
           2016-01-01:
           - title: >-
               Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
@@ -243,38 +295,108 @@ pensions:
               porté à 4,52 % à compter du 1er janvier 2016
             href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6310_Ar.pdf#page=12
           - title: >-
-              Décret n° 2-14-707 du 10 novembre 2014, BO français n° 6314 du
-              4 décembre 2014, p. 4771
+              Décret n° 2-14-707 du 10 novembre 2014, articles 1er et 2, BO
+              français n° 6314 du 4 décembre 2014, p. 4771 — taux des pensionnés
+              porté à 4,52 % à compter du 1er janvier 2016
             href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
       values:
-        2005-08-18:
+        2006-01-01:
           value: 0.04
         2016-01-01:
           value: 0.0452
     seuil_mensuel:
-      description: Pension mensuelle minimale pour que la cotisation soit due (secteurs non agricoles)
+      description: >-
+        Pension mensuelle minimale pour que la cotisation soit due (secteurs
+        non agricoles jusqu'au 31 juillet 2007 ; seuil unique de 500 DH du
+        1er août 2007 au 30 septembre 2011 ; seuil fixé par référence au
+        minimum CNSS depuis le 1er octobre 2011, non lu par la formule)
       unit: currency-MAD
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
-              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du 18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du
+              18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              due si le montant global des pensions de base atteint 1 289 DH
+              par mois (hors agriculture)
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6
+          2007-08-01:
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, articles 1er et 2, BO arabe
+              n° 5542 du 12 juillet 2007, p. 2308 — article 3 remplacé :
+              cotisation due si le montant global des pensions de base atteint
+              500 DH par mois, sans distinction de secteur, en vigueur le
+              premier jour du mois suivant la publication (1er août 2007)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2007/BO_5542_Ar.pdf#page=10
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, article 1er, BO français
+              n° 5548 du 2 août 2007, p. 985 — seuil unique de 500 DH par mois
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7
+          2011-10-01:
+          - title: >-
+              Décret n° 2-11-464 du 6 septembre 2011, article 1er, BO n° 5984
+              du 6 octobre 2011, p. 2207 — article 3 remplacé : seuil égal au
+              montant minimum mensuel des pensions d'invalidité ou de vieillesse
+              servies par la CNSS fixé par la réglementation, et cotisation due
+              sur les pensions de réversion quel que soit leur montant ; art. 2,
+              p. 2208, sans clause d'entrée en vigueur (application au
+              1er octobre 2011 retenue comme choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2011/BO_5984_Fr.pdf#page=57
       values:
-        2005-08-18:
+        2006-01-01:
           value: 1289
+        2007-08-01:
+          value: 500
     seuil_mensuel_agricole:
-      description: Pension mensuelle minimale pour que la cotisation soit due (secteur agricole)
+      description: >-
+        Ancien seuil agricole de 910 DH jusqu'au 31 juillet 2007 ; ramené au
+        seuil unique de 500 DH du 1er août 2007 au 30 septembre 2011 ; seuil
+        fixé par référence au minimum CNSS depuis le 1er octobre 2011, non lu
+        par la formule
       unit: currency-MAD
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
-              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du 18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-734 du 18 juillet 2005, article 3, BO n° 5344 du
+              18 août 2005, p. 610 — cotisation des pensionnés du secteur privé
+              due si le montant global des pensions de base atteint 910 DH par
+              mois dans le secteur de l'agriculture
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=6
+          2007-08-01:
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, articles 1er et 2, BO arabe
+              n° 5542 du 12 juillet 2007, p. 2308 — article 3 remplacé : seuil
+              unique de 500 DH par mois, sans distinction de secteur, en
+              vigueur le 1er août 2007
+            href: https://www.sgg.gov.ma/BO/bo_ar/2007/BO_5542_Ar.pdf#page=10
+          - title: >-
+              Décret n° 2-07-233 du 28 juin 2007, article 1er, BO français
+              n° 5548 du 2 août 2007, p. 985 — seuil unique de 500 DH par mois
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7
+          2011-10-01:
+          - title: >-
+              Décret n° 2-11-464 du 6 septembre 2011, article 1er, BO n° 5984
+              du 6 octobre 2011, p. 2207 — article 3 remplacé par un seuil égal
+              au minimum mensuel des pensions CNSS, sans distinction de secteur
+            href: https://www.sgg.gov.ma/BO/bo_fr/2011/BO_5984_Fr.pdf#page=57
       values:
-        2005-08-18:
+        2006-01-01:
           value: 910
+        2007-08-01:
+          value: 500
   secteur_public:
     description: Pensionnés du secteur public (CMR, RCAR, autres caisses ; gestion CNOPS)
     taux:
@@ -282,39 +404,63 @@ pensions:
       unit: /1
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
               Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 107,
               BO n° 5058 du 21 novembre 2002, p. 1347 — cotisation à la charge
               du pensionné, taux fixé par décret
             href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=19
           - title: >-
-              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du 18 août 2005, p. 611 — cotisation des pensionnés du secteur public
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du
+              18 août 2005, p. 611 — cotisation des pensionnés du secteur public
+              de 2,5 % du montant global des pensions de base
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=7
       values:
-        2005-08-18:
+        2006-01-01:
           value: 0.025
     minimum_mensuel:
       description: Cotisation mensuelle minimale
       unit: currency-MAD
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
-              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du 18 août 2005, p. 611 — cotisation des pensionnés du secteur public
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du
+              18 août 2005, p. 611 — cotisation des pensionnés du secteur
+              public assise dans la limite d'un minimum mensuel de 70 DH
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=7
       values:
-        2005-08-18:
+        2006-01-01:
           value: 70
     plafond_mensuel:
       description: Cotisation mensuelle maximale
       unit: currency-MAD
       metadata:
         reference:
-          2005-08-18:
+          2006-01-01:
           - title: >-
-              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du 18 août 2005, p. 611 — cotisation des pensionnés du secteur public
+              Loi n° 65-00 (dahir n° 1-02-296 du 3 octobre 2002), article 147,
+              BO n° 5058 du 21 novembre 2002, p. 1350 — entrée en vigueur au
+              1er janvier suivant la publication des textes d'application, soit
+              le 1er janvier 2006
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_5058_fr.pdf#page=22
+          - title: >-
+              Décret n° 2-05-735 du 18 juillet 2005, article 2, BO n° 5344 du
+              18 août 2005, p. 611 — cotisation des pensionnés du secteur
+              public assise dans la limite d'un plafond mensuel de 400 DH
             href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=7
       values:
-        2005-08-18:
+        2006-01-01:
           value: 400
