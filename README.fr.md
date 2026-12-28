@@ -19,7 +19,7 @@ fondé sur les sources primaires officielles (*Bulletin officiel* et CGI).
 | Domaine | Périmètre | Depuis | Référence |
 |---|---|---|---|
 | **Impôt sur le revenu (IR)** | Salaires (barème progressif, frais professionnels, charges de famille, retenue mensuelle) ; revenus professionnels (RNR, RNS, CPU, auto-entrepreneur), fonciers, capitaux mobiliers, profits fonciers et pensions | 2007 / 2026 | [Catégories IR](docs/legislation/impot-revenu-categories.md) |
-| **Impôt sur les sociétés (IS)** | Taux progressifs et trajectoire de convergence (2023–2026), cotisation minimale | 2023 / 2026 | [IS](docs/legislation/impot-societes.md) |
+| **Impôt sur les sociétés (IS)** | Taux historiques (2007–2022) et taux progressifs/de convergence (2023–2026) ; cotisation minimale (taux et minimum 1 500/3 000 DH) | 2007 / 2026 | [IS](docs/legislation/impot-societes.md) |
 | **TVA** | Déclaration mensuelle, taux datés et régimes transitoires, prorata annuel de déduction (art. 104) | 2004 | [Prorata TVA](docs/legislation/tva-prorata.md) |
 | **Cotisations CNSS & AMO** | Parts salariale et patronale, plafonds, coût employeur ; cotisations forfaitaires TNS | 2002 / 2006 | [Couverture](docs/legislation/coverage.md) |
 | **Prestations court terme & AMO** | IJM, indemnité de maternité (IJMat), allocation au décès CNSS ; remboursement AMO plafonné au TNR | 1972 / 2005 | [Matrice de couverture](docs/legislation/coverage-matrix.md) |

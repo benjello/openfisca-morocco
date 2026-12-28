@@ -314,3 +314,232 @@
       Societe:
         taux_is_applique: 0.3925
         is_theorique: 19625000
+
+- name: 2007 —IS droit commun 35 % (LF n° 43-06)
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2007: 1000000}
+        chiffre_affaires_annuel: {2007: 1000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.35
+        is_theorique: 350000
+        cotisation_minimale: 5000
+        is_du_brut: 350000
+        is_net_a_payer: 350000
+
+- name: 2007 — établissement financier 39,6 %
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2007: 1000000}
+        chiffre_affaires_annuel: {2007: 1000000}
+        est_etablissement_financier: true
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.396
+        is_theorique: 396000
+
+- name: 2007 — CM plancher de 1 500 DH
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2007: -50000}
+        chiffre_affaires_annuel: {2007: 100000}
+  output:
+    companies:
+      Societe:
+        cotisation_minimale: 1500
+        is_du_brut: 1500
+        is_net_a_payer: 1500
+
+- name: 2011 — taux réduit de 15 % si CA <= 3 000 000 DH HT
+  period: 2011
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2011: 1000000}
+        chiffre_affaires_annuel: {2011: 3000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.15
+        is_theorique: 150000
+
+- name: 2011 — taux normal de 30 % au-delà de 3 000 000 DH de CA
+  period: 2011
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2011: 1000000}
+        chiffre_affaires_annuel: {2011: 4000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.30
+        is_theorique: 300000
+
+- name: 2013 — taux réduit de 10 % si bénéfice <= 300 000 DH
+  period: 2013
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2013: 300000}
+        chiffre_affaires_annuel: {2013: 1000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.10
+        is_theorique: 30000
+
+- name: 2014 — taux normal de 30 % et CM plancher de 3 000 DH
+  period: 2014
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2014: 500000}
+        chiffre_affaires_annuel: {2014: 100000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.30
+        is_theorique: 150000
+        cotisation_minimale: 3000
+
+- name: 2016 — barème proportionnel 20 % pour 300 001 à 1 000 000 DH
+  period: 2016
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2016: 500000}
+        chiffre_affaires_annuel: {2016: 1000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.20
+        is_theorique: 100000
+
+- name: 2016 — barème proportionnel 31 % au-delà de 5 000 000 DH
+  period: 2016
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2016: 6000000}
+        chiffre_affaires_annuel: {2016: 10000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.31
+        is_theorique: 1860000
+
+- name: 2018 — barème progressif par tranches (10/20/31 %)
+  period: 2018
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2018: 2000000}
+        chiffre_affaires_annuel: {2018: 5000000}
+  output:
+    companies:
+      Societe:
+        is_theorique: 480000
+
+- name: 2019 — CM à 0,75 % (LF n° 80-18)
+  period: 2019
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2019: -50000}
+        chiffre_affaires_annuel: {2019: 2000000}
+  output:
+    companies:
+      Societe:
+        cotisation_minimale: 15000
+
+- name: 2020 — CM majorée à 0,60 % en cas de résultat courant négatif sur deux exercices
+  period: 2020
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2020: 0}
+        chiffre_affaires_annuel: {2020: 2000000}
+        resultat_courant_hors_amortissement_negatif_deux_exercices: true
+  output:
+    companies:
+      Societe:
+        cotisation_minimale: 12000
+
+- name: 2022 — barème proportionnel 31 % et CM à 0,50 %
+  period: 2022
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2022: 2000000}
+        chiffre_affaires_annuel: {2022: 4000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.31
+        is_theorique: 620000
+        cotisation_minimale: 20000
+
+- name: 2022 — CM réduite à 0,40 % si résultat courant positif
+  period: 2022
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2022: 0}
+        chiffre_affaires_annuel: {2022: 2000000}
+        resultat_courant_hors_amortissement_positif: true
+  output:
+    companies:
+      Societe:
+        cotisation_minimale: 8000

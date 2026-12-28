@@ -70,6 +70,53 @@ DEBUT_ABATTEMENT_PENSIONS_SEUIL = 2014
 (``impot_revenu.pensions.seuil_premiere_tranche``); 2007-2013 used a flat
 rate across the full taxable pension."""
 
+# --- Impôt sur les sociétés et cotisation minimale --------------------------
+
+DEBUT_IMPOT_SOCIETES = 2007
+"""First year of the corporate income tax schedule
+(``impot_societes.taux``): flat rates from 2007, reduced CA/profit rates
+2011–2015, proportional/progressive schedules 2016–2022 and convergence from
+2023."""
+
+DEBUT_COTISATION_MINIMALE_IS = 2007
+"""First year of the corporate minimum contribution
+(``impot_societes.cotisation_minimale.taux_normal``: 2007 rate history)."""
+
+DEBUT_TAUX_REDUIT_CA = 2011
+"""First year of the 15 % reduced IS rate for turnover <= 3,000,000 DH
+(``impot_societes.taux.taux_reduit_chiffre_affaires_3m``)."""
+
+DEBUT_TAUX_REDUIT_BENEFICE = 2013
+"""First year of the 10 % reduced IS rate for profit <= 300,000 DH
+(``impot_societes.taux.taux_reduit_benefice_300k``)."""
+
+DEBUT_IS_BAREME_TRANCHES = 2016
+"""First year of the multi-bracket IS schedule
+(``impot_societes.taux.seuil_tranche_3``; proportional 2016–2017,
+progressive 2018–2021, proportional 2022)."""
+
+DEBUT_IS_TAUX_PROGRESSIFS = 2018
+"""First year of the progressive-by-tranche IS schedule (LF 68-17). No
+parameter starts in 2018: the rates and thresholds continue the 2016 leaves and
+the 2018 rate change is carried by ``taux_normal_tranche_3``."""
+
+DEBUT_IS_TAUX_PROPORTIONNELS_2022 = 2022
+"""First year the IS schedule returns to proportional rates (LF 76-21). No
+parameter starts in 2022: the 2022 rates reuse the 2016–2020 leaves."""
+
+DEBUT_REFORME_IS_2023 = 2023
+"""First year of the 2023–2026 IS convergence regime, including the
+100,000,000 DH threshold (``impot_societes.taux.seuil_taux_eleve``)."""
+
+DEBUT_CM_TAUX_MAJORE = 2020
+"""First year of the 0.60 % increased CM rate for a negative current result
+over two consecutive exercises
+(``impot_societes.cotisation_minimale.taux_majore``)."""
+
+DEBUT_CM_TAUX_REDUIT_RESULTAT_POSITIF = 2022
+"""First year of the 0.40 % reduced CM rate for a positive current result
+(``impot_societes.cotisation_minimale.taux_reduit_resultat_positif``)."""
+
 # --- Régimes professionnels et indépendants ---------------------------------
 
 DEBUT_REGIMES_PROFESSIONNELS = 2022

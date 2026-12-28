@@ -22,40 +22,6 @@ OUTSIDE_MODEL: set[str] = set()
 # 2 bis. Known gaps, as a ratchet: {cause: (defect or gap, {year: variables that fail})}. The test fails on a
 #    new error AND on a gap that disappears (then remove it here). Each entry is a debt of the model.
 KNOWN_GAPS: dict[str, tuple[str, dict[str, list[str]]]] = {
-    "impot_societes.cotisation_minimale[taux_produits_reduits]": (
-        "lacune : taux réduit de la cotisation minimale IS codé seulement depuis 2023",
-        {
-            "2007": ["cotisation_minimale"],
-            "2014": ["cotisation_minimale"],
-            "2022": ["cotisation_minimale"],
-        },
-    ),
-    "impot_societes.taux[seuil_taux_eleve]": (
-        "lacune : barème de l'IS d'avant la réforme de 2023 non codé",
-        {
-            "2007": [
-                "benefice_atteint_100m",
-                "is_du_brut",
-                "is_net_a_payer",
-                "is_theorique",
-                "taux_is_applique",
-            ],
-            "2014": [
-                "benefice_atteint_100m",
-                "is_du_brut",
-                "is_net_a_payer",
-                "is_theorique",
-                "taux_is_applique",
-            ],
-            "2022": [
-                "benefice_atteint_100m",
-                "is_du_brut",
-                "is_net_a_payer",
-                "is_theorique",
-                "taux_is_applique",
-            ],
-        },
-    ),
     "taxes_locales.taxe_debits_boissons[taux_minimum]": (
         "lacune : fiscalité locale antérieure à la loi 47-06 (2008) non codée",
         {

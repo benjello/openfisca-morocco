@@ -1,28 +1,66 @@
 # Cotisation minimale (CM) sur le chiffre d'affaires.
 #
-# Article 144 du Code Général des Impôts (édition 2026) :
-#   - taux normal de 0,25 % (144-I-D, LF n° 50-22 pour 2023, effet 1er janvier
-#     2023, art. 6-IV-23 p. 2170) ;
-#   - 0,15 % pour les ventes de produits pétroliers, gaz, beurre, huile, sucre,
-#     farine, eau, électricité et médicaments ;
-#   - minimum de 3 000 DH pour les contribuables soumis à l'IS, même en
-#     l'absence de chiffre d'affaires (LF n° 110-13 pour 2014).
+# Article 144 du Code Général des Impôts.
 #
-# Le taux de 4 % de l'article 144-I-D vise les professions des articles
-# 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à l'entité
-# `Company` et n'est pas encodé ici.
+# Historique vérifié au Bulletin officiel (2007–2026) :
+#   - Taux normal : 0,50 % (2007–2018), 0,75 % (2019, LF n° 80-18),
+#     0,50 % (2020–2022, LF n° 70-19 et LF n° 76-21), 0,25 % depuis 2023
+#     (LF n° 50-22, effet 1er janvier 2023) ;
+#   - Modulations 2020–2022 : taux porté à 0,60 % lorsque le résultat courant
+#     hors amortissement est déclaré négatif au titre de deux exercices
+#     consécutifs au-delà de la période d'exonération (LF n° 70-19) ; taux
+#     ramené à 0,40 % lorsque ce résultat est déclaré positif (LF n° 76-21,
+#     exercice 2022) ;
+#   - Taux réduit (produits pétroliers, gaz, beurre, huile, sucre, farine, eau,
+#     électricité ; médicaments à compter de 2019) : 0,25 % de 2007 à 2022,
+#     0,15 % depuis 2023 ;
+#   - Minimum de 1 500 DH pour les sociétés de 2007 à 2013 (LF n° 43-06),
+#     porté à 3 000 DH depuis 2014 (LF n° 110-13).
+#
+# Le taux de 6 % (4 % depuis 2023) de l'article 144-I-D vise les professions
+# des articles 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à
+# l'entité `Company` et n'est pas encodé ici.
 description: Cotisation minimale - article 144 du CGI
 documentation: |-
-  Cotisation minimale de l'IS (article 144) : 0,25 % du chiffre d'affaires,
-  0,15 % pour les produits à taux réduit, avec un minimum de 3 000 DH pour les
-  sociétés. Les exonérations et le plafonnement éventuel dépendent des variables
-  encodées ; voir `cotisation_minimale`.
+  Cotisation minimale de l'IS (article 144) : historique des taux normaux et
+  réduits de 2007 à 2022, taux unifiés de 0,25 % (normal) et 0,15 % (produits
+  listés) depuis 2023, minimum de 1 500 DH jusqu'en 2013 puis 3 000 DH depuis
+  2014. Les modulations 0,60 % / 0,40 % de 2020–2022 sont pilotées par des
+  indicateurs booléens explicites ; les exonérations restent une entrée
+  (`exonere_cotisation_minimale`).
 
 taux_normal:
   description: Taux normal de la cotisation minimale
   unit: /1
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — taux normal de 0,50 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2019-01-01:
+        - title: >-
+            Loi de finances n° 80-18 pour 2019 (Dahir n° 1-18-104 du 20 décembre
+            2018), CGI art. 144-I-D, BO n° 6736 bis du 21 décembre 2018,
+            p. 1975 — taux normal porté à 0,75 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=17
+        - title: >-
+            Loi de finances n° 80-18 pour 2019, art. 7-I, BO n° 6736 bis du
+            21 décembre 2018, p. 1968 — dispositions de l'article 144 applicables
+            à compter du 1er janvier 2019
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=10
+      2020-01-01:
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, CGI art. 144-I-D, BO n° 6838 bis
+            du 14 décembre 2019, p. 2411 — taux normal ramené à 0,50 % et taux
+            majoré de 0,60 % en cas de résultat courant négatif sur deux exercices
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=17
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, art. IV-18, BO n° 6838 bis du
+            14 décembre 2019, p. 2420 — applicable aux déclarations souscrites à
+            compter du 1er janvier 2020 (date retenue pour l'exercice annuel)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=26
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D (effet
@@ -31,16 +69,35 @@ taux_normal:
             p. 2158
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
   values:
+    2007-01-01:
+      value: 0.005
+    2019-01-01:
+      value: 0.0075
+    2020-01-01:
+      value: 0.005
     2023-01-01:
       value: 0.0025
 
 taux_produits_reduits:
   description: >-
     Taux applicable aux ventes de produits pétroliers, gaz, beurre, huile,
-    sucre, farine, eau, électricité et médicaments
+    sucre, farine, eau, électricité et médicaments (médicaments ajoutés en 2019)
   unit: /1
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — taux réduit de 0,25 % pour les
+            produits listés (hors médicaments)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2019-01-01:
+        - title: >-
+            Loi de finances n° 80-18 pour 2019 (Dahir n° 1-18-104 du 20 décembre
+            2018), CGI art. 144-I-D, BO n° 6736 bis du 21 décembre 2018,
+            p. 1975 — taux réduit de 0,25 % maintenu, liste étendue aux
+            médicaments
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=17
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D (effet
@@ -49,6 +106,10 @@ taux_produits_reduits:
             p. 2158
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
   values:
+    2007-01-01:
+      value: 0.0025
+    2019-01-01:
+      value: 0.0025
     2023-01-01:
       value: 0.0015
 
@@ -59,11 +120,64 @@ minimum_societe:
   unit: currency-MAD
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — minimum de 1 500 DH pour les
+            sociétés même en l'absence de chiffre d'affaires
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
       2014-01-01:
         - title: >-
             Loi de finances n° 110-13 pour 2014, CGI art. 144-I-D, BO n° 6217 bis
             du 31 décembre 2013 — minimum de 3 000 DH pour les sociétés, p. 2903
           href: https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_Fr.pdf#page=11
   values:
+    2007-01-01:
+      value: 1500.0
     2014-01-01:
       value: 3000.0
+
+taux_majore:
+  description: >-
+    Taux normal majoré de la cotisation minimale lorsque le résultat courant
+    hors amortissement est déclaré négatif au titre de deux exercices
+    consécutifs au-delà de la période d'exonération (exercices 2020–2022)
+  unit: /1
+  metadata:
+    reference:
+      2020-01-01:
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, CGI art. 144-I-D, BO n° 6838 bis
+            du 14 décembre 2019, p. 2411 — taux porté à 0,60 % en cas de
+            résultat courant hors amortissement négatif sur deux exercices
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=17
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, art. IV-18, BO n° 6838 bis du
+            14 décembre 2019, p. 2420 — applicable aux déclarations souscrites à
+            compter du 1er janvier 2020 (date retenue pour l'exercice annuel)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=26
+  values:
+    2020-01-01:
+      value: 0.006
+
+taux_reduit_resultat_positif:
+  description: >-
+    Taux normal réduit de la cotisation minimale lorsque le résultat courant
+    hors amortissement est déclaré positif (exercice 2022)
+  unit: /1
+  metadata:
+    reference:
+      2022-01-01:
+        - title: >-
+            Loi de finances n° 76-21 pour 2022, art. 6-I et 144-I-D, BO n° 7049
+            bis du 20 décembre 2021, p. 2620 — taux ramené à 0,40 % lorsque le
+            résultat courant hors amortissement est déclaré positif
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf#page=16
+        - title: >-
+            Loi de finances n° 76-21 pour 2022, art. V-4, BO n° 7049 bis du
+            20 décembre 2021, p. 2629 — applicable aux exercices ouverts à
+            compter du 1er janvier 2022
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf#page=25
+  values:
+    2022-01-01:
+      value: 0.004
