@@ -195,6 +195,18 @@ DEBUT_CODE_TRAVAIL = (2004, 7)
 (``code_travail.smig`` and ``code_travail.smag``): the code entered into force
 in June 2004 (article 589) and July 2004 is the first full month."""
 
+DEBUT_PREAVIS = (2005, 1)
+"""First month of the notice-period schedule
+(``code_travail.preavis.cadre_moins_1_an``): décret n° 2-04-469 of
+29 December 2004 has no entry-into-force article; 1 January 2005 is a
+modelling choice aligned on décret n° 2-04-570."""
+
+DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES = 2005
+"""First year of the annual overtime cap
+(``code_travail.heures_supplementaires.plafond_annuel``): décret n° 2-04-570 of
+29 December 2004 has no entry-into-force article; 1 January 2005 is a
+modelling choice. The cap is not enforced before that year."""
+
 # --- TVA -------------------------------------------------------------------
 
 DEBUT_TAUX_TRANSITOIRES_TVA = 2024
@@ -235,3 +247,22 @@ DEBUT_PATENTE = 1976
 the 1976 finance law, in force on 1 January 1976),
 encoded in ``taxes_locales.patente.taux.tableau_a_hors_classe``. The droit
 minimum and non-recouvrement parameters keep their 1964 consolidation dates."""
+
+# --- Retraites --------------------------------------------------------------
+
+DEBUT_REVALORISATION_CNSS_2002 = (2001, 7)
+"""First month of the CNSS 2002 +100 DH supplement
+(``prestations_sociales.retraites.cnss.revalorisation_2002``, Décret
+n° 2-01-2847 art. 4, effect 1 July 2001)."""
+
+DEBUT_REVALORISATION_CNSS_2020 = 2020
+"""First year of the CNSS 2020 +5 % / 100 DH revalorisation
+(``prestations_sociales.retraites.cnss.revalorisation_2020``, Décret
+n° 2-22-910 art. 1er, effect 1 January 2020)."""
+
+DEBUT_TAUX_REVALORISATION_RCAR = 2022
+"""First full year for which the RCAR annual revalorisation rate is computed
+(``prestations_sociales.retraites.rcar.revalorisation`` starts 2021-08-19;
+application to the partial year 2021 is a ``point à vérifier``). A modelling
+choice: the parameter exists from 2021-08-19, so this constant is not bound
+to it."""

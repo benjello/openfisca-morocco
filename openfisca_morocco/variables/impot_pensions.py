@@ -146,9 +146,20 @@ class cotisations_pensions(Variable):
     )
     reference = "https://www.tax.gov.ma"  # CGI, article 59-III et IV
 
-    # Entrée : cotisations de prévoyance sociale et part salariale des primes
-    # d'assurance-groupe. Les cotisations AMO des retraités ne sont pas
-    # paramétrées dans le package ; l'appelant les fournit.
+    # Cotisation AMO des pensionnés (CNSS et RCAR, déductible, article 59-III),
+    # calculée par le modèle. Les autres cotisations de prévoyance sociale et la
+    # part salariale des primes d'assurance-groupe restent à la charge de
+    # l'appelant, qui peut aussi fournir la variable en entrée. Les pensions de
+    # la CMR ne sont pas modélisées.
+    def formula(person, period, parameters):
+        return sum_(
+            [
+                person("cotisation_amo_pensions", month)
+                for month in period.get_subperiods(MONTH)
+            ],
+            axis=0,
+            dtype=float64,
+        )
 
 
 class pension_brute_annuelle(Variable):
@@ -321,13 +332,19 @@ class pension_nette_annuelle(Variable):
     entity = Person
     definition_period = YEAR
     unit = "currency-MAD"
-    label = "Pension nette annuelle après retenue à la source"
+    label = (
+        "Pension nette annuelle après retenue à la source IR "
+        "(hors cotisations sociales, dont l'AMO)"
+    )
     reference = "https://www.tax.gov.ma"  # CGI, articles 60-I, 73-I et 156
 
     def formula(person, period, parameters):
         # La retenue est calculée sur la pension seule, comme le fait le
         # débirentier ; avec d'autres revenus, l'impôt définitif est
         # `impot_sur_le_revenu` et la régularisation annuelle peut différer.
+        # La cotisation AMO déduite (`cotisations_pensions`, art. 59-III) réduit
+        # la base imposable mais n'est pas retranchée ici : cette variable
+        # mesure le net après IR seulement.
         return person("pension_brute_annuelle", period) - person(
             "retenue_pension_annuelle", period
         )

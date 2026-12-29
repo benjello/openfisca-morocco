@@ -42,6 +42,28 @@ jours_mensuels:
   values:
     2004-06-07:
       value: 26
+heures_mensuelles:
+  description: >-
+    Heures mensuelles de référence dans les activités agricoles
+    (2 496 h/an ÷ 12 = 208 h/mois)
+  unit: hour
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail (Loi n° 65-99), article 184 (durée normale du
+            travail : 2 496 heures par an en agriculture), BO n° 5167 du
+            8 décembre 2003, p. 4027
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=61
+        - title: >-
+            Code du travail (Loi n° 65-99), article 238 (208 heures = un mois
+            de travail dans les activités agricoles), BO n° 5167 du
+            8 décembre 2003, p. 4041 (date 2004-07-01 retenue par choix de
+            modélisation comme premier mois complet)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=75
+  values:
+    2004-07-01:
+      value: 208
 
 smag_journalier:
   description: SMAG journalier en espèces dans les activités agricoles (hors avantages en nature)

@@ -609,3 +609,198 @@ def test_full_system_interoperability():
     # Children have 0 income and 0 tax
     assert float(ir[2]) == 0.0
     assert float(ir[3]) == 0.0
+
+
+# --- 8. Seasonal averages, mixed vectors and historical boundaries ---
+
+
+def test_seasonal_average_invalid_and_negative_inputs():
+    """Negative averages fail safe; non-numeric averages raise a parsing error."""
+    sim = SimulationBuilder().build_from_dict(
+        TBS,
+        {
+            "persons": {
+                "negative_6": {
+                    "salaire_brut": {"2008-07": 10000.0},
+                    "travailleur_saisonnier_af": {"2008-07": True},
+                    "salaire_moyen_saisonnier_6_mois_af": {"2008-07": -50.0},
+                },
+                "negative_12": {
+                    "salaire_brut": {"2002-04": 10000.0},
+                    "travailleur_saisonnier_af": {"2002-04": True},
+                    "salaire_moyen_saisonnier_12_mois_af": {"2002-04": "-50"},
+                },
+                "string_positive": {
+                    "salaire_brut": {"2002-04": 0.0},
+                    "travailleur_saisonnier_af": {"2002-04": True},
+                    "salaire_moyen_saisonnier_12_mois_af": {"2002-04": "500"},
+                },
+            },
+            "households": {
+                "h_neg6": {"adults": ["negative_6"]},
+                "h_neg12": {"adults": ["negative_12"]},
+                "h_str": {"adults": ["string_positive"]},
+            },
+        },
+    )
+    assert bool(sim.calculate("remplit_condition_salaire_af", "2008-07")[0]) is False
+    assert bool(sim.calculate("remplit_condition_salaire_af", "2002-04")[0]) is False
+    assert bool(sim.calculate("remplit_condition_salaire_af", "2002-04")[1]) is False
+    assert bool(sim.calculate("remplit_condition_salaire_af", "2002-04")[2]) is True
+
+    with pytest.raises(SituationParsingError):
+        SimulationBuilder().build_from_dict(
+            TBS,
+            {
+                "persons": {
+                    "bad": {
+                        "salaire_moyen_saisonnier_6_mois_af": {
+                            "2008-07": "not_a_number"
+                        }
+                    }
+                },
+                "households": {"h": {"adults": ["bad"]}},
+            },
+        )
+
+
+def test_mixed_500_household_vector_residence_seasonal_and_disability():
+    """Vectorized mixed flags on 500 households: residence, seasonal and disability."""
+    n_households = 500
+    persons_def = {}
+    households_def = {}
+    expected = []
+
+    # Each template contains an adult and one child; flags combine independently.
+    templates = [
+        # (adult_reside, child_reside, seasonal_avg_ok, child_charge, handicape,
+        #  sans_revenu, pere_insuffisant, fille_soeur, expected_allowance)
+        (True, True, True, True, False, False, True, False, 300.0),
+        (False, True, True, True, False, False, True, False, 0.0),
+        (True, False, True, True, False, False, True, False, 0.0),
+        (True, True, False, True, False, False, True, False, 0.0),
+        (True, True, True, False, False, False, True, False, 0.0),
+        (True, True, True, False, True, True, True, False, 300.0),
+        (True, True, True, False, True, True, False, False, 0.0),
+        (True, True, False, True, True, True, True, False, 0.0),
+        (True, True, True, False, False, False, True, True, 300.0),
+    ]
+    for i in range(n_households):
+        (
+            adult_reside,
+            child_reside,
+            seasonal_avg_ok,
+            charge,
+            handicape,
+            sans_revenu,
+            pere_insuffisant,
+            fille_soeur,
+            expected_amount,
+        ) = templates[i % len(templates)]
+        adult_id = f"adult_vec_{i}"
+        child_id = f"child_vec_{i}"
+        persons_def[adult_id] = {
+            "salaire_brut": {"2025-01": 3000.0},
+            "reside_au_maroc": {"2025-01": adult_reside},
+            "travailleur_saisonnier_af": {"2025-01": True},
+            "salaire_moyen_saisonnier_6_mois_af": {
+                "2025-01": 3000.0 if seasonal_avg_ok else 0.0
+            },
+        }
+        # Child born 2015 => 10 years old in 2025-01 (under-12 branch charge applies)
+        # unless handicap branch is used; the girl/sister branch applies if under 21.
+        persons_def[child_id] = {
+            "birth": {"ETERNITY": "2015-01-01"},
+            "reside_au_maroc": {"2025-01": child_reside},
+            "enfant_charge_exclusive_effective_cnss": {"2025-01": charge},
+            "enfant_handicape_cnss": {"2025-01": handicape},
+            "enfant_handicape_sans_revenu_cnss": {"2025-01": sans_revenu},
+            "pere_ressources_insuffisantes_handicape_cnss": {
+                "2025-01": pere_insuffisant
+            },
+            "enfant_fille_ou_soeur_cnss": {"2025-01": fille_soeur},
+        }
+        households_def[f"hh_vec_{i}"] = {
+            "adults": [adult_id],
+            "children": [child_id],
+        }
+        expected.append(expected_amount)
+
+    sim = SimulationBuilder().build_from_entities(
+        TBS, {"persons": persons_def, "households": households_def}
+    )
+    actual = sim.calculate("allocations_familiales", "2025-01")
+    assert np.allclose(actual, expected)
+
+
+def test_temporal_boundaries_1994_1996_2002_2008_vectorized():
+    """Disability and seasonal branch boundaries evaluated in vectorized runs."""
+    disabled_periods = ["1994-04", "1994-05", "1996-01"]
+    disabled_sim = SimulationBuilder().build_from_dict(
+        TBS,
+        {
+            "persons": {
+                "adult_d": {
+                    "salaire_brut": {
+                        "1994-04": 3000.0,
+                        "1994-05": 3000.0,
+                        "1996-01": 3000.0,
+                    }
+                },
+                "disabled": {
+                    "birth": {"ETERNITY": "1969-01-01"},
+                    "enfant_handicape_cnss": {p: True for p in disabled_periods},
+                    "enfant_handicape_sans_revenu_cnss": {
+                        p: True for p in disabled_periods
+                    },
+                    "pere_ressources_insuffisantes_handicape_cnss": {
+                        p: True for p in disabled_periods
+                    },
+                },
+            },
+            "households": {
+                "h_disabled": {"adults": ["adult_d"], "children": ["disabled"]}
+            },
+        },
+    )
+    # 1994-04 uses the pre-loi 07-92 under-21 branch; 1994-05 adds art. 21.
+    assert int(disabled_sim.calculate("nombre_enfants", "1994-04")[0]) == 0
+    assert int(disabled_sim.calculate("nombre_enfants", "1994-05")[0]) == 1
+    assert int(disabled_sim.calculate("nombre_enfants", "1996-01")[0]) == 1
+
+    seasonal_periods = ["2002-03", "2002-04", "2008-06", "2008-07"]
+    seasonal_sim = SimulationBuilder().build_from_dict(
+        TBS,
+        {
+            "persons": {
+                "adult_s": {
+                    "salaire_brut": {p: 0.0 for p in seasonal_periods},
+                    "travailleur_saisonnier_af": {p: True for p in seasonal_periods},
+                    "salaire_moyen_saisonnier_12_mois_af": {
+                        p: 500.0 for p in seasonal_periods
+                    },
+                    "salaire_moyen_saisonnier_6_mois_af": {
+                        p: 0.0 for p in seasonal_periods
+                    },
+                }
+            },
+            "households": {"h_seasonal": {"adults": ["adult_s"]}},
+        },
+    )
+    # Seasonal: 2002-03 old regime; 2002-04 1/12 average; 2008-07 switch to 1/6.
+    assert (
+        bool(seasonal_sim.calculate("remplit_condition_salaire_af", "2002-03")[0])
+        is False
+    )
+    assert (
+        bool(seasonal_sim.calculate("remplit_condition_salaire_af", "2002-04")[0])
+        is True
+    )
+    assert (
+        bool(seasonal_sim.calculate("remplit_condition_salaire_af", "2008-06")[0])
+        is True
+    )
+    assert (
+        bool(seasonal_sim.calculate("remplit_condition_salaire_af", "2008-07")[0])
+        is False
+    )

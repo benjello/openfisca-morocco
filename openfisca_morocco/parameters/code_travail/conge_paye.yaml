@@ -1,4 +1,4 @@
-# Congé annuel payé - Code du travail, articles 231 à 252 (Loi n° 65-99).
+# Congé annuel payé - Code du travail, articles 231 à 255 (Loi n° 65-99).
 #
 # Article 231 : après six mois de service continu, un jour et demi de travail
 # effectif par mois de service (deux jours pour les salariés de moins de dix-
@@ -7,18 +7,23 @@
 # 238 : un mois de travail correspond à vingt-six jours de travail effectif.
 # Article 249 : l'indemnité de congé est équivalente à la rémunération que le
 # salarié aurait perçue s'il était en service ; l'article 250 y inclut le
-# salaire et ses accessoires, matériels ou en nature.
+# salaire et ses accessoires, matériels ou en nature. Articles 251 et 252 :
+# compensation des congés non pris à la fin du contrat (1,5 ou 2 jours par mois
+# de travail effectif après au moins un mois ; la fraction du mois d'embauche
+# compte comme un mois entier).
 #
 # Entrée en vigueur statutaire le 8 juin 2004 (article 589, BO n° 5167 du
 # 8 décembre 2003, p. 4135) ; la date 2004-07-01 est un choix de modélisation
 # correspondant au premier mois complet (voir `debuts_modelisation.py`).
-description: Congé annuel payé - acquisition et indemnité
+description: Congé annuel payé - acquisition, indemnité et solde de fin de contrat
 documentation: |-
-  Droits acquis de l'article 231 (1,5 jour par mois, 2 jours pour un mineur,
-  après 6 mois de service), majoration de l'article 232 (1,5 jour par période
-  de 5 ans, plafond de 30 jours) et base de l'indemnité des articles 238 à 250
-  (26 jours ouvrables par mois). L'indemnité est au moins égale à la
-  rémunération qu'aurait perçue le salarié en service.
+  Droits acquis des articles 231 (1,5 jour par mois, 2 jours pour un mineur,
+  après 6 mois de service et 1,5 jour par période de 5 ans, plafond de 30
+  jours), 238 à 250 (26 jours ouvrables par mois ; indemnité égale à la
+  rémunération que le salarié aurait perçue, accessoires matériels ou en
+  nature inclus) et 251-252 (compensation du solde non pris à la fin du
+  contrat, 1,5 ou 2 jours par mois de travail effectif après au moins un mois,
+  toute fraction du mois d'embauche comptant pour un mois entier).
 mois_ouverture_droit:
   description: Service continu minimal ouvrant droit au congé annuel
   unit: month
@@ -85,3 +90,34 @@ plafond_jours:
   values:
     2004-07-01:
       value: 30
+jours_mensuels:
+  description: >-
+    Jours ouvrables correspondant à un mois de travail effectif (26 jours,
+    article 238)
+  unit: day
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail, article 238 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4041 (26 jours ouvrables = un mois de travail
+            effectif)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=75
+  values:
+    2004-07-01:
+      value: 26
+mois_minimum_compensation:
+  description: >-
+    Durée minimale de travail effectif ouvrant droit à la compensation des
+    congés non pris à la fin du contrat (article 252)
+  unit: month
+  metadata:
+    reference:
+      2004-07-01:
+        - title: >-
+            Code du travail, article 252 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4045 (au moins un mois de travail effectif)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=79
+  values:
+    2004-07-01:
+      value: 1

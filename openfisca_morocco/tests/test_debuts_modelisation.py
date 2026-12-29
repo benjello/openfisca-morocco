@@ -115,6 +115,11 @@ LIES_A_UN_PARAMETRE = [
     ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
+    ("DEBUT_PREAVIS", "code_travail.preavis.cadre_moins_1_an"),
+    (
+        "DEBUT_PLAFOND_HEURES_SUPPLEMENTAIRES",
+        "code_travail.heures_supplementaires.plafond_annuel",
+    ),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
     (
         "DEBUT_TAXE_URBAINE",
@@ -140,6 +145,14 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_PATENTE",
         "taxes_locales.patente.taux.tableau_a_hors_classe",
     ),
+    (
+        "DEBUT_REVALORISATION_CNSS_2002",
+        "prestations_sociales.retraites.cnss.revalorisation_2002",
+    ),
+    (
+        "DEBUT_REVALORISATION_CNSS_2020",
+        "prestations_sociales.retraites.cnss.revalorisation_2020",
+    ),
 ]
 
 # Modelling decisions: no parameter starts at that date. The completeness
@@ -153,6 +166,7 @@ SANS_PARAMETRE = {
     "DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS",
     "DEBUT_EXONERATIONS_LF_68_17",
     "DEBUT_EXONERATIONS_ARTICLE_129_NON_DATEES",
+    "DEBUT_TAUX_REVALORISATION_RCAR",
 }
 
 # A period start compared with a number is a start guard that bypasses

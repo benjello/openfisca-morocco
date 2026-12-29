@@ -165,8 +165,14 @@ class reside_au_maroc(Variable):
     entity = Person
     definition_period = MONTH
     default_value = True
-    label = "Résidence au Maroc (condition de l'IJMat, article 37)"
-    reference = BO_DAHIR_1972
+    label = (
+        "Résidence au Maroc (condition de l'IJMat, article 37, et des "
+        "allocations familiales, article 40 ; vrai par défaut)"
+    )
+    reference = (
+        BO_DAHIR_1972,
+        "https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5",
+    )
 
 
 class jours_conge_maternite(Variable):
