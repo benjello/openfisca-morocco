@@ -26,7 +26,7 @@ fondé sur les sources primaires officielles (*Bulletin officiel* et CGI).
 | **Allocations familiales & ASD** | Allocations familiales CNSS (plafond 6 enfants, seuil 60 % SMIG/SMAG, dispensé pour retraités CNSS et bénéficiaires IPE) ; Aide sociale directe (mensuelle, rentrée scolaire, enfants placés, prime exceptionnelle) | 1963 (barème) / 1979 (calculs) / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
 | **Chômage & retraites** | Indemnité pour perte d'emploi (IPE) ; pensions CNSS (dont loi 02-24) et RCAR régime général | 1972 / 2014 | [IPE](docs/legislation/indemnite-perte-emploi.md) · [Retraite](docs/legislation/retraite.md) |
 | **Taxes locales** | Taxe d'habitation (taxe urbaine avant 2008), TSC (taxe d'édilité avant 2008), taxe professionnelle (impôt des patentes avant 2008), TNB, taxe de séjour, taxe sur les débits de boissons | 1976 / 2021 | [Taxes locales](docs/legislation/taxes-locales.md) |
-| **Enregistrement, timbre & accises** | Droits d'enregistrement, conservation foncière, timbre, taxe sur les assurances, TIC et compensation | 2021 / 2026 | [Enregistrement](docs/legislation/enregistrement.md) · [Autres droits](docs/legislation/autres-droits.md) · [Accises](docs/legislation/accises.md) |
+| **Enregistrement, timbre & accises** | Droits d'enregistrement, conservation foncière, timbre, taxe sur les assurances, TIC et compensation | 2007 / 2026 | [Enregistrement](docs/legislation/enregistrement.md) · [Autres droits](docs/legislation/autres-droits.md) · [Accises](docs/legislation/accises.md) |
 | **Code du travail** | SMIG/SMAG, heures supplémentaires, congé payé, prime d'ancienneté, indemnité de licenciement | 2004 | [Code du travail](docs/legislation/code-travail.md) |
 
 Entités : `Person`, `Household`, `Company`. Consulter la
