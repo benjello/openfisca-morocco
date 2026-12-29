@@ -260,3 +260,94 @@
         retenue_fonciere: 11500
         ir_brut: 35460
         impot_sur_le_revenu: 23960
+
+# --- Repères historiques 2007-2025 -----------------------------------------
+
+- name: 2007 — dividendes 10 %, intérêts 30 % et plus-values cotées 10 %
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        dividendes_bruts: 100000
+        interets_bruts: 100000
+        plus_values_actions_cotees: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_dividendes: 10000
+        impot_interets: 30000
+        impot_plus_values: 10000
+        impot_capitaux_mobiliers: 50000
+
+- name: 2007 — abattement foncier de 40 %
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_foncier_net: 60000
+
+- name: 2012 — dividendes encore à 10 %
+  period: 2012
+  input:
+    persons:
+      contribuable:
+        dividendes_bruts: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_dividendes: 10000
+
+- name: 2013 — dividendes portés à 15 %
+  period: 2013
+  input:
+    persons:
+      contribuable:
+        dividendes_bruts: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_dividendes: 15000
+
+- name: 2019 — revenu foncier net après abattement de 40 %
+  period: 2019
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_foncier_net: 30000
+
+- name: 2025 — dividendes à 12,5 %
+  period: 2025
+  input:
+    persons:
+      contribuable:
+        dividendes_bruts: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_dividendes: 12500

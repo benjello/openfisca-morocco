@@ -143,3 +143,187 @@
     households:
       menage:
         impot_sur_le_revenu_menage: 25000
+
+# --- Repères historiques 2007-2023 -----------------------------------------
+
+- name: 2007 — plus-value immobilière à 20 %, frais d'acquisition forfaitaires de 15 %
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 200000
+        prix_acquisition_immobilier: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 85000
+        impot_plus_value_immobiliere: 17000
+
+- name: 2007 — cessions à 60 000 DH exonérées, 60 001 DH imposées
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 60000
+        prix_acquisition_immobilier: 40000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 0
+        impot_plus_value_immobiliere: 0
+
+- name: 2007 — cession à 60 001 DH imposée
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 60001
+        prix_acquisition_immobilier: 40000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 14001
+        impot_plus_value_immobiliere: 2800.2
+
+- name: 2007 — habitation principale détenue huit ans, exonérée
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 1000000
+        prix_acquisition_immobilier: 400000
+        habitation_principale_cedee: true
+        annees_detention_habitation: 8
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 0
+        impot_plus_value_immobiliere: 0
+
+- name: 2007 — habitation principale détenue sept ans, imposée
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 1000000
+        prix_acquisition_immobilier: 400000
+        habitation_principale_cedee: true
+        annees_detention_habitation: 7
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 540000
+        impot_plus_value_immobiliere: 108000
+
+- name: 2012 — seuil annuel de 60 000 DH encore applicable
+  period: 2012
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 100000
+        prix_acquisition_immobilier: 50000
+        total_cessions_immobilieres_annee: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 42500
+        impot_plus_value_immobiliere: 8500
+
+- name: 2013 — seuil annuel porté à 140 000 DH
+  period: 2013
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 100000
+        prix_acquisition_immobilier: 50000
+        total_cessions_immobilieres_annee: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 0
+        impot_plus_value_immobiliere: 0
+
+- name: 2023 — habitation principale détenue cinq ans, exonérée
+  period: 2023
+  input:
+    persons:
+      contribuable:
+        prix_cession_immobilier: 1000000
+        prix_acquisition_immobilier: 400000
+        habitation_principale_cedee: true
+        annees_detention_habitation: 5
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        plus_value_immobiliere_imposable: 0
+        impot_plus_value_immobiliere: 0
+
+- name: 2008 — capitaux étrangers, 30 % sur les revenus et 20 % sur les profits
+  period: 2008
+  input:
+    persons:
+      contribuable:
+        revenus_capitaux_etrangers_bruts: 100000
+        profits_capitaux_etrangers: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_global_imposable: 0
+        impot_capitaux_etrangers: 50000
+
+- name: 2011 — capitaux étrangers, revenus à 15 % et profits à 20 %
+  period: 2011
+  input:
+    persons:
+      contribuable:
+        revenus_capitaux_etrangers_bruts: 100000
+        profits_capitaux_etrangers: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_capitaux_etrangers: 35000
+
+- name: 2008 — revenu étranger inclus dans le revenu global imposable
+  period: 2008
+  input:
+    persons:
+      contribuable:
+        revenus_etrangers_bruts: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_global_imposable: 50000
+        impot_sur_le_revenu: 6400

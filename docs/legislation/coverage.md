@@ -17,8 +17,11 @@ schedule (art. 73-I), and the **monthly payroll withholding** (*retenue à la
 source*) from **January 2007**.
 Professional income under the
 net-réel regime is modelled from 2007, the simplified/CPU/auto-entrepreneur
-regimes from 2022, and rental, capital, property and foreign income from 2026
-(see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
+regimes from 2022, the rental net abatement and liberatory capital rates from
+2007, and property gains, article 28 deductions, foreign income and foreign
+capital income from 2007–2008 as verified against the finance laws; the
+historical rules are dated in the parameter tree and the remaining gaps are
+listed in [`impot-revenu-categories.md`](impot-revenu-categories.md).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
 charges patronales (CNSS from 2002-04-01, AMO from 2006-01-01; the CNSS
@@ -59,7 +62,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 1961-04-01 (CNSS family-allowance contribution-rate parameter only), 1963-11-29 (CNSS family-allowance amounts and fixed 80 DH wage condition, Décret n° 2-63-426, dated from publication; 24 DH from 1966-01-01), 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (CNSS family-allowance calculations and six-child cap), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions and AMO contribution on CNSS and RCAR pensions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, IS/CM, registration duties, CGI 2007), 2008-01-01 (loi 47-06 local taxes), 2016-07-21 (land-conservation fees, Décret n° 2-16-375), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (gratuitous transmissions) |
+| First modelled period | 1961-04-01 (CNSS family-allowance contribution-rate parameter only), 1963-11-29 (CNSS family-allowance amounts and fixed 80 DH wage condition, Décret n° 2-63-426, dated from publication; 24 DH from 1966-01-01), 1976-01-01 (patente rates; droit minimum parameters dated 1964), 1979-01-01 (CNSS family-allowance calculations and six-child cap), 1990-01-01 (taxe urbaine, taxe d'édilité, taxe sur les débits de boissons; taxe de séjour from 1991), 1992-01-01 (pre-2008 TUB), 2002-04-01 (CNSS employee and employer contributions), 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2006-01-01 (AMO employee and employer contributions and AMO contribution on CNSS and RCAR pensions), 2007-01-01 (IR with computed or supplied contributions, monthly IR withholding, pension IR, rental net income, capital income, property gains, article 28 deductions, IS/CM, registration duties, CGI 2007), 2008-01-01 (foreign income and foreign capital income; loi 47-06 local taxes), 2010-01-01 (non-listed securities gains), 2016-07-21 (land-conservation fees, Décret n° 2-16-375), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2025-01-01 (rental withholding and 20 % rental option), 2026-01-01 (gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -74,12 +77,12 @@ salaire_brut_global − elements_exoneres            (art. 56, 57)
     − frais_professionnels                          (art. 59)
     = salaire_net_imposable
     + revenu_professionnel_net                      (arts. 30–39)
-    + revenus_fonciers_bruts × (1 − 40 %)           (art. 64-II)
-    + revenu_etranger_imposable (gross, 2026+)       (art. 25)
+    + revenus_fonciers_bruts × (1 − 40 %)           (art. 64-II, 2007+)
+    + revenu_etranger_imposable (gross, 2008+)       (art. 25)
     = revenu_global_imposable
     → ir_brut via the progressive scale             (art. 73-I and 247-XXXXVII)
     − deduction_charges_famille                     (art. 74)
-    − retenue_fonciere (capped at the tax due)      (arts. 73-II, 160 bis)
+    − retenue_fonciere (capped at the tax due, 2025+) (arts. 73-II, 160 bis)
     = impot_sur_le_revenu  (floored at 0)
 ```
 
@@ -143,6 +146,12 @@ tax, because every base is prorated linearly; with variable pay they do not.
 | 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
 | 73-I–74 | Monthly withholding | `ir_prelevement_source_mensuel` | — | 2007-01-01 |
 | 56–74 | Monthly net pay | `salaire_net_a_payer` | — | 2007-01-01 |
+| 25 | Global income; foreign income at gross | `revenu_global_imposable`, `revenu_etranger_imposable` | — | 2008-01-01 (foreign) |
+| 28 | Article 28 deductions (donations, housing interest, retirement premiums) | `deductions_revenu_global` | `impot_revenu.deductions_globales` | 2007-01-01 |
+| 61-II, 63, 65 | Property gains (profit, forfait, exemptions, 20 % rate) | `plus_value_immobiliere_imposable`, `impot_plus_value_immobiliere` | `impot_revenu.patrimoine` | 2007-01-01 |
+| 64-II, 64-IV | Rental net income and 20 % liberatory option | `revenu_foncier_net`, `impot_foncier_liberatoire` | `impot_revenu.revenus_categories.revenus_fonciers`, `impot_revenu.deductions_globales` | 2007-01-01 (option 2025-01-01) |
+| 66, 69, 73-II | Capital income and net gains (liberatory rates) | `impot_capitaux_mobiliers`, `impot_capitaux_etrangers` | `impot_revenu.revenus_categories.capitaux_mobiliers`, `impot_revenu.patrimoine` | 2007-01-01 (non-listed 2010; foreign capital 2008) |
+| 160 bis | Rental withholding (10 %/15 %, 40,000 DH dispensation) | `retenue_fonciere` | `impot_revenu.revenus_categories.revenus_fonciers` | 2025-01-01 |
 
 The figures, for reference:
 
@@ -672,7 +681,7 @@ names the article it comes from.
 | Indirect local taxes (taxe sur les débits de boissons, taxe de séjour) | Loi n° 47-06 arts. 64–76, BO n° 5584 du 6 décembre 2007, p. 1273-1274; loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1194–1197 (riads from 2021); pre-2008 loi n° 30-89 arts. 49–54 and 119–125, BO n° 4023 du 6 décembre 1989, pp. 369–370 and 374 (entry into force art. 211, pp. 378–379). The communal rate/tariff is a caller input clamped to the legal bounds; the 2007 taxe de séjour nightly-price cap uses `prix_nuitee_par_personne` |
 | Monthly IR withholding | CGI arts. 73-I and 247-XXXXVII (annual barème divided by twelve) and art. 74, with the LF 2010, LF 2025 and LF 60-26 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–358 (BO n° 5167 (8 décembre 2003)); SMIG/SMAG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
-| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward); the salary scale, professional-expense forfait and family deduction carry the LF n° 60-26 (BO n° 7568 bis) update from 2027 |
+| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition, with dated historical leaves from Lois de finances 43-06 (BO n° 5487 bis), 38-07 (BO n° 5591 bis), 48-09 (BO n° 5800 bis), 43-10 (BO n° 5904 bis), 22-12 (BO n° 6048), 115-12 (BO n° 6113 bis), 100-14 (BO n° 6320 bis), 80-18 (BO n° 6736 bis), 50-22 (BO n° 7154 bis) and 60-24 (BO n° 7362): rental net abatement, capital rates and property gains from 2007, article 28 deductions from 2007, foreign income and foreign capital income from 2008, rental withholding and the 20 % option from 2025; professional net-réel income whenever the barème exists (2007 onward), the salary scale, professional-expense forfait and family deduction carry the LF n° 60-26 (BO n° 7568 bis) update from 2027 |
 | IS and cotisation minimale | CGI 2026 arts. 9, 16, 19 and 144 read with Lois de finances 43-06 (BO n° 5487 bis), 38-07 (BO n° 5591 bis), 43-10 (BO n° 5904 bis), 115-12 (BO n° 6113 bis), 110-13 (BO n° 6217 bis), 70-15 (BO n° 6423 bis), 68-17 (BO n° 6633 bis), 80-18 (BO n° 6736 bis), 70-19 (BO n° 6838 bis), 76-21 (BO n° 7049 bis), 50-22 (BO n° 7154 bis), 55-23 (BO n° 7259 bis) and 50-25 (BO n° 7465 bis): 2007–2022 IS schedules and CM rates/minimums, 2023–2026 convergence (20 % / 35 % at 100,000,000 DH / 40 % financial), art. 16 8 % forfait with CM exclusion, 36/60-month CM start-up exemption, temporary-cessation minimum waiver, split 35 % exclusions, five-year microfinance clock and credit-imputation residuals (CM 0.25 % / 0.15 %); see [`impot-societes.md`](impot-societes.md) |
 | Aide sociale directe (ASD) | Loi n° 58-23 (BO n° 7253), Décrets n° 2-23-1067 / 2-23-1068, 2-24-706 (BO n° 7321), 2-25-1064 (BO n° 7468), Loi n° 41-26 (BO n° 7523) and Décret n° 2-26-434 (BO n° 7530), with the ANSS published schedules; parameter references carry the BO number and date |
 | Stamp duties and insurance contract tax | CGI 2026 arts. 249–253 and 283–284, read in the 2026 consolidated edition (BO n° 7465 bis); parameter references point to the CGI edition and the DGI pages |
@@ -680,23 +689,33 @@ names the article it comes from.
 
 The corpus is the source of truth for this package: figures are taken from
 the consolidated legal corpus, not from memory or from unversioned web pages. Where a
-controlling text has not been captured (for example IR before 2007, or the
-pre-2025 amendments to other IR categories), the limitation is stated below
-rather than guessed.
+controlling text has not been captured (for example IR before 2007, pre-2019
+rental withholding rates or the pre-2010 non-listed securities gains rate),
+the limitation is stated below rather than guessed.
 
 ## Limitations
 
 Stated plainly, because they determine what you may conclude from a simulation:
 
-- **Partial IR categories (IR).** The model covers the professional regimes,
-  art. 28 deductions, property gains and foreign income from 2026, but the
+- **Partial IR categories (IR).** The model covers the professional regimes
+  (net réel from 2007; simplified/CPU/auto-entrepreneur from 2022), article 28
+  deductions from 2007, rental net income and liberatory capital rates from
+  2007, property gains from 2007, and foreign income and foreign capital income
+  from 2008, with the dated transitions preserved in the parameter tree. The
   per-client 80,000 DH withholding, the regime option procedures, treaty relief
-  and foreign tax credits are not modelled, so this is still not a complete IR.
-  LF n° 60-26 provisions other than the salary scale, professional expenses
-  and family deduction are also not modelled, including the transitional
-  withholding rates of art. 247-XXXXVIII, the 50 % allowance of art.
-  247-XXXXIX and the pension amendments. Tracked in #256 (historical depth) and
-  #257 (salary/withholding completeness).
+  and foreign tax credits are not modelled, so this is still not a complete
+  IR. Several historical items remain unverified or deferred: the 2008
+  entry-into-force article (the 2008-01-01 date is a modelling choice),
+  pre-2019 rental withholding rates and the 30,000 DH gross-rent exemption,
+  the pre-2010 non-listed securities gains rate, the 2023–2024 dividend
+  transitional schedule, the 2014 and 2019 auto-entrepreneur effective dates
+  and the 2021 CPU coefficient table (`point à vérifier`), and pre-2007 IGR
+  (out of scope). The 2024 one-off regularisation is out of scope. LF n° 60-26
+  provisions other than the salary scale, professional expenses and family
+  deduction are also not modelled, including the transitional withholding
+  rates of art. 247-XXXXVIII, the 50 % allowance of art. 247-XXXXIX and the
+  pension amendments. Tracked in #256 (historical depth) and #257
+  (salary/withholding completeness).
   See [`impot-revenu-categories.md`](impot-revenu-categories.md).
 - **Monthly withholding is a payroll estimate (IR).** The monthly pipeline
   applies the annual barème divided by twelve from 2007 (2007–2008, 2009,
@@ -719,13 +738,19 @@ Stated plainly, because they determine what you may conclude from a simulation:
   and the modelling choices for part-time prorating, agricultural overtime
   band classification, pro-rata cap retention and the 2005-01 dates are
   documented in [`code-travail.md`](code-travail.md).
-- **Historical IR covers salarial income, plus any professional net-réel
-  income you supply.** The 2007–2008, 2009, 2010–2024 and 2025–2026 scales,
-  the 2027–2030 transitional schedules, the 2031 target schedule, the
-  professional-expense deduction and the family-charge deduction are encoded.
-  The historical professional-regime deductions and ceilings are not, and
-  rental, capital, property and foreign income start in 2026; those categories
-  raise before 2026. Tracked in #256.
+- **Historical IR covers salarial income, professional net-réel income and
+  the verified non-salary categories with dated rules.** The 2007–2008, 2009,
+  2010–2024 and 2025–2026 scales, the 2027–2030 transitional schedules, the
+  2031 target schedule, the professional-expense deduction, the family-charge
+  deduction, the article 28 ceilings (6 % retirement premiums and full net
+  salary for salary-only taxpayers in 2007–2014, 10 % and 50 % from 2015),
+  rental net income (40 % abatement), the liberatory capital rates and
+  property gains are dated from 2007; foreign income and foreign capital
+  income start in 2008 (the 2008-01-01 in-force date is a modelling choice).
+  A pre-2007 simulation raises. Pre-2019 rental withholding rates are not
+  encoded (`retenue_fonciere` raises on a nonzero pre-2025 rental input), and
+  the simplified/CPU/auto-entrepreneur regimes raise before 2022. Pre-2007 IGR
+  is out of scope. Tracked in #256.
 - **Historical payroll contributions start in 2002-04 (CNSS) and 2006-01
   (AMO), except the family-allowance rate.** The employee and employer
   contribution chains need monthly `salaire_brut` and compute from those

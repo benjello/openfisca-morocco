@@ -44,8 +44,28 @@ LIES_A_UN_PARAMETRE = [
         "impot_revenu.revenus_categories.revenus_fonciers.abattement",
     ),
     (
+        "DEBUT_RETENUE_FONCIERE",
+        "impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue",
+    ),
+    (
+        "DEBUT_OPTION_FONCIER_LIBERATOIRE",
+        "impot_revenu.deductions_globales.taux_foncier_liberatoire",
+    ),
+    (
         "DEBUT_CAPITAUX_MOBILIERS",
         "impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets",
+    ),
+    (
+        "DEBUT_PLUS_VALUES_NON_COTEES",
+        "impot_revenu.revenus_categories.capitaux_mobiliers.taux_plus_values_non_cotees",
+    ),
+    (
+        "DEBUT_PROFITS_CAPITAUX_ETRANGERS",
+        "impot_revenu.patrimoine.taux_profits_capitaux_etrangers",
+    ),
+    (
+        "DEBUT_REVENUS_CAPITAUX_ETRANGERS",
+        "impot_revenu.patrimoine.taux_revenus_capitaux_etrangers",
     ),
     (
         "DEBUT_DEDUCTIONS_GLOBALES",

@@ -216,3 +216,287 @@ def test_ir_before_2007_raises():
         simulation.calculate("frais_professionnels", "2006")
     with pytest.raises(ValueError, match="2007"):
         simulation.calculate("impot_sur_le_revenu", "2006")
+
+
+def _simulate_person(year, **inputs):
+    situation = {
+        "persons": {
+            "Contribuable": {name: {year: value} for name, value in inputs.items()}
+        },
+        "households": {"Menage": {"adults": ["Contribuable"]}},
+    }
+    return SimulationBuilder().build_from_dict(SYSTEM, situation)
+
+
+def test_2007_non_salary_parameter_anchors():
+    """First verified year of each non-salarial rule, from LF 43-06 (BO 5487 bis)."""
+    params = _params(2007)
+    fonciers = params.revenus_categories.revenus_fonciers
+    mobiliers = params.revenus_categories.capitaux_mobiliers
+    patrimoine = params.patrimoine
+    deductions = params.deductions_globales
+
+    assert fonciers.abattement == pytest.approx(0.40)
+    assert mobiliers.taux_dividendes == pytest.approx(0.10)
+    assert mobiliers.taux_interets == pytest.approx(0.30)
+    assert mobiliers.taux_plus_values_cotees == pytest.approx(0.10)
+    assert patrimoine.taux_plus_value_immobiliere == pytest.approx(0.20)
+    assert patrimoine.seuil_exoneration_cessions == pytest.approx(60_000)
+    assert patrimoine.duree_habitation_principale == pytest.approx(8)
+    assert patrimoine.frais_acquisition_forfait == pytest.approx(0.15)
+    assert deductions.taux_plafond_logement == pytest.approx(0.10)
+    assert deductions.taux_plafond_retraite == pytest.approx(0.06)
+    assert deductions.taux_plafond_retraite_salaire == pytest.approx(1.0)
+    assert (
+        params.regimes_professionnels.net_simplifie.abattement_centre_gestion
+        == pytest.approx(0.15)
+    )
+
+
+def test_historical_non_salary_parameter_transitions():
+    def mobiliers(year):
+        return _params(year).revenus_categories.capitaux_mobiliers
+
+    def patrimoine(year):
+        return _params(year).patrimoine
+
+    def deductions(year):
+        return _params(year).deductions_globales
+
+    def fonciers(year):
+        return _params(year).revenus_categories.revenus_fonciers
+
+    # Listed securities gains: 10 % in 2007, 15 % from 2008.
+    assert mobiliers(2007).taux_plus_values_cotees == pytest.approx(0.10)
+    assert mobiliers(2008).taux_plus_values_cotees == pytest.approx(0.15)
+    # Non-listed gains: 20 % from 2010.
+    assert mobiliers(2010).taux_plus_values_non_cotees == pytest.approx(0.20)
+
+    # Foreign capital income: 30 % in 2008-2010, 15 % from 2011; profits 20 %.
+    assert patrimoine(2008).taux_revenus_capitaux_etrangers == pytest.approx(0.30)
+    assert patrimoine(2010).taux_revenus_capitaux_etrangers == pytest.approx(0.30)
+    assert patrimoine(2011).taux_revenus_capitaux_etrangers == pytest.approx(0.15)
+    assert patrimoine(2008).taux_profits_capitaux_etrangers == pytest.approx(0.20)
+
+    # Annual cession threshold: 60 000 DH in 2007, 140 000 DH from 17 May 2012.
+    assert patrimoine(2007).seuil_exoneration_cessions == pytest.approx(60_000)
+    assert SYSTEM.parameters(
+        "2012-05-16"
+    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(60_000)
+    assert SYSTEM.parameters(
+        "2012-05-17"
+    ).impot_revenu.patrimoine.seuil_exoneration_cessions == pytest.approx(140_000)
+    # Yearly model: 2012 resolves to 1 January, 2013 to the new threshold.
+    assert patrimoine(2012).seuil_exoneration_cessions == pytest.approx(60_000)
+    assert patrimoine(2013).seuil_exoneration_cessions == pytest.approx(140_000)
+
+    # Dividends: 10 % in 2007-2012, 15 % in 2013-2024, 12.5 % in 2025,
+    # 11.25 % in 2026 and 10 % from 2027.
+    assert mobiliers(2007).taux_dividendes == pytest.approx(0.10)
+    assert mobiliers(2012).taux_dividendes == pytest.approx(0.10)
+    assert mobiliers(2013).taux_dividendes == pytest.approx(0.15)
+    assert mobiliers(2024).taux_dividendes == pytest.approx(0.15)
+    assert mobiliers(2025).taux_dividendes == pytest.approx(0.125)
+    assert mobiliers(2026).taux_dividendes == pytest.approx(0.1125)
+    assert mobiliers(2027).taux_dividendes == pytest.approx(0.10)
+
+    # Retirement premium ceiling: 6 % in 2007-2014, 10 % from 2015.
+    assert deductions(2014).taux_plafond_retraite == pytest.approx(0.06)
+    assert deductions(2014).taux_plafond_retraite_salaire == pytest.approx(1.0)
+    assert deductions(2015).taux_plafond_retraite == pytest.approx(0.10)
+    assert deductions(2015).taux_plafond_retraite_salaire == pytest.approx(0.50)
+
+    # Rental withholding rates and reduced-rate threshold start in 2019.
+    assert fonciers(2019).seuil_taux_reduit == pytest.approx(120_000)
+    assert fonciers(2019).taux_reduit == pytest.approx(0.10)
+    assert fonciers(2019).taux_normal == pytest.approx(0.15)
+
+    # Main residence: 8 years in 2007-2022, 5 years from 2023.
+    assert patrimoine(2022).duree_habitation_principale == pytest.approx(8)
+    assert patrimoine(2023).duree_habitation_principale == pytest.approx(5)
+
+    # Withholding threshold and liberatory 20 % rental option start in 2025.
+    assert fonciers(2025).seuil_exoneration_retenue == pytest.approx(40_000)
+    assert deductions(2025).taux_foncier_liberatoire == pytest.approx(0.20)
+
+
+def test_2007_non_salary_simulations():
+    capital = _simulate_person(
+        2007,
+        dividendes_bruts=100_000,
+        interets_bruts=100_000,
+        plus_values_actions_cotees=100_000,
+    )
+    assert float(capital.calculate("impot_dividendes", "2007")[0]) == 10_000
+    assert float(capital.calculate("impot_interets", "2007")[0]) == 30_000
+    assert float(capital.calculate("impot_plus_values", "2007")[0]) == 10_000
+    assert float(capital.calculate("impot_capitaux_mobiliers", "2007")[0]) == 50_000
+    assert float(capital.calculate("revenu_global_imposable", "2007")[0]) == 0
+
+    rental = _simulate_person(2007, revenus_fonciers_bruts=100_000)
+    assert float(rental.calculate("revenu_foncier_net", "2007")[0]) == 60_000
+
+    sale = _simulate_person(
+        2007, prix_cession_immobilier=200_000, prix_acquisition_immobilier=100_000
+    )
+    assert (
+        float(sale.calculate("plus_value_immobiliere_imposable", "2007")[0]) == 85_000
+    )
+    assert float(sale.calculate("impot_plus_value_immobiliere", "2007")[0]) == 17_000
+
+    # 60 000 DH annual cession threshold: 60 000 exempt, 60 001 taxed.
+    for prix, expected_profit, expected_tax in (
+        (60_000, 0, 0),
+        (60_001, 14_001, 2_800.20),
+    ):
+        simulation = _simulate_person(
+            2007, prix_cession_immobilier=prix, prix_acquisition_immobilier=40_000
+        )
+        assert float(
+            simulation.calculate("plus_value_immobiliere_imposable", "2007")[0]
+        ) == pytest.approx(expected_profit)
+        assert float(
+            simulation.calculate("impot_plus_value_immobiliere", "2007")[0]
+        ) == pytest.approx(expected_tax)
+
+    # Main residence: 7 years taxed, 8 years exempt.
+    for years, expected_profit in ((7, 540_000), (8, 0)):
+        simulation = _simulate_person(
+            2007,
+            prix_cession_immobilier=1_000_000,
+            prix_acquisition_immobilier=400_000,
+            habitation_principale_cedee=True,
+            annees_detention_habitation=years,
+        )
+        assert float(
+            simulation.calculate("plus_value_immobiliere_imposable", "2007")[0]
+        ) == pytest.approx(expected_profit)
+        assert float(
+            simulation.calculate("impot_plus_value_immobiliere", "2007")[0]
+        ) == pytest.approx(expected_profit * 0.20)
+
+
+def test_2012_2013_2023_property_threshold_and_residence():
+    # 2012 resolves the 60 000 DH threshold on 1 January 2012; the
+    # 140 000 DH threshold applies from 2013 in the annual model.
+    for year, expected_profit, expected_tax in (
+        (2012, 42_500, 8_500),
+        (2013, 0, 0),
+    ):
+        simulation = _simulate_person(
+            year,
+            prix_cession_immobilier=100_000,
+            prix_acquisition_immobilier=50_000,
+            total_cessions_immobilieres_annee=100_000,
+        )
+        assert float(
+            simulation.calculate("plus_value_immobiliere_imposable", str(year))[0]
+        ) == pytest.approx(expected_profit)
+        assert float(
+            simulation.calculate("impot_plus_value_immobiliere", str(year))[0]
+        ) == pytest.approx(expected_tax)
+
+    # Main residence: 4 years taxed, 5 years exempt from 2023.
+    for years, expected_profit in ((4, 540_000), (5, 0)):
+        simulation = _simulate_person(
+            2023,
+            prix_cession_immobilier=1_000_000,
+            prix_acquisition_immobilier=400_000,
+            habitation_principale_cedee=True,
+            annees_detention_habitation=years,
+        )
+        assert float(
+            simulation.calculate("plus_value_immobiliere_imposable", "2023")[0]
+        ) == pytest.approx(expected_profit)
+        assert float(
+            simulation.calculate("impot_plus_value_immobiliere", "2023")[0]
+        ) == pytest.approx(expected_profit * 0.20)
+
+
+def test_foreign_income_and_capital_from_2008():
+    income = _simulate_person(2008, revenus_etrangers_bruts=50_000)
+    assert float(income.calculate("revenu_global_imposable", "2008")[0]) == 50_000
+    # 2008 barème on 50 000 DH: 6 000 × 15 % + 15 000 × 25 %
+    # + 5 000 × 35 % = 6 400 DH.
+    assert float(income.calculate("impot_sur_le_revenu", "2008")[0]) == 6_400
+
+    # 2008-2010: 30 % on foreign capital income, 20 % on foreign capital profits.
+    foreign_2008 = _simulate_person(
+        2008,
+        revenus_capitaux_etrangers_bruts=100_000,
+        profits_capitaux_etrangers=50_000,
+    )
+    assert float(
+        foreign_2008.calculate("impot_capitaux_etrangers", "2008")[0]
+    ) == pytest.approx(40_000)
+
+    # From 2011: 15 % on foreign capital income, 20 % on foreign profits.
+    foreign_2011 = _simulate_person(
+        2011,
+        revenus_capitaux_etrangers_bruts=100_000,
+        profits_capitaux_etrangers=50_000,
+    )
+    assert float(
+        foreign_2011.calculate("impot_capitaux_etrangers", "2011")[0]
+    ) == pytest.approx(25_000)
+
+
+def test_historical_article_28_deductions_and_full_salary_deduction():
+    # Housing loan interest capped at 10 % of global income since 2007.
+    housing = _simulate_person(
+        2007, revenu_professionnel_net=100_000, interets_pret_logement=50_000
+    )
+    assert float(
+        housing.calculate("deductions_revenu_global", "2007")[0]
+    ) == pytest.approx(10_000)
+    assert float(
+        housing.calculate("revenu_imposable_apres_deductions", "2007")[0]
+    ) == pytest.approx(90_000)
+    # 2007 barème on 90 000 DH: 900 + 3 750 + 5 250 + 12 000 = 21 900 DH.
+    assert float(housing.calculate("impot_sur_le_revenu", "2007")[0]) == 21_900
+
+    # Retirement premiums: 6 % of global income in 2007-2014, 10 % from 2015.
+    for year in (2007, 2014):
+        simulation = _simulate_person(
+            year, revenu_professionnel_net=100_000, primes_assurance_retraite=20_000
+        )
+        assert float(
+            simulation.calculate("deductions_revenu_global", str(year))[0]
+        ) == pytest.approx(6_000)
+    simulation_2015 = _simulate_person(
+        2015, revenu_professionnel_net=100_000, primes_assurance_retraite=20_000
+    )
+    assert float(
+        simulation_2015.calculate("deductions_revenu_global", "2015")[0]
+    ) == pytest.approx(10_000)
+
+    # Salary-only: full net salary in 2007-2014, 50 % from 2015.
+    salary_2007 = _simulate_person(
+        2007, salaire_brut_global=100_000, primes_assurance_retraite=100_000
+    )
+    assert float(salary_2007.calculate("salaire_net_imposable", "2007")[0]) == (
+        pytest.approx(83_000)
+    )
+    assert float(
+        salary_2007.calculate("deductions_revenu_global", "2007")[0]
+    ) == pytest.approx(83_000)
+    salary_2015 = _simulate_person(
+        2015, salaire_brut_global=100_000, primes_assurance_retraite=50_000
+    )
+    assert float(salary_2015.calculate("salaire_net_imposable", "2015")[0]) == (
+        pytest.approx(80_000)
+    )
+    assert float(
+        salary_2015.calculate("deductions_revenu_global", "2015")[0]
+    ) == pytest.approx(40_000)
+
+
+def test_2025_liberatory_rental_option_simulation():
+    simulation = _simulate_person(
+        2025, revenus_fonciers_bruts=100_000, option_foncier_liberatoire=True
+    )
+    assert float(
+        simulation.calculate("impot_foncier_liberatoire", "2025")[0]
+    ) == pytest.approx(20_000)
+    assert float(simulation.calculate("revenu_global_imposable", "2025")[0]) == 0
+    assert float(simulation.calculate("impot_sur_le_revenu", "2025")[0]) == 0

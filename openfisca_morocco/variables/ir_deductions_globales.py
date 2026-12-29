@@ -1,16 +1,22 @@
 """Déductions sur le revenu global et option foncière libératoire.
 
-Sources : Code Général des Impôts (édition 2026), article 28 et articles 64-IV
-et 73-II-F-12°.
+Sources : Code Général des Impôts, article 28 (déductions — LF n° 43-06 pour
+2007, BO n° 5487 bis ; LF n° 100-14 pour 2015, BO n° 6320 bis) et articles
+64-IV et 73-II-F-12° (option foncière libératoire de 20 % — LF n° 60-24 pour
+2025, BO n° 7362).
 
 Les dons ne sont pas plafonnés par l'article 28-I. Les intérêts de prêt logement
-sont plafonnés à 10 % du revenu global. Les primes d'assurance retraite sont
-plafonnées à 50 % du salaire net pour un contribuable dont les revenus sont
-uniquement salariaux, à 10 % du revenu global en l'absence de salaire, et au plus
-favorable des deux plafonds pour un contribuable qui a des revenus salariaux et
-d'autres catégories. L'option de 20 % sur les loyers
-bruts est libératoire : les loyers sortent du revenu global et la retenue de
-10 %/15 % n'est plus imputée.
+sont plafonnés à 10 % du revenu global depuis 2007. Les primes d'assurance
+retraite sont plafonnées à 6 % du revenu global de 2007 à 2014 puis à 10 % à
+compter de 2015 ; pour un contribuable dont les revenus sont uniquement
+salariaux, la déduction couvre la totalité du salaire net de 2007 à 2014 puis
+50 % à compter de 2015. Pour un contribuable qui a des revenus salariaux et
+d'autres catégories, le modèle retient le plus favorable des deux plafonds.
+
+L'option de 20 % sur les loyers bruts est libératoire : les loyers sortent du
+revenu global et la retenue n'est plus imputée. Elle n'est modélisée qu'à
+compter de 2025 (limite documentée : les taux, seuils et l'exonération de
+30 000 DH antérieurs ne sont pas encodés).
 """
 
 from numpy import maximum as max_, minimum as min_, where
@@ -19,7 +25,7 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.debuts_modelisation import (
     DEBUT_DEDUCTIONS_GLOBALES,
-    DEBUT_REVENUS_FONCIERS,
+    DEBUT_OPTION_FONCIER_LIBERATOIRE,
 )
 from openfisca_morocco.entities import Person
 
@@ -61,7 +67,11 @@ class option_foncier_liberatoire(Variable):
 
 
 def plafond_assurance_retraite(salaire, base, autres_revenus, params):
-    """Plafond de l'article 28-III-A, selon la composition du revenu."""
+    """Plafond de l'article 28-III-A, selon la composition du revenu.
+
+    Le taux salaire vaut 1 de 2007 à 2014 (déduction de la totalité des primes
+    dans la limite du salaire net) puis 0,50 à compter de 2015.
+    """
     plafond_salaire = salaire * params.taux_plafond_retraite_salaire
     plafond_global = base * params.taux_plafond_retraite
     return where(
@@ -87,7 +97,7 @@ class deductions_revenu_global(Variable):
                 | (person("primes_assurance_retraite", period) != 0)
             )
             if provided.any():
-                raise ValueError("Article 28 deductions are only modelled from 2026.")
+                raise ValueError("Article 28 deductions are only modelled from 2007.")
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.deductions_globales
         base = person("revenu_global_imposable", period)
@@ -151,14 +161,14 @@ class impot_foncier_liberatoire(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
-        if period.start.year < DEBUT_REVENUS_FONCIERS:
+        if period.start.year < DEBUT_OPTION_FONCIER_LIBERATOIRE:
             provided = (person("revenus_fonciers_bruts", period) != 0) | person(
                 "option_foncier_liberatoire", period
             )
             if provided.any():
                 raise ValueError(
-                    "Rental income is only modelled from 2026; no pre-2026 rules "
-                    "are encoded."
+                    "The liberatory rental option is only modelled from 2025; "
+                    "earlier rules are not encoded."
                 )
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.deductions_globales
