@@ -129,22 +129,29 @@ def test_invalidite_third_person_adds_ten_percent_of_the_salary():
 
 def test_survivants_spouse_and_orphans_are_capped_at_the_deceased_pension():
     simulation = _person(
+        period="2004-10",
         pension_reference_survivants=("month", 3000),
         nombre_conjoints_survivants=("month", 1),
         nombre_orphelins_pere_et_mere=("month", 1),
         nombre_orphelins_pere_ou_mere=("month", 1),
     )
-    # 50 % + 50 % + 25 % = 125 %, reduced proportionally to 100 %.
-    assert _value(simulation, "pension_survivants_cnss") == pytest.approx(3000)
+    # 50 % + 50 % + 25 % = 125 %, reduced proportionally to 100 % (art. 61,
+    # still in force until the loi 17-02 of 8 November 2004).
+    assert _value(
+        simulation, "pension_survivants_cnss", period="2004-10"
+    ) == pytest.approx(3000)
 
 
 def test_survivants_below_the_cap_keep_their_shares():
     simulation = _person(
+        period="2004-10",
         pension_reference_survivants=("month", 3000),
         nombre_conjoints_survivants=("month", 1),
         nombre_orphelins_pere_ou_mere=("month", 1),
     )
-    assert _value(simulation, "pension_survivants_cnss") == pytest.approx(2250)
+    assert _value(
+        simulation, "pension_survivants_cnss", period="2004-10"
+    ) == pytest.approx(2250)
 
 
 def test_rcar_normal_pension():
@@ -651,7 +658,8 @@ def test_cnss_survivants_revalorisation_applies_before_shares():
     # Parts 0,75 : 3 255 × 0,75 = 2 441,25 (et non 2 467,50 si on revalorisait
     # après répartition).
     assert _value(before_shares, "pension_survivants_cnss") == pytest.approx(2441.25)
-    # Parts 125 % ramenées à 100 % : la pension de référence revalorisée.
+    # Conjoint 50 % + orphelins 50 % (« pour l'ensemble des orphelins », loi
+    # 17-02, art. 60 nouveau) : 3 255 × 100 %, sans plafond (art. 61 abrogé).
     assert _value(capped, "pension_survivants_cnss") == pytest.approx(3255)
 
 

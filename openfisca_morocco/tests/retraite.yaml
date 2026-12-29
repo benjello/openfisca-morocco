@@ -84,7 +84,72 @@
   output:
     pension_invalidite_cnss: 1200  # 2 000 × (50 % + 10 %)
 
-- name: CNSS survivants, conjoint et orphelins plafonnés à la pension du défunt
+- name: CNSS survivants, conjoint et orphelins plafonnés à la pension du défunt (avant la loi 17-02)
+  period: 2004-10
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_conjoints_survivants: 1
+    nombre_orphelins_pere_et_mere: 1
+    nombre_orphelins_pere_ou_mere: 1
+  output:
+    # Dahir 1-72-184 art. 60-61 (BO 3121, 1972) : 50 % + 50 % + 25 % ramenés à 100 %.
+    pension_survivants_cnss: 3000
+
+- name: CNSS survivants, orphelins de père ou de mère par tête avant la loi 17-02
+  period: 2004-10
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_ou_mere: 2
+  output:
+    # Art. 60 de 1972 : 25 % par orphelin de père ou de mère, soit 2 × 25 % = 50 %.
+    pension_survivants_cnss: 1500
+
+- name: CNSS survivants, orphelins de père ou de mère pour l'ensemble après la loi 17-02
+  period: 2004-12
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_ou_mere: 2
+  output:
+    # Loi 17-02 (BO 5263 (AR) du 8/11/2004, p. 3879), art. 60 nouveau : 25 % de
+    # la pension du défunt pour l'ensemble des orphelins de père ou de mère.
+    pension_survivants_cnss: 750
+
+- name: CNSS survivants, orphelins de père et de mère par tête avant la loi 17-02, plafonnés à 100 %
+  period: 2004-10
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_et_mere: 3
+  output:
+    # Art. 60 de 1972 : 3 × 50 % = 150 %, ramenés à 100 % par l'art. 61.
+    pension_survivants_cnss: 3000
+
+- name: CNSS survivants, orphelins de père et de mère pour l'ensemble après la loi 17-02
+  period: 2004-12
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_et_mere: 3
+  output:
+    # Loi 17-02, art. 60 nouveau : 50 % pour l'ensemble des orphelins de père et de mère.
+    pension_survivants_cnss: 1500
+
+- name: CNSS survivants, orphelins des deux catégories après la loi 17-02 (50 % pour l'ensemble)
+  period: 2004-12
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_et_mere: 1
+    nombre_orphelins_pere_ou_mere: 2
+  output:
+    # Loi 17-02, art. 60 nouveau : 50 % « pour l'ensemble des orphelins » ; la
+    # limite de 25 % ne joue que si tous sont orphelins de père ou de mère.
+    pension_survivants_cnss: 1500
+
+- name: CNSS survivants, conjoint et orphelins des deux catégories après la loi 17-02 (100 %)
   period: 2026-01
   absolute_error_margin: 0.01
   input:
@@ -93,7 +158,11 @@
     nombre_orphelins_pere_et_mere: 1
     nombre_orphelins_pere_ou_mere: 1
   output:
-    pension_survivants_cnss: 3000  # 50 % + 50 % + 25 % ramenés à 100 %
+    # Loi 17-02, art. 3 : art. 61 abrogé, donc plus de plafond à la pension du
+    # défunt. Art. 60 nouveau, lecture littérale : 50 % « pour l'ensemble des
+    # orphelins » (un orphelin de père et de mère au moins), la part des orphelins
+    # de père ou de mère étant incluse, non ajoutée : 50 % + 50 % = 100 %.
+    pension_survivants_cnss: 3000
 
 - name: RCAR retraite normale, 30 ans de services
   period: 2026-01
@@ -231,6 +300,70 @@
   output:
     pension_vieillesse_cnss: 1700  # (1 500 + 100) + max(5 % × 1 600, 100)
 
+- name: CNSS vieillesse, hausse de 4 % de 2006 pour une pension liquidée avant le 1er août 2007
+  period: 2006-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1941-01-01
+    duree_assurance_retraite:
+      2006: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2007_08: true
+  output:
+    # Décret 2-07-235 art. 1er (BO 5542 (AR) du 12/7/2007, p. 2307) : + 4 % à compter du 1/1/2006.
+    pension_vieillesse_cnss: 1560  # 3 000 × 50 % × 1,04
+
+- name: CNSS vieillesse, pas de hausse de 2006 avant le 1er janvier 2006
+  period: 2005-12
+  absolute_error_margin: 0.01
+  input:
+    birth: 1940-01-01
+    duree_assurance_retraite:
+      2005: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2007_08: true
+  output:
+    pension_vieillesse_cnss: 1500  # hausse due à compter du 1er janvier 2006 seulement
+
+- name: CNSS vieillesse, pas de hausse de 2006 pour une pension liquidée à partir du 1er août 2007
+  period: 2008-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1948-01-01
+    duree_assurance_retraite:
+      2008: 3240
+    salaire_moyen_reference_retraite: 3000
+  output:
+    # Décret 2-07-235 art. 2 : seules les pensions liquidées avant le premier jour du
+    # mois suivant la publication (12/7/2007), soit avant le 1/8/2007, sont relevées.
+    pension_vieillesse_cnss: 1500
+
+- name: CNSS vieillesse, enchaînement des revalorisations 2002, 2006 puis 2020
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 3000
+    pension_cnss_servie_avant_2002: true
+    pension_cnss_servie_avant_2007_08: true
+    pension_cnss_servie_avant_2020: true
+  output:
+    # (1 500 + 100) × 1,04 = 1 664 ; + max(5 % × 1 664, 100) = 1 764 (ordre 2002, 2006, 2020).
+    pension_vieillesse_cnss: 1764
+
+- name: CNSS survivants, pension de référence revalorisée de 4 % en 2006 avant les parts
+  period: 2006-06
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_conjoints_survivants: 1
+    pension_reference_survivants_servie_avant_2007_08: true
+  output:
+    # Décret 2-07-235 : 3 000 × 1,04 = 3 120 ; conjoint 50 % (art. 60).
+    pension_survivants_cnss: 1560
+
 - name: CNSS survivants, pension de référence revalorisée avant parts et plafond
   period: 2026-01
   absolute_error_margin: 0.01
@@ -243,7 +376,7 @@
   output:
     pension_survivants_cnss: 2441.25  # 3 255 × 75 %
 
-- name: CNSS survivants, plafond de la pension du défunt après revalorisation
+- name: CNSS survivants, conjoint et orphelins des deux catégories après revalorisation (100 %)
   period: 2026-01
   absolute_error_margin: 0.01
   input:
@@ -254,7 +387,7 @@
     pension_reference_survivants_servie_avant_2002: true
     pension_reference_survivants_servie_avant_2020: true
   output:
-    pension_survivants_cnss: 3255  # parts 125 % ramenées à 100 %
+    pension_survivants_cnss: 3255  # 3 255 × (50 % + 50 %), art. 61 abrogé par la loi 17-02 (BO 5263 (AR) p. 3880)
 
 - name: RCAR taux annuel de revalorisation (deux tiers du salaire, plafonné par l'inflation)
   period: 2026

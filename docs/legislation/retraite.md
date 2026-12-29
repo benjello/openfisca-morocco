@@ -32,21 +32,23 @@ model later grows a career reconstruction engine, it can move to
 | Old-age rate | 50 % × days / 3 240 (rounded to 2 decimal places) between 1 320 and 3 239 days; 50 % at 3 240 days + 1 % per 216-day period beyond, capped at 70 % | arts. 55-56, décret 2-25-265 art. 1 |
 | Invalidity duration | 1 080 days, of which 108 in the twelve months before the incapacity; waived for an accident | art. 47 |
 | Invalidity rate | 50 % + 1 % per 216-day period beyond 3 240 days, capped at 70 %; + 10 % of the average salary for permanent third-person assistance | arts. 50-52 |
-| Survivors | 1 320 days minimum since 1 January 2023 (3 240 days before; loi 02-24 art. 57 / arts. 11 & 13); 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 57, 60-61, loi 02-24 |
+| Survivors | 1 320 days minimum since 1 January 2023 (3 240 days before; loi 02-24 art. 57 / arts. 11 & 13); 50 % for all spouses together; orphans: from 1972 to 7 November 2004, 50 % per double orphan and 25 % per single orphan with the total capped at the deceased's pension (art. 61, proportional reduction); from 8 November 2004 (publication date, [loi 17-02](https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=5), BO n° 5263 (AR) pp. 3879-3880), one share for all orphans together, not per head: 50 % if at least one orphan of father and mother, else 25 % if at least one orphan of father or mother (literal reading of art. 60: 50 % « pour l'ensemble des orphelins », not above 25 % if all are single orphans; the categories are not added) and no cap (art. 61 repealed by art. 3) | arts. 57, 60-61, loi 17-02 arts. 1 and 3, loi 02-24 |
 | Minimum pension | No statutory minimum before `1996-01-01` (loi 18-96 and décret 2-96-318); 500 DH (`1996-01-01`); 600 DH (`2008-07-01`, décret 2-08-360); 1 000 DH (`2011-07-01`, décret 2-11-342); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
 | 2002 supplement | + 100 DH per month to invalidity and old-age pensions served before 1 April 2002, and to the pension used as the survivor base; effect 1 July 2001 | [décret 2-01-2847](https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=10), arts. 1–4, BO n° 4988 pp. 158–159 |
+| 2006 revalorisation | + 4 % from `2006-01-01` on invalidity, old-age and survivors pensions liquidated before 1 August 2007 (first day of the month following publication on 12 July 2007); same increase on the pension used as the survivor base | [décret 2-07-235](https://www.sgg.gov.ma/BO/bo_ar/2007/BO_5542_Ar.pdf#page=9), arts. 1 and 2, BO n° 5542 (AR) p. 2307; [BO n° 5548 (FR) p. 985](https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7) |
 | 2020 revalorisation | + 5 % from `2020-01-01` on invalidity and old-age pensions in force before 1 January 2020, with a 100 DH monthly floor; same increase on the pension used as the survivor base | [décret 2-22-910](https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf#page=7), art. 1er, BO n° 7344 p. 2501 |
 
 The CNSS revalorisations apply to **pensions already in payment**, not to a
 pension newly liquidated from current salaries. They are therefore opt-in via
 explicit monthly flags, all defaulting to `False`:
-`pension_cnss_servie_avant_2002` and `pension_cnss_servie_avant_2020` for
+`pension_cnss_servie_avant_2002`, `pension_cnss_servie_avant_2007_08` and `pension_cnss_servie_avant_2020` for
 `pension_vieillesse_cnss` / `pension_invalidite_cnss`, and
 `pension_reference_survivants_servie_avant_2002` /
+`pension_reference_survivants_servie_avant_2007_08` /
 `pension_reference_survivants_servie_avant_2020` for the deceased's reference
-pension. The 2002 supplement is added first, then the 2020 increase; the
-survivor reference pension is revalued **before** the survivor shares and the
-article 61 cap. Only positive entitlements are increased.
+pension. The 2002 supplement is added first, then the 2006 increase (+4 %), then the 2020 increase; the
+survivor reference pension is revalued **before** the survivor shares (and, before 8 November 2004, the
+article 61 cap). Only positive entitlements are increased.
 
 The reference salary is the average of the salaries subject to contribution
 over the best 3 or 5 years (old age, art. 55) or the best 1 or 5 years

@@ -13,6 +13,15 @@
 #   vieillesse servies avant le 1er avril 2002, y compris celles servant de
 #   base aux pensions de survivants), BO n° 4988 du 21 mars 2002, pp. 158-159
 #   (effet au 1er juillet 2001, art. 4).
+# - Décret n° 2-07-235 du 12 joumada II 1428 (28 juin 2007) relatif à
+#   l'augmentation des pensions servies par la CNSS (4 % à compter du
+#   1er janvier 2006, pensions liquidées avant le premier jour du mois suivant
+#   la publication), BO n° 5542 (AR) du 12 juillet 2007, p. 2307.
+# - Loi n° 17-02 (dahir n° 1-04-127 du 21 ramadan 1425, 4 novembre 2004)
+#   modifiant et complétant le dahir n° 1-72-184, BO n° 5263 (AR) du
+#   8 novembre 2004, pp. 3879-3880 (art. 60 réécrit : pension des orphelins
+#   calculée pour l'ensemble des orphelins ; art. 3 : abrogation de l'art. 61) ;
+#   BO n° 5266 (FR) du 18 novembre 2004, pp. 2057-2058.
 # - Décret n° 2-22-910 du 25 novembre 2022 relatif à l'augmentation des
 #   pensions versées par la CNSS (5 % à compter du 1er janvier 2020, avec un
 #   minimum de 100 DH par mois), BO n° 7344, p. 2501.
@@ -49,13 +58,19 @@ documentation: |-
   salaire moyen en cas d'assistance d'une tierce personne. Les pensions de
   survivants sont de 50 % pour l'ensemble des conjoints, 50 % par orphelin de
   père et de mère et 25 % par orphelin de père ou de mère, le total ne pouvant
-  dépasser la pension du défunt. Le montant minimum des pensions est fixé par
+  dépasser la pension du défunt (art. 60 et 61 de 1972) ; depuis la loi
+  n° 17-02 (BO du 8 novembre 2004, effet modélisé au 8 novembre 2004), la
+  pension des orphelins est calculée pour l'ensemble des orphelins (50 % pour
+  les orphelins de père et de mère, 25 % pour les orphelins de père ou de mère,
+  par catégorie et non par tête) et le plafond de l'article 61 est abrogé. Le montant minimum des pensions est fixé par
   décret (1 000 DH depuis le 1er janvier 2023 pour l'invalidité et à partir de
   2 857 jours pour la vieillesse). Les revalorisations des pensions déjà en
-  service — supplément de 100 DH de 2002 (décret n° 2-01-2847) et augmentation
-  de 5 % avec plancher de 100 DH de 2020 (décret n° 2-22-910) — sont encodées
-  sous `revalorisation_2002` et `revalorisation_2020` et ne s'appliquent que
-  via les drapeaux explicites prévus par les variables.
+  service — supplément de 100 DH de 2002 (décret n° 2-01-2847), augmentation
+  de 4 % de 2006 (décret n° 2-07-235) et augmentation de 5 % avec plancher de
+  100 DH de 2020 (décret n° 2-22-910), appliquées dans cet ordre — sont
+  encodées sous `revalorisation_2002`, `revalorisation_2006` et
+  `revalorisation_2020` et ne s'appliquent que via les drapeaux explicites
+  prévus par les variables.
 
 minimum_mensuel:
   description: Montant mensuel minimum des pensions d'invalidité ou de vieillesse
@@ -135,6 +150,38 @@ revalorisation_2002:
     values:
       2001-07-01:
         value: 100
+
+revalorisation_2006:
+  description: Revalorisation de 4 % des pensions liquidées avant le 1er août 2007
+  documentation: |-
+    Augmentation de 4 % à compter du 1er janvier 2006 du montant mensuel des
+    pensions d'invalidité, de vieillesse et de survivants servies par la CNSS
+    (décret n° 2-07-235, art. 1er) ; elle s'applique aux pensions liquidées
+    avant le premier jour du mois qui suit la publication du décret au BO du
+    12 juillet 2007, soit avant le 1er août 2007 (art. 2). Elle s'applique après
+    le supplément de 2002 et avant la revalorisation de 2020, et seulement aux
+    pensions déjà en service, via les drapeaux explicites des variables.
+  taux:
+    description: Taux d'augmentation des pensions (4 %)
+    unit: /1
+    metadata:
+      reference:
+        2006-01-01:
+          - title: >-
+              Décret n° 2-07-235 du 12 joumada II 1428 (28 juin 2007), articles
+              1er et 2, BO n° 5542 (AR) du 12 juillet 2007, p. 2307 (hausse de
+              4 % à compter du 1er janvier 2006 ; pensions liquidées avant le
+              premier jour du mois suivant la publication, soit avant le
+              1er août 2007)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2007/BO_5542_Ar.pdf#page=9
+          - title: >-
+              Décret n° 2-07-235 du 12 joumada II 1428 (28 juin 2007), articles
+              1er et 2, édition française : BO n° 5548 (FR) du 2 août 2007,
+              p. 985
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5548_fr.pdf#page=7
+    values:
+      2006-01-01:
+        value: 0.04
 
 revalorisation_2020:
   description: Revalorisation des pensions en vigueur avant le 1er janvier 2020
@@ -473,6 +520,23 @@ survivants:
   description: Pension de survivants
   metadata:
     label_ar: راتب المتوفى عنهم
+  documentation: |-
+    Dahir n° 1-72-184, art. 60 et 61 (BO n° 3121, 1972) : 50 % pour l'ensemble
+    des conjoints, 50 % par orphelin de père et de mère, 25 % par orphelin de
+    père ou de mère, le total étant plafonné à la pension du défunt avec
+    réduction proportionnelle (art. 61). Loi n° 17-02 (BO n° 5263 (AR) du
+    8 novembre 2004, art. 1er, p. 3879, et art. 3, p. 3880) : la pension est
+    de 50 % de la pension du défunt pour l'ensemble des orphelins, sans pouvoir
+    dépasser 50 % pour les orphelins de père et de mère ni 25 % pour les
+    orphelins de père ou de mère ; l'art. 61 est abrogé. Le modèle applique la
+    part des orphelins pour l'ensemble des orphelins (et non par tête) et supprime le plafond à
+    partir du 8 novembre 2004 (date de publication au BO arabe ; la loi ne fixe
+    pas d'autre date d'effet). Lecture littérale : la part de l'ensemble des
+    orphelins est de 50 % de la pension du défunt et ne peut dépasser 25 % si
+    tous les orphelins sont orphelins de père ou de mère ; le modèle retient
+    donc 50 % s'il y a au moins un orphelin de père et de mère, sinon 25 % s'il
+    y a au moins un orphelin de père ou de mère, sinon 0 (les deux catégories
+    ne s'additionnent pas).
   duree_minimum_jours:
     description: Durée d'assurance minimale du défunt ouvrant droit à la pension de survivants (3 240 jours, ramenée à 1 320 jours par la loi n° 02-24)
     unit: /1
@@ -511,7 +575,7 @@ survivants:
       1972-10-01:
         value: 0.5
   part_orphelin_pere_et_mere:
-    description: Part par orphelin de père et de mère (50 %)
+    description: Part de la pension du défunt des orphelins de père et de mère (50 %, par orphelin jusqu'au 7 novembre 2004, pour l'ensemble des orphelins ensuite ; la part de 25 % ne joue que si aucun orphelin n'est de père et de mère)
     unit: /1
     metadata:
       label_ar: الحصة عن كل يتيم الأب والأم (50 %)
@@ -519,11 +583,22 @@ survivants:
         1972-10-01:
           - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+        2004-11-08:
+          - title: >-
+              Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004), art. 1er
+              réécrivant l'art. 60 du dahir n° 1-72-184 : pension calculée pour
+              l'ensemble des orphelins (50 % pour les orphelins de père et de mère), BO n° 5263 (AR) du
+              8 novembre 2004, p. 3879 ; BO n° 5266 (FR) du 18 novembre 2004,
+              p. 2057 (aucune date d'effet propre : date de publication au BO
+              arabe, modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=5
     values:
       1972-10-01:
         value: 0.5
+      2004-11-08:
+        value: 0.5
   part_orphelin_pere_ou_mere:
-    description: Part par orphelin de père ou de mère (25 %)
+    description: Part de la pension du défunt des orphelins de père ou de mère (25 %, par orphelin jusqu'au 7 novembre 2004, pour l'ensemble des orphelins ensuite ; la part de 25 % ne joue que si aucun orphelin n'est de père et de mère)
     unit: /1
     metadata:
       label_ar: الحصة عن كل يتيم الأب أو الأم (25 %)
@@ -531,6 +606,17 @@ survivants:
         1972-10-01:
           - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+        2004-11-08:
+          - title: >-
+              Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004), art. 1er
+              réécrivant l'art. 60 du dahir n° 1-72-184 : pension calculée pour
+              l'ensemble des orphelins (25 % pour les orphelins de père ou de mère), BO n° 5263 (AR) du
+              8 novembre 2004, p. 3879 ; BO n° 5266 (FR) du 18 novembre 2004,
+              p. 2057 (aucune date d'effet propre : date de publication au BO
+              arabe, modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=5
     values:
       1972-10-01:
+        value: 0.25
+      2004-11-08:
         value: 0.25
