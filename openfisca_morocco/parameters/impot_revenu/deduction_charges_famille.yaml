@@ -19,7 +19,13 @@ documentation: |-
   charge depuis 2027 (600 DH en 2026, 500 DH en 2025, 360 DH de 2009 à 2024,
   180 DH en 2007–2008), dans la limite de six personnes (plafond annuel de
   4 200 DH depuis 2027). La déduction s'impute sur l'IR brut, après le barème ;
-  ce n'est pas un quotient familial.
+  ce n'est pas un quotient familial. Les conditions de l'article 74-II
+  (conjoint, enfants du foyer ou légalement recueillis, âge de 21 ou 25 ans en
+  cas d'études, dérogation handicap, revenu dans la tranche exonérée) sont
+  calculées à partir de 2007 ; une valeur fournie en entrée pour
+  `nombre_personnes_a_charge` reste prioritaire. La limite de 27 ans de la
+  documentation 2026 est un point à vérifier et la clause de la femme
+  contribuable n'est pas modélisée.
 montant_par_personne:
   description: Montant annuel déduit par personne à charge
   unit: currency-MAD
@@ -118,3 +124,41 @@ nombre_maximum_personnes:
       value: 6
     2026-01-01:
       value: 6
+    2027-01-01:
+      value: 6
+
+age_max_enfant:
+  description: >-
+    Âge maximal des enfants à charge au sens de l'article 74-II (21 ans ;
+    25 ans lorsque l'enfant poursuit ses études)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            74-II), BO n° 5487 bis du 1er janvier 2007, p. 37 — enfant à
+            charge jusqu'à 21 ans, ou 25 ans s'il poursuit ses études ;
+            point à vérifier pour la limite de 27 ans non transcrite dans
+            cette passe
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=37
+  values:
+    2007-01-01:
+      value: 21.0
+
+age_max_enfant_etudes:
+  description: >-
+    Âge maximal des enfants à charge poursuivant leurs études au sens de
+    l'article 74-II
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            74-II), BO n° 5487 bis du 1er janvier 2007, p. 37 — limite portée
+            à 25 ans pour les enfants qui poursuivent leurs études
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=37
+  values:
+    2007-01-01:
+      value: 25.0

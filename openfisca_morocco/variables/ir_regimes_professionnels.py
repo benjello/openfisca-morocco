@@ -22,10 +22,18 @@ l'auto-entrepreneur sont des impôts libératoires calculés sur le chiffre
 d'affaires ; ils ne s'ajoutent pas au revenu global imposable et sont hors
 champ de la cotisation minimale. Le pipeline des régimes simplifié, CPU et
 auto-entrepreneur est ouvert à compter de 2022 (tableau des coefficients CPU
-de la LF n° 76-21 pour 2022). La retenue à la source de 30 % sur le surplus
-annuel de prestations de services dépassant 80 000 DH pour un même client
-(LF n° 50-22 pour 2023, CGI arts. 40-I, 42 bis et 45 bis-II, BO n° 7154 bis
-pp. 2154 et 2167) n'est pas modélisée.
+de la LF n° 76-21 pour 2022). La retenue libératoire sur le surplus annuel de
+prestations de services réalisées avec un même client au-delà du seuil annuel
+est modélisée séparément à compter de 2023 (`surplus_services_client_unique`,
+`retenue_surplus_services_client_unique` : 80 000 DH et 30 % en 2023-2026,
+100 000 DH et 20 % à compter de 2027 ; LF n° 50-22, CGI arts. 40-I dernier
+alinéa, 42 bis, 45 bis-II et 73-II-G-8° ; LF n° 60-26, art. 73-II-F-17° et
+73-II-G abrogé). Ce prélèvement libératoire n'entre ni dans le revenu global
+imposable, ni dans le crédit d'impôt annuel de l'article 241 bis-I, ni dans
+`impot_regimes_professionnels`. La page exacte de l'article 73-II-G-8° de la
+LF n° 50-22 est un point à vérifier, et les taux transitoires de
+l'article 247-XXXVIII (28 %, 26 %, 24 % et 22 % pour 2027-2030) ne sont pas
+modélisés.
 
 Les cotisations sociales des indépendants (AMO et retraite, lois 98-15 et
 99-15) suivent deux schémas : sur revenu forfaitaire pour les régimes net réel
@@ -37,7 +45,15 @@ doivent pas être additionnées. `revenu_net_auto_entrepreneur` retranche du
 chiffre d'affaires l'impôt libératoire et les cotisations.
 """
 
-from numpy import clip, divide, maximum as max_, where, zeros_like
+from numpy import (
+    clip,
+    divide,
+    float64,
+    maximum as max_,
+    minimum as min_,
+    where,
+    zeros_like,
+)
 from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
@@ -46,6 +62,7 @@ from openfisca_morocco.debuts_modelisation import (
     DEBUT_COTISATIONS_INDEPENDANTS,
     DEBUT_REGIMES_PROFESSIONNELS,
     DEBUT_RETRAITE_DROITS_INDEPENDANTS,
+    DEBUT_SERVICES_CLIENT_UNIQUE,
 )
 from openfisca_morocco.entities import Person
 
@@ -148,6 +165,37 @@ class chiffre_affaires_professionnel(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 40
 
 
+class chiffre_affaires_services_clients_depassant_seuil(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0.0
+    unit = "currency-MAD"
+    label = (
+        "Somme annuelle des chiffres d'affaires de prestations de services "
+        "réalisés avec les clients pour lesquels le seuil par client est "
+        "dépassé (sous-ensemble déclaré par l'appelant)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, articles 40-I et 45 bis-II
+
+    # Entrée scalaire : le modèle n'accepte pas de liste de clients. L'appelant
+    # déclare uniquement les clients dont le chiffre d'affaires annuel de
+    # prestations dépasse le seuil par client ; le surplus est calculé au-delà
+    # de `nombre_clients_services_depassant_seuil` fois le seuil.
+
+
+class nombre_clients_services_depassant_seuil(Variable):
+    value_type = int
+    entity = Person
+    definition_period = YEAR
+    default_value = 0
+    label = (
+        "Nombre de clients dont le chiffre d'affaires annuel de prestations "
+        "de services dépasse le seuil par client"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, articles 40-I et 45 bis-II
+
+
 class adherent_centre_gestion(Variable):
     value_type = bool
     entity = Person
@@ -246,6 +294,25 @@ def _guard_regimes_professionnels(person, period):
     return False
 
 
+def _categorie_est_service(categorie):
+    """True when the article 40-I category is a service activity."""
+    est_service = categorie == CategorieProfessionnelle.restauration_rapide
+    for value in SERVICES:
+        est_service = est_service | (categorie == value)
+    return est_service
+
+
+def _eligible_services_client_unique(person, period, parameters):
+    """CPU service or auto-entrepreneur service activity within its regime."""
+    categorie = person("categorie_professionnelle", period)
+    activite = person("nature_activite_professionnelle", period)
+    eligible_cpu, _droits = _droits_cpu(person, period, parameters)
+    eligible_ae, _droits = _droits_auto_entrepreneur(person, period, parameters)
+    return (eligible_cpu & _categorie_est_service(categorie)) | (
+        eligible_ae & (activite == NatureActivite.services)
+    )
+
+
 def _droits_cpu(person, period, parameters):
     """Éligibilité et droits CPU avant droits complémentaires."""
     params = parameters(period).impot_revenu.regimes_professionnels
@@ -264,9 +331,7 @@ def _droits_cpu(person, period, parameters):
     # La nature de l'activité se déduit de la catégorie de l'article 40-I :
     # les onze catégories de services relèvent du plafond de 500 000 DH,
     # les activités commerciales, industrielles et artisanales de 2 M DH.
-    est_service = categorie == CategorieProfessionnelle.restauration_rapide
-    for value in SERVICES:
-        est_service = est_service | (categorie == value)
+    est_service = _categorie_est_service(categorie)
     chiffre_affaires = max_(person("chiffre_affaires_professionnel", period), 0)
     seuil = where(est_service, params.cpu.seuil_services, params.cpu.seuil_commercial)
     droits = chiffre_affaires * coefficient * params.cpu.taux
@@ -475,6 +540,71 @@ class impot_regimes_professionnels(Variable):
         return person("impot_contribution_professionnelle_unique", period) + person(
             "impot_auto_entrepreneur", period
         )
+
+
+class surplus_services_client_unique(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Surplus annuel de prestations de services réalisées avec un même "
+        "client au-delà du seuil par client (CGI arts. 40-I, 42 bis, "
+        "45 bis-II)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, articles 40-I, 42 bis, 45 bis-II
+
+    def formula(person, period, parameters):
+        ca_clients = person("chiffre_affaires_services_clients_depassant_seuil", period)
+        nb_clients = person("nombre_clients_services_depassant_seuil", period)
+        declares = (ca_clients != 0) | (nb_clients != 0)
+        if period.start.year < DEBUT_SERVICES_CLIENT_UNIQUE:
+            if declares.any():
+                raise ValueError(
+                    "Single-client service withholding is only modelled from 2023."
+                )
+            _guard_regimes_professionnels(person, period)
+            return person.filled_array(0.0)
+        eligible = _eligible_services_client_unique(person, period, parameters)
+        if (declares & ~eligible).any():
+            raise ValueError(
+                "Single-client service withholding is only modelled for CPU and "
+                "auto-entrepreneur service activities within their regime."
+            )
+        params = parameters(
+            period
+        ).impot_revenu.regimes_professionnels.services_client_unique
+        seuil = params.seuil_par_client
+        ca_clients = max_(ca_clients.astype(float64), 0.0)
+        nb_clients = max_(nb_clients.astype(float64), 0.0)
+        chiffre_affaires = max_(person("chiffre_affaires_professionnel", period), 0.0)
+        surplus = min_(
+            max_(ca_clients - nb_clients * seuil, 0.0),
+            max_(chiffre_affaires, 0.0),
+        )
+        return where(eligible, surplus, 0.0)
+
+
+class retenue_surplus_services_client_unique(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Retenue libératoire sur le surplus de prestations de services par "
+        "client (30 % en 2023-2026, 20 % à compter de 2027 ; CGI "
+        "art. 73-II-G-8° puis 73-II-F-17°)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, articles 73-II-G-8° et 73-II-F-17°
+
+    def formula(person, period, parameters):
+        surplus = person("surplus_services_client_unique", period)
+        if period.start.year < DEBUT_SERVICES_CLIENT_UNIQUE:
+            return person.filled_array(0.0)
+        taux = parameters(
+            period
+        ).impot_revenu.regimes_professionnels.services_client_unique.taux_surplus
+        return surplus * taux
 
 
 # --- Cotisation minimale IR (CGI, article 144, RNR / RNS) -------------------

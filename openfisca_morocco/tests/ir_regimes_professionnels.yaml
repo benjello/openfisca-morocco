@@ -351,6 +351,106 @@
       contribuable:
         impot_auto_entrepreneur: 0
 
+- name: CPU de services 2026 — client unique au seuil de 80 000 DH, aucun surplus
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        nature_activite_professionnelle: services
+        categorie_professionnelle: autres_prestations
+        chiffre_affaires_professionnel: 80000
+        chiffre_affaires_services_clients_depassant_seuil: 80000
+        nombre_clients_services_depassant_seuil: 1
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        surplus_services_client_unique: 0
+        retenue_surplus_services_client_unique: 0
+
+- name: CPU de services 2026 — client unique au-delà de 80 000 DH, retenue de 30 %
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        nature_activite_professionnelle: services
+        categorie_professionnelle: autres_prestations
+        chiffre_affaires_professionnel: 80001
+        chiffre_affaires_services_clients_depassant_seuil: 80001
+        nombre_clients_services_depassant_seuil: 1
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        surplus_services_client_unique: 1
+        retenue_surplus_services_client_unique: 0.30
+
+- name: Auto-entrepreneur de services 2026 — deux clients au-delà du seuil, retenue de 30 %
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: services
+        chiffre_affaires_professionnel: 180000
+        chiffre_affaires_services_clients_depassant_seuil: 180000
+        nombre_clients_services_depassant_seuil: 2
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        surplus_services_client_unique: 20000
+        retenue_surplus_services_client_unique: 6000
+
+- name: CPU de services 2027 — seuil porté à 100 000 DH, retenue de 20 %
+  period: 2027
+  absolute_error_margin: 0.02
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        nature_activite_professionnelle: services
+        categorie_professionnelle: autres_prestations
+        chiffre_affaires_professionnel: 100001
+        chiffre_affaires_services_clients_depassant_seuil: 100001
+        nombre_clients_services_depassant_seuil: 1
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        surplus_services_client_unique: 1
+        retenue_surplus_services_client_unique: 0.20
+
+- name: CPU de services 2023 — seuil de 80 000 DH et retenue de 30 %
+  period: 2023
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        nature_activite_professionnelle: services
+        categorie_professionnelle: autres_prestations
+        chiffre_affaires_professionnel: 80001
+        chiffre_affaires_services_clients_depassant_seuil: 80001
+        nombre_clients_services_depassant_seuil: 1
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        surplus_services_client_unique: 1
+        retenue_surplus_services_client_unique: 0.30
+
 # --- Repères 2022 : premier exercice des régimes unifiés --------------------
 
 - name: 2022 — CPU alimentation générale, coefficient de 6 % et droit de 2 280 DH

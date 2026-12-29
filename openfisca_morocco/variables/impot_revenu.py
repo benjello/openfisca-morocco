@@ -10,15 +10,22 @@ Pipeline encoded from the Code Général des Impôts (Loi n° 43-06):
   the base excluding benefits in cash or in kind
   (17 % capped at 24 000 DH in 2007–2008; 20 % capped at 28 000 DH in 2009;
   20 % capped at 30 000 DH from 2010 to 2022; 35 % up to 78 000 DH of gross
-  annual pay, 25 % above, both capped at 35 000 DH from 2023 to 2026; flat 45 %
-  capped at 35 000 DH from 2027, the 25 % rate being repealed); social
-  contributions are deducted separately, not from the forfait base
+  annual pay, 25 % above, both capped at 35 000 DH from 2023 to 2026, the
+  general schedule of article 59-I-A; flat 45 % capped at 35 000 DH from 2027,
+  the 25 % general rate being replaced and the special forfait of article
+  59-I-B abrogated); social contributions are deducted separately, not from the
+  forfait base
 - article 73-I: progressive annual scale on net taxable income (2007–2008,
   2009, 2010–2024 and 2025–2026 scales; 2027–2030 transitional scales of
   article 247-XXXXVII; 2031 target scale)
 - article 74: 180 DH deduction per dependent in 2007–2008, 360 DH from 2009 to
   2024, 500 DH in 2025, 600 DH in 2026 and 700 DH from 2027, capped at 6
-  dependents
+  dependents. The article 74-II conditions (spouse, children up to 21 or 25 in
+  studies, disability waiver and the exempt-bracket income ceiling) are computed
+  from 2007 from household roles and narrow declarations; the legacy
+  `nombre_personnes_a_charge` input still overrides the formula. The 27-year
+  age limit of the 2026 CGI finding aid is not encoded (point à vérifier), nor
+  are the woman-taxpayer clause and the first-day-of-next-month transitions.
 
 Salary and exempt remuneration inputs are monthly amounts. Annual totals can
 still be supplied and are divided between months by OpenFisca. The taxable
@@ -29,8 +36,15 @@ The monthly withholding pipeline (`salaire_net_imposable_mensuel` onwards)
 applies the same articles for **monthly** periods from 2007 (a modelling
 choice: the annual barème and deductions are prorated to the month). It is
 a payroll estimate and does not replace the annual assessment: only constant
-pay makes the twelve withholdings add up to the annual tax, and no annual
-regularisation is modelled.
+pay makes the twelve withholdings add up to the annual tax. The annual
+reconciliation outputs sum those withholdings (`ir_prelevement_source_annuel`),
+credit them and the non-liberatory rental withholding on the annual tax
+(`credit_retenues_ir`) and report the excess as a refund
+(`remboursement_retenues_ir`, CGI article 241 bis-I; enacting BO page point à
+vérifier). The complementary cotisation minimale stays outside the credit and
+is not refundable; liberatory withholdings, including the single-client service
+surplus, are excluded. `impot_sur_le_revenu` keeps its historical meaning and
+formula.
 """
 
 from numpy import float64, maximum as max_, minimum as min_, sum as sum_, where
@@ -51,6 +65,19 @@ from openfisca_morocco.debuts_modelisation import (
     DEBUT_REVENUS_FONCIERS,
 )
 from openfisca_morocco.entities import Household, Person
+
+
+def _plafond_tranche_exoneree(bareme):
+    """Upper bound of the zero-rate bracket of the annual barème.
+
+    Art. 74-II caps the dependent child's annual global income at the
+    exempt bracket of the art. 73-I scale. The bound is read from the scale
+    in force for the period (first threshold whose rate is above zero).
+    """
+    for seuil, taux in zip(bareme.thresholds, bareme.rates):
+        if taux > 0:
+            return seuil
+    return bareme.thresholds[-1]
 
 
 class salaire_brut_global(Variable):
@@ -140,12 +167,127 @@ class cotisations_sociales_obligatoires(Variable):
         return person("cotisations_sociales_salarie", period, options=[ADD])
 
 
+class conjoint_a_charge(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Conjoint à charge au sens de l'article 74-II du CGI"
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    # Entrée déclarative portée par le contribuable. L'appelant déclare son
+    # conjoint à charge pour un seul contribuable du ménage : la clause de la
+    # femme contribuable (art. 74-II) et la non-cumulation entre deux
+    # contribuables ne sont pas contrôlées par le modèle.
+
+
+class enfant_legalement_recueilli(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Enfant légalement recueilli au sens de l'article 74-II du CGI"
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    # Entrée déclarative portée par l'enfant. Un enfant déjà rattaché au rôle
+    # `children` du ménage n'a pas besoin de ce drapeau. Un membre du ménage
+    # marqué vrai est compté comme enfant à charge (même s'il relève du rôle
+    # `adults`) et ne réclame pas lui-même les autres enfants du ménage.
+
+
+class enfant_poursuit_etudes(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Enfant à charge poursuivant ses études (article 74-II du CGI)"
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    # Entrée déclarative portée par l'enfant : elle porte la limite d'âge de
+    # 25 ans au lieu de 21 ans (art. 74-II).
+
+
+class enfant_handicape_ir(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Enfant à charge en situation de handicap (article 74-II du CGI)"
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    # Entrée déclarative portée par l'enfant : la dérogation de l'article 74-II
+    # supprime la limite d'âge. Distincte de `enfant_handicape` (aide sociale
+    # directe). Le handicap ne dispense pas de la condition de revenu.
+
+
+class enfant_a_charge_ir(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Enfant à charge de l'article 74-II (rôle `children` ou enfant "
+        "légalement recueilli, limite d'âge de 21 ou 25 ans en cas d'études, "
+        "dérogation handicap, revenu annuel dans la tranche exonérée)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    def formula(person, period, parameters):
+        if period.start.year < DEBUT_BAREME_IR:
+            return person.filled_array(False)
+        params = parameters(period).impot_revenu.deduction_charges_famille
+        bareme = parameters(period).impot_revenu.bareme
+        plafond_revenu = _plafond_tranche_exoneree(bareme)
+        du_foyer = person.has_role(Household.CHILD) | person(
+            "enfant_legalement_recueilli", period
+        )
+        age = person("age", period.first_month)
+        handicap = person("enfant_handicape_ir", period)
+        etudes = person("enfant_poursuit_etudes", period)
+        limite_age = where(etudes, params.age_max_enfant_etudes, params.age_max_enfant)
+        age_ok = (age <= limite_age) | handicap
+        revenus = person("revenu_global_imposable", period)
+        return du_foyer & age_ok & (revenus <= plafond_revenu)
+
+
+class nombre_enfants_a_charge_ir(Variable):
+    value_type = int
+    entity = Household
+    definition_period = YEAR
+    label = "Nombre d'enfants à charge de l'article 74-II dans le ménage"
+    reference = "https://www.tax.gov.ma"  # CGI, article 74-II
+
+    def formula(household, period, parameters):
+        if period.start.year < DEBUT_BAREME_IR:
+            return household.filled_array(0)
+        return household.sum(household.members("enfant_a_charge_ir", period))
+
+
 class nombre_personnes_a_charge(Variable):
     value_type = int
     entity = Person
     definition_period = YEAR
-    label = "Nombre de personnes à charge (conjoint et enfants légitimes ou légalement recueillis)"
+    label = (
+        "Nombre de personnes à charge (conjoint déclaré et enfants "
+        "éligibles de l'article 74-II ; un nombre fourni en entrée reste "
+        "prioritaire)"
+    )
     reference = "https://www.tax.gov.ma"  # CGI, article 74
+
+    # Si l'appelant fournit `nombre_personnes_a_charge` en entrée, OpenFisca
+    # utilise sa valeur au lieu de cette formule (compatibilité ascendante).
+    # Sinon le nombre est dérivé des déclarations étroites et des rôles du
+    # ménage. Un enfant à charge du foyer ne réclame pas les enfants du ménage
+    # comme ses propres personnes à charge. Le plafond de six personnes est
+    # appliqué par `deduction_charges_famille`.
+    def formula(person, period, parameters):
+        if period.start.year < DEBUT_BAREME_IR:
+            return person.filled_array(0)
+        enfants = person.household("nombre_enfants_a_charge_ir", period)
+        conjoint = person("conjoint_a_charge", period).astype(int)
+        est_enfant_du_foyer = person.has_role(Household.CHILD) | person(
+            "enfant_legalement_recueilli", period
+        )
+        return conjoint + where(est_enfant_du_foyer, 0, enfants)
 
 
 class salaire_brut_imposable(Variable):
@@ -527,10 +669,12 @@ class impot_sur_le_revenu(Variable):
         deduction = person("deduction_charges_famille", period)
         reduction_pensions = person("reduction_ir_pensions_regimes_base", period)
         apres_deduction = max_(brut - deduction - reduction_pensions, 0)
-        # La retenue foncière est imputée sur l'impôt dû, sans restitution de
-        # l'excédent : le plancher à zéro borne déjà le crédit. Avec l'option
-        # libératoire, les loyers sont hors du barème et la retenue ne s'impute
-        # plus.
+        # La retenue foncière est imputée sur l'impôt dû et le plancher à zéro
+        # borne le crédit dans cette variable historique. L'excédent de retenue
+        # salariale ou foncière non libératoire est restitué séparément par
+        # `remboursement_retenues_ir` (CGI art. 241 bis-I ; page BO de
+        # l'article point à vérifier). Avec l'option libératoire, les loyers
+        # sont hors du barème et la retenue ne s'impute plus.
         retenue = where(
             person("option_foncier_liberatoire", period),
             0.0,
@@ -541,6 +685,140 @@ class impot_sur_le_revenu(Variable):
         # l'excédent reste acquis au Trésor et s'ajoute à l'IR dû.
         complement_cm = person("complement_cotisation_minimale_ir", period)
         return max_(apres_deduction - retenue, 0) + complement_cm
+
+
+class ir_prelevement_source_annuel(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = "Somme annuelle des douze retenues à la source mensuelles sur le salaire"
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        if period.start.year < DEBUT_RETENUE_MENSUELLE:
+            raise ValueError("Monthly IR withholding is only modelled from 2007.")
+        mois = period.get_subperiods(MONTH)
+        return sum_(
+            [person("ir_prelevement_source_mensuel", month) for month in mois],
+            axis=0,
+            dtype=float64,
+        )
+
+
+class impot_revenu_annuel_avant_retenues(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "IR annuel avant imputation des retenues à la source (impôt brut "
+        "moins déduction pour charges de famille et réduction des pensions, "
+        "plancher à zéro ; hors complément de cotisation minimale)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        brut = person("ir_brut", period)
+        deduction = person("deduction_charges_famille", period)
+        reduction_pensions = person("reduction_ir_pensions_regimes_base", period)
+        return max_(brut - deduction - reduction_pensions, 0)
+
+
+class retenue_fonciere_imputable(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Retenue à la source sur les revenus fonciers imputable sur l'IR "
+        "(nulle lorsque l'option libératoire est exercée)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 160 bis
+
+    def formula(person, period, parameters):
+        return where(
+            person("option_foncier_liberatoire", period),
+            0.0,
+            person("retenue_fonciere", period),
+        )
+
+
+class total_retenues_ir_imputables(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Total des retenues à la source imputables sur l'IR annuel "
+        "(retenues salariales des douze mois et retenue foncière non "
+        "libératoire)"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        return max_(
+            person("ir_prelevement_source_annuel", period)
+            + person("retenue_fonciere_imputable", period),
+            0,
+        )
+
+
+class credit_retenues_ir(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Crédit d'IR égal aux retenues à la source imputables, plafonné à "
+        "l'impôt annuel dû avant retenues"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        return min_(
+            person("impot_revenu_annuel_avant_retenues", period),
+            person("total_retenues_ir_imputables", period),
+        )
+
+
+class remboursement_retenues_ir(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Remboursement automatique de l'excédent des retenues à la source "
+        "imputables sur l'IR annuel"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        return max_(
+            person("total_retenues_ir_imputables", period)
+            - person("impot_revenu_annuel_avant_retenues", period),
+            0,
+        )
+
+
+class solde_ir_annuel_apres_retenues(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Solde informatif d'IR annuel après toutes les retenues imputables, "
+        "hors remboursement, plus le complément de cotisation minimale"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 241 bis-I (page BO à vérifier)
+
+    def formula(person, period, parameters):
+        solde_avant_cm = max_(
+            person("impot_revenu_annuel_avant_retenues", period)
+            - person("total_retenues_ir_imputables", period),
+            0,
+        )
+        return solde_avant_cm + person("complement_cotisation_minimale_ir", period)
 
 
 class salaire_brut_imposable_mensuel(Variable):

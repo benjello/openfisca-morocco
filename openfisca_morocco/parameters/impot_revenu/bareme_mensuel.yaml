@@ -63,10 +63,12 @@ metadata:
     centime ; faute de table mensuelle ou de règle de conversion publiée au
     Bulletin officiel). Neuf régimes couvrent 2007–2008, 2009, 2010–2024,
     2025–2026, 2027, 2028, 2029, 2030 (barèmes transitoires distincts) et 2031
-    et après. C'est une estimation de paie : la régularisation annuelle
-    et le crédit des retenues mensuelles ne sont pas modélisés. Avec un salaire
-    constant, les douze retenues totalisent l'impôt annuel ; avec un salaire
-    variable, non.
+    et après. C'est une estimation de paie : les variables séparées de
+    régularisation annuelle (`ir_prelevement_source_annuel`, `credit_retenues_ir`,
+    `remboursement_retenues_ir`, art. 241 bis-I ; page BO point à vérifier)
+    totalisent et créditent les douze retenues et restituent l'excédent. Avec un
+    salaire constant, les douze retenues totalisent l'impôt annuel ; avec un
+    salaire variable, non.
   reference:
     2007-01-01:
       - title: >-

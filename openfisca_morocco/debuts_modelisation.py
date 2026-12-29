@@ -170,6 +170,12 @@ parameter tree, but the 2014 and 2019 auto-entrepreneur effective dates and
 the 2021 CPU coefficient table remain ``point à vérifier``; those earlier
 values are documentary only."""
 
+DEBUT_SERVICES_CLIENT_UNIQUE = 2023
+"""First year of the liberatory withholding on annual service turnover above
+the per-client threshold
+(``impot_revenu.regimes_professionnels.services_client_unique.seuil_par_client``,
+LF 50-22 pour 2023, 80 000 DH / 30 %; LF 60-26 pour 2027, 100 000 DH / 20 %)."""
+
 DEBUT_COTISATIONS_INDEPENDANTS = 2019
 """First year of the independent workers' AMO and pension contributions
 (``prestations_sociales.cotisations.independants.amo.taux_forfaitaire``)."""

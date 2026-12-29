@@ -123,9 +123,23 @@ revenus_fonciers:
               seuil de 40 000 DH ; entrée en vigueur au 1er janvier 2025, art.
               8-IV §10 p. 2993), BO n° 7362 du 19 décembre 2024, p. 2986
             href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=36
+        2027-01-01:
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+              n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 160 bis,
+              seuil porté à 60 000 DH), BO n° 7568 bis du 11 décembre 2026
+              (texte arabe), p. 9549
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=21
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV
+              item 20 (entrée en vigueur de l'art. 160 bis au 1er janvier
+              2027), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9567
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=39
     values:
       2025-01-01:
         value: 40000.0
+      2027-01-01:
+        value: 60000.0
 
 capitaux_mobiliers:
   description: Revenus et profits de capitaux mobiliers à taux libératoire

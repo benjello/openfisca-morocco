@@ -371,3 +371,51 @@ def test_monthly_withholding_reconciles_with_annual_tax_2027_to_2031():
         ]
         assert annual_tax == pytest.approx(expected, abs=0.02)
         assert withheld == pytest.approx(annual_tax, abs=0.05)
+
+
+def test_annual_reconciliation_outputs_for_constant_salary_2026():
+    person = monthly(10000, period="2026-01")
+    person["salaire_brut_global"] = {
+        f"2026-{month:02d}": 10000 for month in range(1, 13)
+    }
+    simulation = simulate(person)
+    assert simulation.calculate("impot_sur_le_revenu", "2026")[0] == pytest.approx(
+        9000, abs=0.02
+    )
+    assert simulation.calculate("impot_revenu_annuel_avant_retenues", "2026")[
+        0
+    ] == pytest.approx(9000, abs=0.02)
+    assert simulation.calculate("ir_prelevement_source_annuel", "2026")[
+        0
+    ] == pytest.approx(9000, abs=0.05)
+    assert simulation.calculate("total_retenues_ir_imputables", "2026")[
+        0
+    ] == pytest.approx(9000, abs=0.05)
+    assert simulation.calculate("credit_retenues_ir", "2026")[0] == pytest.approx(
+        9000, abs=0.05
+    )
+    assert simulation.calculate("remboursement_retenues_ir", "2026")[0] == 0
+    assert simulation.calculate("solde_ir_annuel_apres_retenues", "2026")[
+        0
+    ] == pytest.approx(0, abs=0.02)
+
+
+def test_annual_reconciliation_refunds_single_month_excess_2026():
+    person = monthly(25000, period="2026-01")
+    simulation = simulate(person)
+    assert simulation.calculate("impot_sur_le_revenu", "2026")[0] == 0
+    assert simulation.calculate("impot_revenu_annuel_avant_retenues", "2026")[0] == 0
+    assert simulation.calculate("ir_prelevement_source_annuel", "2026")[
+        0
+    ] == pytest.approx(5887.50, abs=0.05)
+    assert simulation.calculate("credit_retenues_ir", "2026")[0] == 0
+    assert simulation.calculate("remboursement_retenues_ir", "2026")[
+        0
+    ] == pytest.approx(5887.50, abs=0.05)
+    assert simulation.calculate("solde_ir_annuel_apres_retenues", "2026")[0] == 0
+
+
+def test_annual_reconciliation_before_2007_raises():
+    simulation = simulate(monthly(6000, period="2006-12"))
+    with pytest.raises(ValueError, match="only modelled from 2007"):
+        simulation.calculate("ir_prelevement_source_annuel", "2006")
