@@ -166,8 +166,7 @@ withholdings (including the single-client service withholding) are excluded.
 | 73-I | Monthly progressive scale | `ir_brut_mensuel` | `impot_revenu.bareme_mensuel` | 2007-01-01 |
 | 74 | Monthly family-charge deduction | `deduction_charges_famille_mensuelle` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
 | 73-I–74 | Monthly withholding | `ir_prelevement_source_mensuel` | — | 2007-01-01 |
-| 241 bis-I | Annual reconciliation and refund of creditable salary and rental withholdings | `impot_revenu_annuel_avant_retenues`, `ir_prelevement_source_annuel`, `retenue_fonciere_imputable`, `total_retenues_ir_imputables`, `credit_retenues_ir`, `remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues` | — | 2007-01-01 (salary); 2026 (rental) |
-| 160 bis | Rental withholding exemption threshold (40,000 DH in 2026, 60,000 DH from 2027) applied to aggregate rents | `retenue_fonciere` | `impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue` | 2026-01-01 |
+| 241 bis-I | Annual reconciliation and refund of creditable salary and rental withholdings | `impot_revenu_annuel_avant_retenues`, `ir_prelevement_source_annuel`, `retenue_fonciere_imputable`, `total_retenues_ir_imputables`, `credit_retenues_ir`, `remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues` | — | 2007-01-01 (salary); 2025 (rental) |
 | 40-I, 42 bis, 45 bis-II, 73-II-G-8° / 73-II-F-17° | Single-client service surplus withholding (80,000 DH and 30 % in 2023–2026; 100,000 DH and 20 % from 2027) | `chiffre_affaires_services_clients_depassant_seuil`, `nombre_clients_services_depassant_seuil` (inputs), `surplus_services_client_unique`, `retenue_surplus_services_client_unique` | `impot_revenu.regimes_professionnels.services_client_unique` | 2023-01-01 |
 | 56–74 | Monthly net pay | `salaire_net_a_payer` | — | 2007-01-01 |
 | 25 | Global income; foreign income at gross | `revenu_global_imposable`, `revenu_etranger_imposable` | — | 2008-01-01 (foreign) |
@@ -175,7 +174,7 @@ withholdings (including the single-client service withholding) are excluded.
 | 61-II, 63, 65 | Property gains (profit, forfait, exemptions, 20 % rate) | `plus_value_immobiliere_imposable`, `impot_plus_value_immobiliere` | `impot_revenu.patrimoine` | 2007-01-01 |
 | 64-II, 64-IV | Rental net income and 20 % liberatory option | `revenu_foncier_net`, `impot_foncier_liberatoire` | `impot_revenu.revenus_categories.revenus_fonciers`, `impot_revenu.deductions_globales` | 2007-01-01 (option 2025-01-01) |
 | 66, 69, 73-II | Capital income and net gains (liberatory rates) | `impot_capitaux_mobiliers`, `impot_capitaux_etrangers` | `impot_revenu.revenus_categories.capitaux_mobiliers`, `impot_revenu.patrimoine` | 2007-01-01 (non-listed 2010; foreign capital 2008) |
-| 160 bis | Rental withholding (10 %/15 %, 40,000 DH dispensation) | `retenue_fonciere` | `impot_revenu.revenus_categories.revenus_fonciers` | 2025-01-01 |
+| 160 bis | Rental withholding (10 %/15 %, exemption threshold 40,000 DH in 2025–2026 and 60,000 DH from 2027) applied to aggregate rents | `retenue_fonciere` | `impot_revenu.revenus_categories.revenus_fonciers` | 2025-01-01 |
 
 The figures, for reference:
 

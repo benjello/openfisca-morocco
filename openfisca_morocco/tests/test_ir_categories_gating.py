@@ -87,7 +87,7 @@ def test_rental_withholding_before_2025_raises_even_for_negative_input():
 
 
 def test_rental_withholding_boundaries_in_2025_and_2026():
-    cases = (
+    cases_2025_2026 = (
         (-5_000, 0),
         (0, 0),
         (40_000, 0),
@@ -96,11 +96,24 @@ def test_rental_withholding_boundaries_in_2025_and_2026():
         (120_000, 18_000),
         (150_000, 22_500),
     )
-    for year in ("2025", "2026", "2027"):
-        for rent, expected in cases:
+    for year in ("2025", "2026"):
+        for rent, expected in cases_2025_2026:
             assert calculate_scalar(
                 year, "retenue_fonciere", revenus_fonciers_bruts=rent
             ) == pytest.approx(expected)
+    cases_2027 = (
+        (-5_000, 0),
+        (0, 0),
+        (60_000, 0),
+        (60_001, 6_000.1),
+        (119_999, 11_999.9),
+        (120_000, 18_000),
+        (150_000, 22_500),
+    )
+    for rent, expected in cases_2027:
+        assert calculate_scalar(
+            "2027", "retenue_fonciere", revenus_fonciers_bruts=rent
+        ) == pytest.approx(expected)
 
 
 def test_liberatory_rental_option_guard_and_computation():
@@ -921,15 +934,17 @@ def test_zero_input_ir_returns_zero_across_2007_to_2027():
         )
 
 
-def test_rental_withholding_reconciliation_before_2026_raises():
+def test_rental_withholding_reconciliation_in_2025():
     simulation = simulate("2025", revenus_fonciers_bruts=42_000)
-    for variable in (
-        "retenue_fonciere_imputable",
-        "total_retenues_ir_imputables",
-        "remboursement_retenues_ir",
-    ):
-        with pytest.raises(ValueError, match="Rental income"):
-            simulation.calculate(variable, "2025")
+    assert simulation.calculate("retenue_fonciere_imputable", "2025")[
+        0
+    ] == pytest.approx(4_200)
+    assert simulation.calculate("total_retenues_ir_imputables", "2025")[
+        0
+    ] == pytest.approx(4_200)
+    assert simulation.calculate("remboursement_retenues_ir", "2025")[
+        0
+    ] == pytest.approx(4_200)
 
     simulation = simulate("2025")
     for variable in (

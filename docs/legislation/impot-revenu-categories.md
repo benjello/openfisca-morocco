@@ -12,7 +12,7 @@ deduction. The salarial pipeline runs from 2007 (see the historical scales in
 |---|---|---|
 | Professional | `revenu_professionnel_net` | Net profit under the *résultat net réel* (from 2007) or *simplifié* (from 2022), supplied as an input (CGI arts. 30–39) |
 | Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II, from 2007); pre-2019 withholding rates and the 30,000 DH rental exemption are not encoded |
-| Rental withholding | `retenue_fonciere` | From 2025 only: 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH in 2026 and 60,000 DH from 2027 (arts. 73-II-B-5°, C-4°, 160 bis; LF n° 60-24, LF n° 60-26 art. 7-I); non-liberatory excess is refundable through the annual reconciliation outputs; pre-2025 rental inputs raise when withholding is read |
+| Rental withholding | `retenue_fonciere` | From 2025 only: 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH in 2025–2026 and 60,000 DH from 2027 (arts. 73-II-B-5°, C-4°, 160 bis; LF n° 60-24, LF n° 60-26 art. 7-I); non-liberatory excess is refundable through the annual reconciliation outputs; pre-2025 rental inputs raise when withholding is read |
 | Pensions | `pension_nette_imposable_annuelle` | Historical art. 60-I abatements from 2007; 50 % IR reduction on base schemes in 2025 (LF 60-24 art. 8-IV-8); base-scheme and CIMR group-contract pensions exempt from 2026 (arts. 57-27°, 60-I, 73-I) |
 | Dividends | `dividendes_bruts` | 10 % in 2007–2012, 15 % in 2013–2024, 12.5 % in 2025, 11.25 % in 2026 and 10 % from 2027 (art. 73-II-B/C, 247-XXXVII-C; the 2023–2024 profit-year schedule is not modelled) |
 | Fixed-income interest | `interets_bruts` | 30 % liberatory from 2007 (art. 73-II-G-3°) |
@@ -84,7 +84,7 @@ mid-year changes effective on the first day of the next month are also out.
 | 74 | partial — family deduction and art. 74-II eligibility computed from roles and narrow declarations; 27-year rule unverified, woman-taxpayer clause and mid-month transitions out |
 | 75–81 | partial — the family reductions are imputed on the pension withholding (75); other reductions, the 80 % foreign-pension reduction (76) and related rules out |
 | 82–86 | out — declaration and payment procedure |
-| 160 bis | partial — rental withholding 40,000 DH (2026) / 60,000 DH (2027) dispensation applied to a person's aggregate rents; per-payer disaggregation and art. 15 ter out |
+| 160 bis | partial — rental withholding 40,000 DH (2025–2026) / 60,000 DH (2027) dispensation applied to a person's aggregate rents; per-payer disaggregation and art. 15 ter out |
 | 241 bis-I | modelled — annual reconciliation and automatic refund of creditable salary and rental withholdings (BO page *point à vérifier*) |
 
 ## Professional regimes
@@ -351,7 +351,7 @@ otherwise due; the separate reconciliation outputs (`total_retenues_ir_imputable
 rental withholding and refund the excess under CGI art. 241 bis-I (BO page
 *point à vérifier*). Under `option_foncier_liberatoire` the withholding is
 outside the credit and refund and only `impot_foncier_liberatoire` applies.
-The 40,000 DH dispensation applies in 2026 and 60,000 DH from 2027 (LF n° 60-26
+The 40,000 DH dispensation applies in 2025–2026 and 60,000 DH from 2027 (LF n° 60-26
 art. 7-I), applied to the gross rents of each person, although art. 160 bis
 grants it per payer: two payers each paying 30,000 DH are dispensed by law but
 produce a 6,000 DH withholding here, now refundable through the annual

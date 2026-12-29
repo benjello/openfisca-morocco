@@ -330,15 +330,17 @@ def test_pre_2007_reconciliation_raises(variable):
         simulation.calculate(variable, "2006")
 
 
-def test_pre_2026_rental_withholding_refund_raises():
+def test_rental_withholding_refund_in_2025():
     simulation = _simulate({"revenus_fonciers_bruts": 42_000}, 2025)
-    for variable in (
-        "retenue_fonciere_imputable",
-        "total_retenues_ir_imputables",
-        "remboursement_retenues_ir",
-    ):
-        with pytest.raises(ValueError, match="Rental income"):
-            simulation.calculate(variable, "2025")
+    assert simulation.calculate("retenue_fonciere_imputable", "2025")[0] == (
+        pytest.approx(4_200)
+    )
+    assert simulation.calculate("total_retenues_ir_imputables", "2025")[0] == (
+        pytest.approx(4_200)
+    )
+    assert simulation.calculate("remboursement_retenues_ir", "2025")[0] == (
+        pytest.approx(4_200)
+    )
 
     simulation = _simulate({"revenus_fonciers_bruts": 0}, 2025)
     assert simulation.calculate("remboursement_retenues_ir", "2025")[0] == 0
