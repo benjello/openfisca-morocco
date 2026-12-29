@@ -1,0 +1,175 @@
+# Pension minimale du régime général du RCAR.
+#
+# Dahir portant loi n° 1-77-216, art. 35 bis (loi n° 91-12, BO n° 6156 AR du
+# 30 mai 2013, p. 4390 : minimum à compter du 1er juillet 2012, 5 ans de
+# services) ; décret n° 2-13-437 du 1er juillet 2013, art. 37 bis (1 000 DH,
+# BO n° 6176 AR, p. 5720) ; loi n° 96-15 (BO n° 6496 FR du 1er septembre 2016,
+# p. 1384 ; BO n° 6495 bis AR, pp. 6446-6447) : 1 200 DH du 1er septembre au
+# 31 décembre 2016, 1 350 DH en 2017, 1 500 DH au 1er janvier 2018 pour 10 ans
+# et plus, 1 000 DH de 5 à moins de 10 ans.
+# SAMCR de 24 000 DH : la pension calculée (2 % par année) reste sous le minimum.
+
+- name: RCAR minimum, juin 2012, aucun plancher avant le 1er juillet 2012
+  period: 2012-06
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2012: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2012: 24000
+    annees_services_valables_rcar:
+      2012: 12
+    age_liquidation_rcar:
+      2012: 60
+  output:
+    pension_retraite_rcar: 480  # 24 000 × 24 % / 12
+
+- name: RCAR minimum, juillet 2012, 1 000 DH (loi 91-12, effet au 1er juillet 2012)
+  period: 2012-07
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2012: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2012: 24000
+    annees_services_valables_rcar:
+      2012: 12
+    age_liquidation_rcar:
+      2012: 60
+  output:
+    pension_retraite_rcar: 1000
+
+- name: RCAR minimum, juillet 2012, 7 ans de services, 1 000 DH (montant unique avant la loi 96-15)
+  period: 2012-07
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2012: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2012: 24000
+    annees_services_valables_rcar:
+      2012: 7
+    age_liquidation_rcar:
+      2012: 60
+  output:
+    pension_retraite_rcar: 1000
+
+- name: RCAR minimum, octobre 2016, palier transitoire de 1 200 DH
+  period: 2016-10
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2016: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2016: 24000
+    annees_services_valables_rcar:
+      2016: 12
+    age_liquidation_rcar:
+      2016: 60
+  output:
+    pension_retraite_rcar: 1200
+
+- name: RCAR minimum, 2017, palier transitoire de 1 350 DH
+  period: 2017-03
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2017: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2017: 24000
+    annees_services_valables_rcar:
+      2017: 12
+    age_liquidation_rcar:
+      2017: 60
+  output:
+    pension_retraite_rcar: 1350
+
+- name: RCAR minimum, 2017, 7 ans de services, 1 000 DH (le palier ne vaut qu'à partir de 10 ans)
+  period: 2017-03
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2017: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2017: 24000
+    annees_services_valables_rcar:
+      2017: 7
+    age_liquidation_rcar:
+      2017: 60
+  output:
+    pension_retraite_rcar: 1000
+
+- name: RCAR minimum, 2018, 12 ans de services, 1 500 DH
+  period: 2018-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2018: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2018: 24000
+    annees_services_valables_rcar:
+      2018: 12
+    age_liquidation_rcar:
+      2018: 60
+  output:
+    pension_retraite_rcar: 1500
+
+- name: RCAR minimum, 2018, 7 ans de services, 1 000 DH
+  period: 2018-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2018: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2018: 24000
+    annees_services_valables_rcar:
+      2018: 7
+    age_liquidation_rcar:
+      2018: 60
+  output:
+    pension_retraite_rcar: 1000
+
+- name: RCAR minimum, 2018, 4 ans de services, pas de minimum (moins de 5 ans)
+  period: 2018-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2018: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2018: 24000
+    annees_services_valables_rcar:
+      2018: 4
+    age_liquidation_rcar:
+      2018: 60
+  output:
+    pension_retraite_rcar: 160  # 24 000 × 8 % / 12
+
+- name: RCAR minimum, 2018, pension d'invalidité de 12 ans de services, 1 500 DH
+  period: 2018-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2018: invalidite
+    salaire_annuel_moyen_carriere_rcar:
+      2018: 24000
+    annees_services_valables_rcar:
+      2018: 12
+    age_liquidation_rcar:
+      2018: 50
+  output:
+    pension_retraite_rcar: 1500  # 24 000 × 44 % / 12 = 880, relevée au minimum
+
+- name: RCAR minimum, 2018, pension supérieure au minimum inchangée
+  period: 2018-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2018: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2018: 120000
+    annees_services_valables_rcar:
+      2018: 30
+    age_liquidation_rcar:
+      2018: 60
+  output:
+    pension_retraite_rcar: 6000  # 120 000 × 60 % / 12

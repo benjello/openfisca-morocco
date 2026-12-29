@@ -215,7 +215,9 @@ def test_rcar_and_survivants_negative_inputs_clamped():
         pension_reference_survivants=("month", -3000),
         nombre_conjoints_survivants=("month", 1),
     )
-    assert _value(rcar_neg, "pension_retraite_rcar") == 0
+    # The negative SAMCR is clamped to 0; the 30-year pension is then raised
+    # to the legal minimum (1 500 DH from 2018, loi 96-15, art. 35 bis).
+    assert _value(rcar_neg, "pension_retraite_rcar") == 1500
     assert _value(surv_neg, "pension_survivants_cnss") == 0
 
 
