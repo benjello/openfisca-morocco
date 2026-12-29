@@ -39,6 +39,21 @@
   output:
     pension_retraite_rcar: 1000
 
+- name: RCAR minimum, juillet 2012, 7 ans de services, 1 000 DH (montant unique avant la loi 96-15)
+  period: 2012-07
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2012: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2012: 24000
+    annees_services_valables_rcar:
+      2012: 7
+    age_liquidation_rcar:
+      2012: 60
+  output:
+    pension_retraite_rcar: 1000
+
 - name: RCAR minimum, octobre 2016, palier transitoire de 1 200 DH
   period: 2016-10
   absolute_error_margin: 0.01

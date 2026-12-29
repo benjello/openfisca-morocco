@@ -688,10 +688,18 @@ class pension_retraite_rcar(Variable):
         # years of valid service; the full amount needs ten years. Death in
         # service, the cumul rule and survivors' pensions are not modelled.
         minimum = parametres.pension_minimale
-        montant_minimum = where(
-            annees >= minimum.duree_plein_montant_annees,
-            minimum.plus_de_10_ans,
-            minimum.moins_de_10_ans,
-        )
+        mois = (period.start.year, period.start.month)
+        if mois < (2012, 7):
+            return pension
+        if mois < (2016, 9):
+            # Until loi 96-15, the single minimum (1 000 DH) applied to every
+            # duration of at least five years.
+            montant_minimum = minimum.moins_de_10_ans
+        else:
+            montant_minimum = where(
+                annees >= minimum.duree_plein_montant_annees,
+                minimum.plus_de_10_ans,
+                minimum.moins_de_10_ans,
+            )
         ouvre_minimum = annees >= minimum.duree_minimum_annees
         return where(ouvre_minimum, max_(pension, montant_minimum), pension)
