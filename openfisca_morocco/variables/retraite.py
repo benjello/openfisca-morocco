@@ -32,6 +32,7 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.debuts_modelisation import (
     DEBUT_REVALORISATION_CNSS_2002,
+    DEBUT_REVALORISATION_CNSS_2006,
     DEBUT_REVALORISATION_CNSS_2020,
     DEBUT_TAUX_REVALORISATION_RCAR,
 )
@@ -177,6 +178,25 @@ class pension_cnss_servie_avant_2002(Variable):
     reference = CNSS
 
 
+class pension_cnss_servie_avant_2007_08(Variable):
+    """Pension CNSS d'invalidité, de vieillesse ou de survivants liquidée avant 2007-08-01.
+
+    Drapeau de statut historique : il indique que la pension a été liquidée
+    avant le premier jour du mois qui suit la publication au BO (12 juillet
+    2007) du décret n° 2-07-235, soit avant le 1er août 2007 (art. 2), et donc
+    qu'elle bénéficie de la hausse de 4 % due à compter du 1er janvier 2006.
+    Par défaut `False` : aucune majoration n'est ajoutée à une pension
+    liquidée à partir du 1er août 2007.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Pension CNSS liquidée avant le 1er août 2007 (statut historique)"
+    reference = CNSS
+
+
 class pension_cnss_servie_avant_2020(Variable):
     """Pension CNSS d'invalidité ou de vieillesse en vigueur avant 2020-01-01.
 
@@ -213,6 +233,25 @@ class pension_reference_survivants_servie_avant_2002(Variable):
     reference = CNSS
 
 
+class pension_reference_survivants_servie_avant_2007_08(Variable):
+    """Pension de référence des survivants liquidée avant le 1er août 2007.
+
+    Drapeau de statut historique pour la pension du défunt servant de base à
+    la pension de survivants (Décret n° 2-07-235, art. 1er et 2). Par défaut
+    `False`.
+    """
+
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Pension de référence des survivants liquidée avant le 1er août 2007 "
+        "(statut historique)"
+    )
+    reference = CNSS
+
+
 class pension_reference_survivants_servie_avant_2020(Variable):
     """Pension de référence des survivants en vigueur avant le 1er janvier 2020.
 
@@ -232,12 +271,15 @@ class pension_reference_survivants_servie_avant_2020(Variable):
     reference = CNSS
 
 
-def _revaloriser_pension_cnss(montant, period, parameters, avant_2002, avant_2020):
-    """Apply the CNSS 2002 (+100 DH) and 2020 (+5 %, floor 100 DH) increases.
+def _revaloriser_pension_cnss(
+    montant, period, parameters, avant_2002, avant_2007_08, avant_2020
+):
+    """Apply the CNSS 2002 (+100 DH), 2006 (+4 %) and 2020 (+5 %, floor 100 DH) increases.
 
-    Only positive entitlements flagged as already in payment are uplifted; a
-    zero pension stays zero. Parameter access is guarded before each decree's
-    first effect date so old periods do not raise.
+    Applied in that order. Only positive entitlements flagged as already in
+    payment are uplifted; a zero pension stays zero. Parameter access is
+    guarded before each decree's first effect date so old periods do not
+    raise.
     """
     if (
         period.start.year,
@@ -250,6 +292,15 @@ def _revaloriser_pension_cnss(montant, period, parameters, avant_2002, avant_202
         montant + cnss.revalorisation_2002.montant_mensuel,
         montant,
     )
+    if (
+        period.start.year,
+        period.start.month,
+    ) >= DEBUT_REVALORISATION_CNSS_2006:
+        base = where(
+            avant_2007_08 & (base > 0),
+            base * (1 + cnss.revalorisation_2006.taux),
+            base,
+        )
     if period.start.year < DEBUT_REVALORISATION_CNSS_2020:
         return base
     parametres_2020 = cnss.revalorisation_2020
@@ -299,6 +350,7 @@ class pension_vieillesse_cnss(Variable):
             period,
             parameters,
             person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2007_08", period),
             person("pension_cnss_servie_avant_2020", period),
         )
 
@@ -320,6 +372,7 @@ class pension_vieillesse_cnss(Variable):
             period,
             parameters,
             person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2007_08", period),
             person("pension_cnss_servie_avant_2020", period),
         )
 
@@ -383,6 +436,7 @@ class pension_vieillesse_cnss(Variable):
             period,
             parameters,
             person("pension_cnss_servie_avant_2002", period),
+            person("pension_cnss_servie_avant_2007_08", period),
             person("pension_cnss_servie_avant_2020", period),
         )
 
@@ -437,7 +491,21 @@ def _formule_invalidite_cnss(person, period, parameters, minimum=None):
         period,
         parameters,
         person("pension_cnss_servie_avant_2002", period),
+        person("pension_cnss_servie_avant_2007_08", period),
         person("pension_cnss_servie_avant_2020", period),
+    )
+
+
+def _reference_survivants_revalorisee(person, period, parameters):
+    """Deceased's pension, floored at 0 and uplifted by the 2002/2006/2020 increases."""
+    reference = max_(person("pension_reference_survivants", period), 0.0)
+    return _revaloriser_pension_cnss(
+        reference,
+        period,
+        parameters,
+        person("pension_reference_survivants_servie_avant_2002", period),
+        person("pension_reference_survivants_servie_avant_2007_08", period),
+        person("pension_reference_survivants_servie_avant_2020", period),
     )
 
 
@@ -449,7 +517,12 @@ class pension_survivants_cnss(Variable):
     label = "Pension de survivants mensuelle servie par la CNSS"
     reference = CNSS
 
-    def formula(person, period, parameters):
+    def formula_1972_10_01(person, period, parameters):
+        """Dahir n° 1-72-184 art. 60 and 61 as enacted (BO 3121, 1972).
+
+        Shares are per orphan; the total may not exceed the deceased's pension
+        (art. 61), each category being reduced proportionally.
+        """
         parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
         conjoints = max_(person("nombre_conjoints_survivants", period), 0)
         doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
@@ -459,18 +532,31 @@ class pension_survivants_cnss(Variable):
             + doubles * parametres.part_orphelin_pere_et_mere
             + simples * parametres.part_orphelin_pere_ou_mere
         )
-        # Article 61: the total may not exceed the deceased's pension; each
-        # category is reduced proportionally when the shares exceed 100 %.
-        reference = max_(person("pension_reference_survivants", period), 0.0)
-        reference = _revaloriser_pension_cnss(
-            reference,
-            period,
-            parameters,
-            person("pension_reference_survivants_servie_avant_2002", period),
-            person("pension_reference_survivants_servie_avant_2020", period),
-        )
+        reference = _reference_survivants_revalorisee(person, period, parameters)
         reduction = where(parts > 1, 1 / max_(parts, 1), 1.0)
         return reference * parts * reduction
+
+    def formula_2004_11_08(person, period, parameters):
+        """Loi n° 17-02, BO n° 5263 (AR) of 8 Nov 2004, pp. 3879-3880.
+
+        New art. 60: orphans' pension computed for all orphans together, at
+        50 % (orphans of father and mother) or 25 % (orphans of father or
+        mother), i.e. one share per category, not per head; art. 3 repeals
+        art. 61, so there is no ceiling at the deceased's pension. The text
+        does not say how the two categories combine: both shares are added
+        (modelling choice, to be checked with the CNSS).
+        """
+        parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
+        conjoints = max_(person("nombre_conjoints_survivants", period), 0)
+        doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
+        simples = max_(person("nombre_orphelins_pere_ou_mere", period), 0)
+        parts = (
+            where(conjoints > 0, parametres.part_conjoint, 0.0)
+            + where(doubles > 0, parametres.part_orphelin_pere_et_mere, 0.0)
+            + where(simples > 0, parametres.part_orphelin_pere_ou_mere, 0.0)
+        )
+        reference = _reference_survivants_revalorisee(person, period, parameters)
+        return reference * parts
 
 
 # ---------------------------------------------------------------------------

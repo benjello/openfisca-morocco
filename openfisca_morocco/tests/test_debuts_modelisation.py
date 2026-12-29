@@ -174,6 +174,10 @@ LIES_A_UN_PARAMETRE = [
         "prestations_sociales.retraites.cnss.revalorisation_2002",
     ),
     (
+        "DEBUT_REVALORISATION_CNSS_2006",
+        "prestations_sociales.retraites.cnss.revalorisation_2006",
+    ),
+    (
         "DEBUT_REVALORISATION_CNSS_2020",
         "prestations_sociales.retraites.cnss.revalorisation_2020",
     ),

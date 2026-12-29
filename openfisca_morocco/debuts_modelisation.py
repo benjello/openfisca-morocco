@@ -293,6 +293,11 @@ DEBUT_REVALORISATION_CNSS_2002 = (2001, 7)
 (``prestations_sociales.retraites.cnss.revalorisation_2002``, Décret
 n° 2-01-2847 art. 4, effect 1 July 2001)."""
 
+DEBUT_REVALORISATION_CNSS_2006 = (2006, 1)
+"""First month of the CNSS 2006 +4 % revalorisation
+(``prestations_sociales.retraites.cnss.revalorisation_2006``, Décret
+n° 2-07-235 art. 1er, effect 1 January 2006)."""
+
 DEBUT_REVALORISATION_CNSS_2020 = 2020
 """First year of the CNSS 2020 +5 % / 100 DH revalorisation
 (``prestations_sociales.retraites.cnss.revalorisation_2020``, Décret
