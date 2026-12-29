@@ -117,7 +117,7 @@ taux:
       Donation entre vifs hors du cercle familial, au taux de la nature du bien
       transmis
     metadata:
-      label_ar: الهبة بين الأحياء خارج الدائرة العائلية، بالسعر المطبق على طبيعة المال المنقول ملكيته
+      label_ar: الهبة بين الأحياء خارج الدائرة العائلية، بالسعر المطبق حسب طبيعة المال المفوت
 
     immeuble_bati:
       description: Donation d'un immeuble bâti (article 133-I-F-1°)

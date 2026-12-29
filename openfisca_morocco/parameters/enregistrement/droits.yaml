@@ -346,13 +346,13 @@ enregistrement:
 conservation_fonciere:
   description: Droits de conservation foncière (Décret n° 2-16-375)
   metadata:
-    label_ar: رسوم المحافظة العقارية (المرسوم رقم 2-16-375)
+    label_ar: وجيبات المحافظة العقارية (المرسوم رقم 2-16-375)
 
   taux:
     description: Droit ad valorem applicable à l'inscription d'un droit réel
     unit: /1
     metadata:
-      label_ar: الواجب النسبي المطبق على تقييد حق عيني
+      label_ar: الوجيبة بحسب القيمة المطبقة على تقييد حق عيني
       reference:
         2016-07-21:
           - title: >-
@@ -368,7 +368,7 @@ conservation_fonciere:
     description: Droit fixe par propriété pour l'inscription d'un droit réel
     unit: currency-MAD
     metadata:
-      label_ar: الواجب الثابت عن كل عقار بالنسبة لتقييد حق عيني
+      label_ar: الوجيبة الثابتة عن كل عقار بالنسبة لتقييد حق عيني
       reference:
         2016-07-21:
           - title: >-
@@ -402,7 +402,7 @@ conservation_fonciere:
       (chapitre IV-H-1)
     unit: currency-MAD
     metadata:
-      label_ar: الواجب الثابت لشهادة الملكية، إجراء مستقل واختياري (الفصل IV-H-1)
+      label_ar: الوجيبة الثابتة لشهادة الملكية، إجراء مستقل واختياري (الفصل IV-H-1)
       reference:
         2016-07-21:
           - title: >-

@@ -192,7 +192,7 @@ indemnite_perte_emploi:
 prestations_familiales:
   description: Allocations familiales versées aux salariés ayant des enfants à charge
   metadata:
-    label_ar: التعويضات العائلية الممنوحة للأجراء الذين لهم أطفال في الكفالة
+    label_ar: التعويضات العائلية الممنوحة للأجراء الذين لهم أولاد في الكفالة
   employeur:
     description: Part patronale allocations familiales (6,40 % sans plafond ; historique depuis 1961)
     unit: /1

@@ -268,7 +268,7 @@ cpu:
     metiers_techniques:
       description: Coefficient de la contribution professionnelle unique pour « Services — mécanicien, réparateur électronique, activités artistiques, moulin » (article 40-I)
       metadata:
-        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — ميكانيكي، مصلح إلكتروني، أنشطة فنية، مطحنة » (المادة 40-I)
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — ميكانيكي، مصلح الأجهزة الإلكترونية، أنشطة فنية، مطحنة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie metiers_techniques, BO n° 7049 bis du 20 décembre 2021, p. 2618

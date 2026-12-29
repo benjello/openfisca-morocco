@@ -201,7 +201,7 @@ tarif_communal:
       Zones à niveau d'équipement intermédiaire disposant au moins de voirie,
       de réseaux d'électricité et d'eau (depuis le 12 juin 2025)
     metadata:
-      label_ar: المناطق ذات مستوى التجهيز المتوسط التي تتوفر على الأقل على الطرق وشبكات الكهرباء والماء (منذ 12 يونيو 2025)
+      label_ar: المناطق متوسطة التجهيز التي تتوفر على الأقل على الطرق وشبكات الكهرباء والماء (منذ 12 يونيو 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement intermédiaire
       unit: currency-MAD/m2
@@ -242,7 +242,7 @@ tarif_communal:
       quasi-totale de services et réseaux publics essentiels (depuis le
       12 juin 2025)
     metadata:
-      label_ar: المناطق ذات مستوى التجهيز الضعيف، التي تتميز بالغياب التام أو شبه التام للخدمات والشبكات العمومية الأساسية (منذ 12 يونيو 2025)
+      label_ar: المناطق ضعيفة التجهيز، التي تتميز بالغياب التام أو شبه التام للخدمات والشبكات العمومية الأساسية (منذ 12 يونيو 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement faible
       unit: currency-MAD/m2

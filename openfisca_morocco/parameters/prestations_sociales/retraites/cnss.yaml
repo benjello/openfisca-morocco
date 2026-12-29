@@ -293,7 +293,7 @@ vieillesse:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
     metadata:
-      label_ar: مدة التأمين التي يرفع بعدها المعدل (3240 يوما)
+      label_ar: مدة التأمين التي ترفع بعدها النسبة (3240 يوما)
       reference:
         1972-10-01:
           - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
@@ -398,7 +398,7 @@ invalidite:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
     metadata:
-      label_ar: مدة التأمين التي يرفع بعدها المعدل (3240 يوما)
+      label_ar: مدة التأمين التي ترفع بعدها النسبة (3240 يوما)
       reference:
         1972-10-01:
           - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
