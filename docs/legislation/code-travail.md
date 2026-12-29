@@ -200,7 +200,7 @@ abusive-dismissal damages — but **not** the article 53 severance.
 The loss-of-employment allowance mentioned in article 59 is not quantified by
 the Code du travail. It is operated through the CNSS *indemnité pour perte
 d'emploi* (IPE) created by loi n° 03-14, which is already modelled in
-`variables/indemnite_perte_emploi.py` and documented in
+`variables/prestations/contributives/indemnite_perte_emploi.py` and documented in
 [`indemnite-perte-emploi.md`](indemnite-perte-emploi.md). No separate
 employer-paid variable is added, and the two modules are not automatically
 summed, to avoid double counting. The optional article 255 offset of leave

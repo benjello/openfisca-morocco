@@ -127,7 +127,7 @@ The periods of every variable family are:
 | `age` | `MONTH` | Age at the start of the month, in completed years. |
 | `salaire_brut_global`, `elements_exoneres` | `MONTH` | Gross remuneration (computed as `salaire_de_base + prime_anciennete_legale` unless supplied directly) and exempt elements, used for IR. |
 | `salaire_brut` | `MONTH` | The salary base subject to CNSS/AMO contributions for that month. |
-| All other variables in `variables/cotisations_sociales.py` | `MONTH` | Monthly employee/employer contributions, pension AMO contributions and employer cost; CNSS ceilings and pension thresholds apply separately each month. |
+| All other variables in `variables/prelevements_obligatoires/cotisations_sociales.py` | `MONTH` | Monthly employee/employer contributions, pension AMO contributions and employer cost; CNSS ceilings and pension thresholds apply separately each month. |
 | `cotisations_pensions` | `YEAR` | Sum of the monthly AMO contributions withheld on CNSS and RCAR pensions (`cotisation_amo_pensions`, CGI art. 59-III), or an explicit input. |
 | `cotisations_sociales_obligatoires` | `YEAR` | Sum of monthly employee contributions, or an explicit annual deduction override (including other mandatory contributions). |
 | `nombre_personnes_a_charge` | `YEAR` | Count of spouse and dependent children used for the annual IR deduction, computed from the art. 74-II declarations (`conjoint_a_charge`, `enfant_legalement_recueilli`, `enfant_poursuit_etudes`, `enfant_handicape_ir`) unless supplied as an input; never divided by twelve. |
@@ -141,7 +141,7 @@ The periods of every variable family are:
 | `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | `MONTH` | CNSS family-allowance wage condition (current `salaire_brut` against the fixed pre-2008 threshold, then 60 % of the non-agricultural monthly SMIG or the monthly SMAG when `secteur_agricole` is true; waived for CNSS old-age/invalidity pensioners from 1983-04-01 and IPE recipients from 2014-12-01; seasonal workers use the explicit 1/12 or 1/6 average inputs with no current-salary fallback) and the caller-declared 108-day affiliation flag (true by default). |
 | `enfant_scolarise_cnss`, `enfant_apprenti_cnss`, `enfant_etudes_superieures_cnss`, `enfant_handicape_cnss`, `enfant_handicape_sans_revenu_cnss`, `enfant_charge_exclusive_effective_cnss`, `pere_ressources_insuffisantes_handicape_cnss`, `enfant_fille_ou_soeur_cnss`, `travailleur_saisonnier_af`, `reside_au_maroc` | `MONTH` | CNSS eligibility/status flags and inputs; declare them for every month they apply, because a one-month value does not carry over. The charge-exclusive and father-resource flags default `True` for backward compatibility; the girl/sister and seasonal flags default `False`. |
 | `salaire_moyen_saisonnier_12_mois_af`, `salaire_moyen_saisonnier_6_mois_af` | `MONTH` | Caller-supplied seasonal monthly averages (1/12 of previous-year wages used 2002-04 to 2008-06; 1/6 of preceding six months used from 2008-07), in MAD, default 0.0; negative values are clipped to 0. |
-| Monthly variables in `variables/tva.py` | `MONTH` | Company declaration amounts, physical quantities, category choices and calculated TVA for that month. |
+| Monthly variables in `variables/prelevements_obligatoires/fiscalite_indirecte/tva.py` | `MONTH` | Company declaration amounts, physical quantities, category choices and calculated TVA for that month. |
 | Annual TVA turnover inputs, `chiffre_affaires_taxable_annuel`, `chiffre_affaires_total_declare`, `prorata_deduction_calcule` | `YEAR` | Calendar-year turnover detail and Article 104-I prorata; the prior year's prorata applies to monthly deductions. |
 
 The monthly withholding subtracts `cotisations_sociales_salarie`, which is
@@ -325,20 +325,22 @@ openfisca_morocco/
 │   ├── impot_societes/         # IS rates and cotisation minimale
 │   └── tva/                    # dated rates 2004-2026, transitional schedules
 ├── variables/
-│   ├── aide_sociale_directe.py # ASD monthly household estimate
-│   ├── aide_rentree_scolaire.py # ASD September school-return allowance
-│   ├── aide_speciale_enfants_places.py # ASD special allowance for placed children
-│   ├── prime_exceptionnelle_asd.py # ASD exceptional allowance after a CNSS declaration
-│   ├── allocations_familiales.py # CNSS family allowances
-│   ├── cotisations_sociales.py # CNSS and AMO contributions (employee & employer)
-│   ├── enregistrement.py       # registration and conservation duties
-│   ├── impot_revenu.py         # the IR pipeline
-│   ├── ir_deductions_globales.py # article 28 deductions and rental option
-│   ├── ir_patrimoine.py        # property, foreign capital and foreign income
-│   ├── ir_regimes_professionnels.py # simplified, CPU, auto-entrepreneur and net-réel regimes
-│   ├── impot_societes.py       # IS and cotisation minimale
-│   ├── tva.py                  # monthly company TVA declaration
-│   └── demographics.py         # birth, age
+│   ├── caracteristiques_socio_demographiques/
+│   │   └── demographics.py     # birth, age
+│   ├── prelevements_obligatoires/
+│   │   ├── cotisations_sociales.py # CNSS and AMO contributions (employee & employer)
+│   │   ├── impot_societes.py   # IS and cotisation minimale
+│   │   ├── impot_revenu/
+│   │   │   ├── irpp.py         # the IR pipeline
+│   │   │   ├── deductions.py   # article 28 deductions and rental option
+│   │   │   └── revenus_categoriels/ # patrimoine.py (property, foreign capital and income), regimes_professionnels.py (simplified, CPU, auto-entrepreneur, net-réel), pensions.py
+│   │   ├── fiscalite_indirecte/ # tva.py (monthly company TVA declaration), droits_enregistrement.py (registration and conservation duties), transmissions_gratuites.py, autres_droits.py
+│   │   └── fiscalite_locale/   # taxes_locales.py, taxes_locales_indirectes.py
+│   ├── prestations/
+│   │   ├── contributives/      # allocations_familiales.py (CNSS family allowances), indemnite_perte_emploi.py, prestations_court_terme.py, remboursement_amo.py
+│   │   └── non_contributives/  # aide_sociale_directe.py (ASD monthly household estimate), aide_rentree_scolaire.py, aide_speciale_enfants_places.py, prime_exceptionnelle_asd.py
+│   ├── revenus/remplacement/retraite.py # CNSS and RCAR pensions
+│   └── marche_travail.py       # Code du travail pay items (SMIG/SMAG, severance, overtime, leave)
 ├── reforms/
 │   ├── reforme_bareme_ir.py    # pre-2025 IR scale
 │   └── reforme_tva.py          # normal VAT rate at 18 %

@@ -31,7 +31,7 @@ relevance, and non-duplication of existing modules).
 - **Finding:** Morocco does **not** levy a general financial-transaction tax or
   registration duty on Casablanca Stock Exchange equity trades (CGI art. 129
   exempts listed-share transfers). Equity capital gains (*profits de capitaux
-  mobiliers*) are already modelled in `impot_revenu.py` (`impot_plus_values`:
+  mobiliers*) are already modelled in `irpp.py` (`impot_plus_values`:
   15 % for listed shares under CGI art. 73-II-C-1°, 20 % for unlisted shares
   under art. 73-II-F-2°), and dividends are modelled via `impot_dividendes`
   (arts. 73-II-B-7° and 247-XXXVII-C). Stock-exchange brokerage and AMMC fees

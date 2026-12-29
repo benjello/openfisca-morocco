@@ -1,0 +1,1 @@
+"""Variables: caracteristiques socio demographiques."""

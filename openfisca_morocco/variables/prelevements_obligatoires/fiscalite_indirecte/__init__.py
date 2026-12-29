@@ -1,0 +1,1 @@
+"""Variables: fiscalite indirecte."""

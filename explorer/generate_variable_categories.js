@@ -15,15 +15,21 @@ const modules = config.modules || {}
 const overrides = config.overrides || {}
 const classPattern = /^class\s+([a-z0-9_]+)\s*\(\s*Variable\s*\)\s*:/gm
 
+// Variables live in nested sub-packages: walk the tree, keyed by module stem.
+const listModules = dir => fs.readdirSync(dir, {withFileTypes: true})
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .flatMap(e => e.isDirectory()
+    ? listModules(path.join(dir, e.name))
+    : (e.name.endsWith('.py') && e.name !== '__init__.py' ? [path.join(dir, e.name)] : []))
+
 const result = {}
-for (const entry of fs.readdirSync(variablesDir).sort()) {
-  if (!entry.endsWith('.py') || entry === '__init__.py') continue
-  const stem = entry.slice(0, -3)
+for (const file of listModules(variablesDir)) {
+  const stem = path.basename(file, '.py')
   const moduleCategory = modules[stem]
   if (!moduleCategory) {
     throw new Error(`Module '${stem}' is missing from ${configPath}`)
   }
-  const source = fs.readFileSync(path.join(variablesDir, entry), 'utf8')
+  const source = fs.readFileSync(file, 'utf8')
   let match
   while ((match = classPattern.exec(source)) !== null) {
     const varName = match[1]

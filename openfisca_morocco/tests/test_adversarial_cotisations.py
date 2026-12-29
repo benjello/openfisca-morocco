@@ -287,7 +287,7 @@ def test_variables_metadata_and_types():
     from openfisca_core.periods import MONTH, YEAR
 
     from openfisca_morocco.entities import Person
-    from openfisca_morocco.variables.cotisations_sociales import (
+    from openfisca_morocco.variables.prelevements_obligatoires.cotisations_sociales import (
         cotisation_amo_employeur,
         cotisation_amo_salarie,
         cotisation_cnss_employeur,
@@ -297,7 +297,7 @@ def test_variables_metadata_and_types():
         cout_employeur,
         salaire_brut,
     )
-    from openfisca_morocco.variables.impot_revenu import (
+    from openfisca_morocco.variables.prelevements_obligatoires.impot_revenu.irpp import (
         cotisations_sociales_obligatoires,
     )
 

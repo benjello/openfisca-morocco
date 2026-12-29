@@ -108,7 +108,7 @@ The income-tax treatment is documented in
 [income categories](impot-revenu-categories.md#pensions-and-life-annuities):
 the CNSS and RCAR base pensions are exempt from 2026, other schemes are taxed
 after the article 60-I abatement, and the withholding is computed in
-`impot_pensions.py`. This page covers the pension amounts only.
+`revenus_categoriels/pensions.py`. This page covers the pension amounts only.
 
 ## What is not modelled
 

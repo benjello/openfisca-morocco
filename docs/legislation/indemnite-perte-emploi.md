@@ -84,7 +84,7 @@ notice indemnity under article 51 and a loss-of-employment allowance. The Code
 does not quantify that allowance. It is the CNSS *indemnité pour perte
 d'emploi* created by loi n° 03-14 and modelled on this page. The package
 computes the employer-side notice indemnity and abusive-dismissal damages in
-`code_travail.py`, and the CNSS IPE here; the two modules are **not
+`marche_travail.py`, and the CNSS IPE here; the two modules are **not
 automatically summed**, so the caller should add them explicitly without
 counting the IPE twice. Article 60 of the Code excludes the article 59 items
 (notice indemnity and abusive-dismissal damages) for an employee entitled to
@@ -118,5 +118,5 @@ article 53 severance remains due. The IPE has its own pension exclusion
   covers the IPE contribution; this page covers the benefit only.
 - **No automatic combination with Labour Code termination pay.** Add the IPE
   to any notice indemnity or abusive-dismissal damages computed by
-  `code_travail.py` explicitly, and do not count it twice as both the Code
+  `marche_travail.py` explicitly, and do not count it twice as both the Code
   article 59 allowance and the separate CNSS benefit.
