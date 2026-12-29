@@ -1,19 +1,31 @@
 # Droits d'enregistrement et droits de conservation foncière.
 #
-# Sources : Code Général des Impôts (édition 2026), article 133 ; lois de
-# finances n° 38-07 pour 2008 (6 %, BO n° 5591 bis), n° 22-12 pour 2012
-# (4 %, BO n° 6048), n° 73-16 pour 2017 (5 %, BO n° 6577 bis), n° 115-12 pour
-# 2013 (droit fixe de 1 000 DH et seuil de
-# 500 000 DH, BO n° 6113 bis), n° 65-20 pour 2021 (0,5 %, BO n° 6944 bis) et
-# n° 50-25 pour 2026 (supplément de 2 %, BO n° 7465 bis) ; Décret n° 2-16-375
-# (BO n° 6484 du 21 juillet 2016) pour la conservation foncière.
+# Sources : Code Général des Impôts (BO n° 5487 bis du 1er janvier 2007),
+# articles 129 à 135, et lois de finances :
+# - n° 38-07 pour 2008 (BO n° 5591 bis), taux applicables au 1er janvier 2008 ;
+# - n° 22-12 pour 2012 (BO n° 6048), taux de 4 % pour les immeubles bâtis et
+#   les terrains nus, actes à compter du 17 mai 2012 ;
+# - n° 115-12 pour 2013 (BO n° 6113 bis), droit fixe de 1 000 DH et seuil de
+#   500 000 DH (date d'effet non confirmée, point à vérifier) ;
+# - n° 73-16 pour 2017 (BO n° 6577 bis), taux de 5 % pour les terrains nus,
+#   actes à compter du 12 juin 2017 (folios imprimés à vérifier) ;
+# - n° 68-17 pour 2018 (BO n° 6633 bis), exonération des apports en numéraire,
+#   taux de 1 % pour les apports en capital et exonérations hôtelières,
+#   applicables au 1er janvier 2018 ;
+# - n° 65-20 pour 2021 (BO n° 6944 bis), taux de 0,5 % pour les apports en
+#   capital, applicable au 1er janvier 2021 ;
+# - n° 50-25 pour 2026 (BO n° 7465 bis), supplément de 2 % pour prix non
+#   acquitté par un moyen traçable, actes à compter du 1er juillet 2026.
+# Décret n° 2-16-375 (BO n° 6484 du 21 juillet 2016) pour la conservation
+# foncière (date d'effet et folios imprimés à vérifier).
 #
 # Taux 2026 : 4 % pour les locaux construits (133-I-F-1°), 5 % pour les
 # terrains nus (133-I-G-1°), 6 % pour les fonds de commerce (133-I-A-1°),
 # 0,5 % pour les apports non exonérés (133-I-H). Les apports en numéraire purs
-# et simples sont exonérés par l'article 129-IV-23° ; les constitutions dont le
-# capital souscrit total n'excède pas 500 000 DH et qui comportent un apport non
-# exonéré paient un droit fixe de 1 000 DH (article 135-I-1°).
+# et simples sont exonérés à compter de 2018 par l'article 129-IV-23° ; les
+# constitutions dont le capital souscrit total n'excède pas 500 000 DH et qui
+# comportent un apport non exonéré paient un droit fixe de 1 000 DH (article
+# 135-I-1°) depuis 2013.
 
 description: Droits d'enregistrement et de conservation foncière
 documentation: |-
@@ -23,7 +35,7 @@ documentation: |-
   (article 133-III, à partir du 1er juillet 2026) et les tarifs de conservation
   foncière (décret 2-16-375). Une opération est modélisée à la fois ; les
   exonérations propres à certains actes ou acquéreurs ne sont couvertes que
-  lorsqu'elles sont encodées.
+  lorsqu'elles sont encodées. Les taux et droits sont datés de 2007 à 2026.
 
 enregistrement:
   description: Droits proportionnels et droits fixes d'enregistrement
@@ -35,6 +47,18 @@ enregistrement:
     unit: /1
     metadata:
       reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-B-3° et 4° — taux de 2,5 %
+              pour les immeubles bâtis et les terrains nus, BO n° 5487 bis du
+              1er janvier 2007, p. 64
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+              133-I-B (taux de 3 % pour les immeubles bâtis, applicable au
+              1er janvier 2008), p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
         2012-05-17:
           - title: >-
               Loi de finances n° 22-12 pour 2012, art. 7-I et 7-III-8, BO n° 6048
@@ -42,6 +66,10 @@ enregistrement:
               actes conclus à compter de la publication au BO), pp. 1996 et 1999
             href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=10
     values:
+      2007-01-01:
+        value: 0.025
+      2008-01-01:
+        value: 0.03
       2012-05-17:
         value: 0.04
 
@@ -50,6 +78,17 @@ enregistrement:
     unit: /1
     metadata:
       reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-B-3° et 4° — taux de 2,5 %
+              pour les terrains nus, BO n° 5487 bis du 1er janvier 2007, p. 64
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+              133-I-B (taux de 3 % pour les terrains nus, applicable au
+              1er janvier 2008), p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
         2012-05-17:
           - title: >-
               Loi de finances n° 22-12 pour 2012, art. 7-I et 7-III-8, BO n° 6048
@@ -62,9 +101,14 @@ enregistrement:
               Loi de finances n° 73-16 pour 2017, art. 6-I et 6-V-15, BO n° 6577
               bis du 12 juin 2017 — abrogation de l'art. 133-I-F-2° et création
               de l'art. 133-I-G (taux de 5 % applicable aux actes conclus à
-              compter de la publication au BO), pp. 693 et 713
+              compter de la publication au BO), pp. 693 et 713 — folios
+              imprimés à vérifier (point à vérifier)
             href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6577-bis_Fr.pdf#page=21
     values:
+      2007-01-01:
+        value: 0.025
+      2008-01-01:
+        value: 0.03
       2012-05-17:
         value: 0.04
       2017-06-12:
@@ -75,29 +119,111 @@ enregistrement:
     unit: /1
     metadata:
       reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-A-1° — taux de 5 % pour les
+              fonds de commerce, BO n° 5487 bis du 1er janvier 2007, p. 63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=63
         2008-01-01:
           - title: >-
               Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article 133-I-A
-              (taux de 6 %), p. 1757
+              (taux de 6 %, applicable au 1er janvier 2008), p. 1757
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
     values:
+      2007-01-01:
+        value: 0.05
       2008-01-01:
         value: 0.06
 
+  marchandises_stock:
+    description: >-
+      Taux applicable aux marchandises en stock cédées avec un fonds de
+      commerce, lorsqu'elles font l'objet d'un inventaire détaillé et d'une
+      estimation séparée (CGI art. 133-I-C-10°)
+    unit: /1
+    metadata:
+      reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-C-10° — taux de 1 % pour
+              les marchandises en stock, BO n° 5487 bis du 1er janvier 2007,
+              p. 64
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+              133-I-C-10° (taux de 1,5 %, applicable au 1er janvier 2008),
+              p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+    values:
+      2007-01-01:
+        value: 0.01
+      2008-01-01:
+        value: 0.015
+
+  biens_meubles:
+    description: >-
+      Taux applicable aux biens meubles (part du passif affectant les apports
+      correspondant à des biens meubles, CGI art. 133-I-H)
+    unit: /1
+    metadata:
+      reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-B-5° — taux de 2,5 % pour
+              les biens meubles, BO n° 5487 bis du 1er janvier 2007, p. 64
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=64
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+              133-I-B-5° (taux de 3 %, applicable au 1er janvier 2008), p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+    values:
+      2007-01-01:
+        value: 0.025
+      2008-01-01:
+        value: 0.03
+
   constitution_societe:
     description: >-
-      Taux applicable aux apports non exonérés lors d'une constitution ou
+      Taux applicable aux apports en capital lors d'une constitution ou d'une
       augmentation de capital ; minimum de perception de 1 000 DH (art. 133-II)
     unit: /1
     metadata:
       reference:
+        2007-01-01:
+          - title: >-
+              Code Général des Impôts, article 133-I-D-8° — taux de 0,5 % pour
+              les apports en capital, BO n° 5487 bis du 1er janvier 2007, p. 65
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article
+              133-I-D-8° (taux de 1,5 %, applicable au 1er janvier 2008),
+              p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
+        2018-01-01:
+          - title: >-
+              Loi de finances n° 68-17 pour 2018, BO n° 6633 bis du 28 décembre
+              2017 — articles 129-IV-23°, 133-I-D-10° et 133-I-H (taux de 1 %
+              pour les apports en capital et exonération des apports en
+              numéraire, applicables au 1er janvier 2018), pages PDF 17 à 19 et
+              entrée en vigueur page PDF 33 — folios imprimés à vérifier
+              (point à vérifier)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_Fr.pdf#page=17
         2021-01-01:
           - title: >-
               Loi de finances n° 65-20 pour 2021, BO n° 6944 bis du 18 décembre
               2020 — article 133-I-H (taux de 0,5 %, sous réserve de l'article
-              129-IV-23°), p. 2051
+              129-IV-23°, applicable au 1er janvier 2021), p. 2051
             href: https://www.sgg.gov.ma/BO/bo_fr/2020/BO_6944-bis_Fr.pdf#page=27
     values:
+      2007-01-01:
+        value: 0.005
+      2008-01-01:
+        value: 0.015
+      2018-01-01:
+        value: 0.01
       2021-01-01:
         value: 0.005
 
@@ -105,7 +231,7 @@ enregistrement:
     description: >-
       Droit fixe applicable lorsque le capital souscrit total (apports en
       numéraire et apports non exonérés) n'excède pas 500 000 DH et qu'un
-      apport non exonéré est présent (article 135-I-1°)
+      apport non exonéré est présent (article 135-I-1°) ; à partir de 2013
     unit: currency-MAD
     metadata:
       reference:
@@ -113,7 +239,9 @@ enregistrement:
           - title: >-
               Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — droit fixe de
               1 000 DH pour un capital souscrit total ≤ 500 000 DH (CGI, article
-              135-I-1°), p. 3028
+              135-I-1°), p. 3028 — date d'entrée en vigueur non confirmée
+              (point à vérifier) ; date du 1er janvier 2013 retenue comme choix
+              de modélisation
             href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
     values:
       2013-01-01:
@@ -127,7 +255,10 @@ enregistrement:
         2013-01-01:
           - title: >-
               Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — seuil de
-              500 000 DH de capital souscrit total (CGI, article 135-I-1°), p. 3028
+              500 000 DH de capital souscrit total (CGI, article 135-I-1°),
+              p. 3028 — date d'entrée en vigueur non confirmée (point à
+              vérifier) ; date du 1er janvier 2013 retenue comme choix de
+              modélisation
             href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
     values:
       2013-01-01:
@@ -141,7 +272,7 @@ enregistrement:
     metadata:
       reference:
         2007-01-01:
-          - title: Code Général des Impôts, article 133-II — minimum de 1 000 DH pour les actes de constitution, BO n° 5487 bis du 1er janvier 2007, p. 63
+          - title: Code Général des Impôts, article 133-II — minimum de 1 000 DH pour les actes de constitution, BO n° 5487 bis du 1er janvier 2007, p. 65
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
     values:
       2007-01-01:
@@ -155,7 +286,7 @@ enregistrement:
     metadata:
       reference:
         2007-01-01:
-          - title: Code Général des Impôts, article 133-II — minimum de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 63
+          - title: Code Général des Impôts, article 133-II — minimum de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 65
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
     values:
       2007-01-01:
@@ -205,7 +336,10 @@ conservation_fonciere:
     metadata:
       reference:
         2016-07-21:
-          - title: Décret n° 2-16-375, chapitre II-A — droit ad valorem de 1,5 %, BO n° 6484 du 21 juillet 2016, p. 1223
+          - title: >-
+              Décret n° 2-16-375, chapitre II-A — droit ad valorem de 1,5 %,
+              BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+              imprimé à vérifier (point à vérifier)
             href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
@@ -217,7 +351,10 @@ conservation_fonciere:
     metadata:
       reference:
         2016-07-21:
-          - title: Décret n° 2-16-375, chapitre II-A — droit fixe de 100 DH, BO n° 6484 du 21 juillet 2016, p. 1223
+          - title: >-
+              Décret n° 2-16-375, chapitre II-A — droit fixe de 100 DH,
+              BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+              imprimé à vérifier (point à vérifier)
             href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
@@ -229,7 +366,10 @@ conservation_fonciere:
     metadata:
       reference:
         2016-07-21:
-          - title: Décret n° 2-16-375, chapitre II-A — minimum de 500 DH, BO n° 6484 du 21 juillet 2016, p. 1223
+          - title: >-
+              Décret n° 2-16-375, chapitre II-A — minimum de 500 DH,
+              BO n° 6484 du 21 juillet 2016, p. 1223 — date d'effet et folio
+              imprimé à vérifier (point à vérifier)
             href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
@@ -243,7 +383,10 @@ conservation_fonciere:
     metadata:
       reference:
         2016-07-21:
-          - title: Décret n° 2-16-375, chapitre IV-H-1 — certificat de 100 DH, BO n° 6484 du 21 juillet 2016, p. 1225
+          - title: >-
+              Décret n° 2-16-375, chapitre IV-H-1 — certificat de 100 DH,
+              BO n° 6484 du 21 juillet 2016, p. 1225 — date d'effet et folio
+              imprimé à vérifier (point à vérifier)
             href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=47
     values:
       2016-07-21:

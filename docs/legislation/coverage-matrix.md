@@ -67,7 +67,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Registration duties and land-conservation fees on acts, acquisitions and company capital | `modeled` | `droits_enregistrement*` (2021+) | CGI arts. 133, 135; Décret 2-16-375 | #262 |
+| Registration duties and land-conservation fees on acts, acquisitions and company capital | `modeled` | `droits_enregistrement*` (2007+), `frais_conservation_fonciere*` (2016+) | CGI 2007–2026 arts. 127–155; Lois 38-07, 22-12, 115-12, 73-16, 68-17, 65-20, 50-25; Décret 2-16-375 | #262 |
 | Inheritance and donation duties | `modeled` | `droits_transmission_gratuite`, `droits_mutation_par_deces` (2026+); there is no inheritance tax, only registration duties on donations and succession acts | CGI 2026, arts. 127–135 | #262 |
 
 ## Local taxes
