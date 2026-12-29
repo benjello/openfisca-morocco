@@ -105,6 +105,14 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_ENREGISTREMENT",
         "enregistrement.droits.enregistrement.constitution_societe",
     ),
+    (
+        "DEBUT_CONSERVATION_FONCIERE",
+        "enregistrement.droits.conservation_fonciere.taux",
+    ),
+    (
+        "DEBUT_DROIT_FIXE_CONSTITUTION",
+        "enregistrement.droits.enregistrement.droit_fixe_constitution",
+    ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
@@ -143,6 +151,8 @@ SANS_PARAMETRE = {
     "DEBUT_IS_TAUX_PROPORTIONNELS_2022",
     "DEBUT_CESSATION_TEMPORAIRE_CM",
     "DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS",
+    "DEBUT_EXONERATIONS_LF_68_17",
+    "DEBUT_EXONERATIONS_ARTICLE_129_NON_DATEES",
 }
 
 # A period start compared with a number is a start guard that bypasses

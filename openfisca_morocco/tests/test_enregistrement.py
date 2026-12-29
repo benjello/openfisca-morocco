@@ -71,19 +71,23 @@ def test_non_exempt_contribution_above_500k_pays_half_percent():
     ) == pytest.approx(5_000)
 
 
-def test_conservation_before_2021_raises():
-    situation = {
-        "persons": {"Gerant": {}},
-        "companies": {
-            "Societe": {
-                "membres": ["Gerant"],
-                "valeur_bien_acquis_societe": {2020: 1_000_000},
-            }
-        },
-    }
-    simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
-    with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere_societe", "2020")
+def test_conservation_before_2016_is_zero_and_2016_uses_the_published_tariff():
+    before = _company_at(
+        2015,
+        type_acquisition_immobiliere_societe="immeuble_bati",
+        valeur_bien_acquis_societe=1_000_000,
+    )
+    assert (
+        float(before.calculate("frais_conservation_fonciere_societe", "2015")[0]) == 0
+    )
+    boundary = _company_at(
+        2016,
+        type_acquisition_immobiliere_societe="immeuble_bati",
+        valeur_bien_acquis_societe=1_000_000,
+    )
+    assert float(
+        boundary.calculate("frais_conservation_fonciere_societe", "2016")[0]
+    ) == pytest.approx(15_100)
 
 
 def test_fixed_duty_boundary_at_500_000():
@@ -159,30 +163,34 @@ def _company_at(year, **inputs):
 
 
 @pytest.mark.parametrize(
-    ("output", "input_name", "value"),
+    ("input_name", "value"),
     [
-        ("droits_enregistrement", "valeur_bien_acquis", 1_000_000),
-        (
-            "droits_enregistrement",
-            "type_acquisition_immobiliere",
-            "immeuble_bati",
-        ),
-        ("droits_enregistrement", "paiement_par_moyen_tracable", False),
-        ("droits_enregistrement", "demande_certificat_propriete", True),
-        ("frais_conservation_fonciere", "valeur_bien_acquis", 1_000_000),
-        (
-            "frais_conservation_fonciere",
-            "type_acquisition_immobiliere",
-            "immeuble_bati",
-        ),
-        ("frais_conservation_fonciere", "paiement_par_moyen_tracable", False),
-        ("frais_conservation_fonciere", "demande_certificat_propriete", True),
+        ("valeur_bien_acquis", 1_000_000),
+        ("type_acquisition_immobiliere", "immeuble_bati"),
+        ("paiement_par_moyen_tracable", False),
+        ("demande_certificat_propriete", True),
+        ("valeur_bien_acquis_2", 1_000_000),
     ],
 )
-def test_household_single_input_before_2021_raises(output, input_name, value):
-    simulation = _household_at(2020, **{input_name: value})
-    with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2020")
+def test_household_single_registration_input_before_2007_raises(input_name, value):
+    simulation = _household_at(2006, **{input_name: value})
+    with pytest.raises(ValueError, match="Registration duties"):
+        simulation.calculate("droits_enregistrement", "2006")
+
+
+@pytest.mark.parametrize(
+    ("input_name", "value"),
+    [
+        ("valeur_bien_acquis", 1_000_000),
+        ("type_acquisition_immobiliere", "immeuble_bati"),
+        ("paiement_par_moyen_tracable", False),
+        ("demande_certificat_propriete", True),
+        ("valeur_bien_acquis_2", 1_000_000),
+    ],
+)
+def test_household_conservation_inputs_before_2016_return_zero(input_name, value):
+    simulation = _household_at(2015, **{input_name: value})
+    assert float(simulation.calculate("frais_conservation_fonciere", "2015")[0]) == 0
 
 
 @pytest.mark.parametrize(
@@ -205,24 +213,9 @@ def test_household_single_input_before_2021_raises(output, input_name, value):
             True,
         ),
         (
-            "frais_conservation_fonciere_societe",
-            "valeur_bien_acquis_societe",
+            "droits_enregistrement_societe",
+            "valeur_bien_acquis_societe_2",
             1_000_000,
-        ),
-        (
-            "frais_conservation_fonciere_societe",
-            "type_acquisition_immobiliere_societe",
-            "immeuble_bati",
-        ),
-        (
-            "frais_conservation_fonciere_societe",
-            "paiement_par_moyen_tracable_societe",
-            False,
-        ),
-        (
-            "frais_conservation_fonciere_societe",
-            "demande_certificat_propriete_societe",
-            True,
         ),
         (
             "droits_enregistrement_constitution_societe",
@@ -234,28 +227,58 @@ def test_household_single_input_before_2021_raises(output, input_name, value):
             "apport_capital_numeraires",
             1_000_000,
         ),
+        (
+            "droits_enregistrement_constitution_societe",
+            "apport_capital_prime_emission",
+            1_000_000,
+        ),
+        (
+            "droits_enregistrement_constitution_societe",
+            "passif_apport_immeuble_bati",
+            1_000_000,
+        ),
     ],
 )
-def test_company_single_input_before_2021_raises(output, input_name, value):
-    simulation = _company_at(2020, **{input_name: value})
-    with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2020")
+def test_company_single_registration_input_before_2007_raises(
+    output, input_name, value
+):
+    simulation = _company_at(2006, **{input_name: value})
+    with pytest.raises(ValueError, match="Registration duties"):
+        simulation.calculate(output, "2006")
 
 
-def test_household_default_before_2021_returns_zero():
-    simulation = _household_at(2020)
-    assert float(simulation.calculate("droits_enregistrement", "2020")[0]) == 0
-    assert float(simulation.calculate("frais_conservation_fonciere", "2020")[0]) == 0
+@pytest.mark.parametrize(
+    ("input_name", "value"),
+    [
+        ("valeur_bien_acquis_societe", 1_000_000),
+        ("type_acquisition_immobiliere_societe", "immeuble_bati"),
+        ("paiement_par_moyen_tracable_societe", False),
+        ("demande_certificat_propriete_societe", True),
+        ("valeur_bien_acquis_societe_2", 1_000_000),
+    ],
+)
+def test_company_conservation_inputs_before_2016_return_zero(input_name, value):
+    simulation = _company_at(2015, **{input_name: value})
+    assert (
+        float(simulation.calculate("frais_conservation_fonciere_societe", "2015")[0])
+        == 0
+    )
 
 
-def test_company_default_before_2021_returns_zero():
-    simulation = _company_at(2020)
-    for variable in (
-        "droits_enregistrement_societe",
-        "frais_conservation_fonciere_societe",
-        "droits_enregistrement_constitution_societe",
-    ):
-        assert float(simulation.calculate(variable, "2020")[0]) == 0
+def test_defaults_before_modelled_starts_return_zero():
+    for year in (2006, 2015, 2020):
+        household = _household_at(year)
+        assert float(household.calculate("droits_enregistrement", str(year))[0]) == 0
+        assert (
+            float(household.calculate("frais_conservation_fonciere", str(year))[0]) == 0
+        )
+        company = _company_at(year)
+        for variable in (
+            "droits_enregistrement_societe",
+            "frais_conservation_fonciere_societe",
+            "droits_enregistrement_constitution_societe",
+        ):
+            assert float(company.calculate(variable, str(year))[0]) == 0
 
 
 def test_household_registration_guard_is_vectorized_over_entities():
@@ -265,13 +288,13 @@ def test_household_registration_guard_is_vectorized_over_entities():
             "clean": {"adults": ["Clean"]},
             "dirty": {
                 "adults": ["Dirty"],
-                "valeur_bien_acquis": {2020: 1_000_000},
+                "valeur_bien_acquis": {2006: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement", "2020")
+        simulation.calculate("droits_enregistrement", "2006")
 
 
 def test_company_registration_and_capital_guards_are_vectorized():
@@ -281,13 +304,13 @@ def test_company_registration_and_capital_guards_are_vectorized():
             "clean": {"membres": ["Gerant1"]},
             "dirty": {
                 "membres": ["Gerant2"],
-                "type_acquisition_immobiliere_societe": {2020: "immeuble_bati"},
+                "type_acquisition_immobiliere_societe": {2006: "immeuble_bati"},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement_societe", "2020")
+        simulation.calculate("droits_enregistrement_societe", "2006")
 
     situation = {
         "persons": {"Gerant1": {}, "Gerant2": {}},
@@ -295,29 +318,31 @@ def test_company_registration_and_capital_guards_are_vectorized():
             "clean": {"membres": ["Gerant1"]},
             "cash": {
                 "membres": ["Gerant2"],
-                "apport_capital_numeraires": {2020: 1_000_000},
+                "apport_capital_numeraires": {2006: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement_constitution_societe", "2020")
+        simulation.calculate("droits_enregistrement_constitution_societe", "2006")
 
 
-def test_conservation_guards_are_vectorized_over_entities():
+def test_conservation_pre_2016_inputs_are_zero_over_entities():
     situation = {
         "persons": {"Clean": {}, "Dirty": {}},
         "households": {
             "clean": {"adults": ["Clean"]},
             "dirty": {
                 "adults": ["Dirty"],
-                "valeur_bien_acquis": {2020: 1_000_000},
+                "type_acquisition_immobiliere": {2015: "immeuble_bati"},
+                "valeur_bien_acquis": {2015: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
-    with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere", "2020")
+    assert simulation.calculate("frais_conservation_fonciere", "2015") == pytest.approx(
+        [0, 0]
+    )
 
     situation = {
         "persons": {"Gerant1": {}, "Gerant2": {}},
@@ -325,22 +350,22 @@ def test_conservation_guards_are_vectorized_over_entities():
             "clean": {"membres": ["Gerant1"]},
             "dirty": {
                 "membres": ["Gerant2"],
-                "type_acquisition_immobiliere_societe": {2020: "immeuble_bati"},
+                "type_acquisition_immobiliere_societe": {2015: "immeuble_bati"},
+                "valeur_bien_acquis_societe": {2015: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
-    with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere_societe", "2020")
+    assert simulation.calculate(
+        "frais_conservation_fonciere_societe", "2015"
+    ) == pytest.approx([0, 0])
 
 
 @pytest.mark.parametrize(
     ("output", "input_name", "value"),
     [
         ("droits_enregistrement", "valeur_bien_acquis", -1),
-        ("frais_conservation_fonciere", "valeur_bien_acquis", -1),
         ("droits_enregistrement_societe", "valeur_bien_acquis_societe", -1),
-        ("frais_conservation_fonciere_societe", "valeur_bien_acquis_societe", -1),
         (
             "droits_enregistrement_constitution_societe",
             "apport_capital_non_exonere",
@@ -353,13 +378,36 @@ def test_conservation_guards_are_vectorized_over_entities():
         ),
     ],
 )
-def test_negative_pre_2021_inputs_raise(output, input_name, value):
+def test_negative_pre_2007_inputs_raise(output, input_name, value):
     if output.endswith("_societe"):
-        simulation = _company_at(2020, **{input_name: value})
+        simulation = _company_at(2006, **{input_name: value})
     else:
-        simulation = _household_at(2020, **{input_name: value})
-    with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2020")
+        simulation = _household_at(2006, **{input_name: value})
+    with pytest.raises(ValueError, match="Registration duties"):
+        simulation.calculate(output, "2006")
+
+
+def test_negative_inputs_in_modelled_years_are_clamped():
+    household = _household_at(
+        2014,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=-1,
+    )
+    assert float(household.calculate("droits_enregistrement", "2014")[0]) == 0
+    company = _company_at(
+        2014,
+        type_acquisition_immobiliere_societe="immeuble_bati",
+        valeur_bien_acquis_societe=-1,
+        apport_capital_non_exonere=-500_000,
+        apport_capital_numeraires=-500_000,
+    )
+    assert float(company.calculate("droits_enregistrement_societe", "2014")[0]) == 0
+    assert (
+        float(
+            company.calculate("droits_enregistrement_constitution_societe", "2014")[0]
+        )
+        == 0
+    )
 
 
 def _household_with_date(date_str, **inputs):
@@ -691,12 +739,10 @@ def test_mixed_payment_clipping_and_negative_inputs():
         ),
     ],
 )
-def test_art_133_III_new_inputs_before_2021_raise(
-    entity_fn, var_out, input_name, value
-):
-    simulation = entity_fn(2020, **{input_name: value})
+def test_art_133_III_inputs_before_2007_raise(entity_fn, var_out, input_name, value):
+    simulation = entity_fn(2006, **{input_name: value})
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate(var_out, "2020")
+        simulation.calculate(var_out, "2006")
 
 
 def test_registration_duties_backdated_2021_2025_without_2026_surcharge():
@@ -733,3 +779,418 @@ def test_terrain_nu_historical_2012_to_2017_bo_dates():
     assert enr_2012.terrain_nu == pytest.approx(0.04)
     assert enr_2017_before.terrain_nu == pytest.approx(0.04)
     assert enr_2017_after.terrain_nu == pytest.approx(0.05)
+
+
+def test_2007_acquisition_rates_minimum_and_stock():
+    for nature, expected in (
+        ("immeuble_bati", 25_000),
+        ("terrain_nu", 25_000),
+        ("fonds_commerce", 50_000),
+    ):
+        simulation = _company_at(
+            2007,
+            type_acquisition_immobiliere_societe=nature,
+            valeur_bien_acquis_societe=1_000_000,
+        )
+        assert float(
+            simulation.calculate("droits_enregistrement_societe", "2007")[0]
+        ) == pytest.approx(expected)
+
+    with_inventory = _company_at(
+        2007,
+        type_acquisition_immobiliere_societe="fonds_commerce",
+        valeur_bien_acquis_societe=1_000_000,
+        valeur_marchandises_stock_societe=500_000,
+        inventaire_detaille_marchandises_stock_societe=True,
+    )
+    # 500,000 at 5 % + 500,000 at 1 % = 30,000 DH.
+    assert float(
+        with_inventory.calculate("droits_enregistrement_societe", "2007")[0]
+    ) == pytest.approx(30_000)
+
+    without_inventory = _company_at(
+        2007,
+        type_acquisition_immobiliere_societe="fonds_commerce",
+        valeur_bien_acquis_societe=1_000_000,
+        valeur_marchandises_stock_societe=500_000,
+    )
+    assert float(
+        without_inventory.calculate("droits_enregistrement_societe", "2007")[0]
+    ) == pytest.approx(50_000)
+
+    small = _household_at(
+        2007,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000,
+    )
+    assert float(small.calculate("droits_enregistrement", "2007")[0]) == pytest.approx(
+        100
+    )
+
+
+def test_2007_capital_has_no_fixed_duty_and_uses_minimum():
+    # 0.5 % of 300,000 = 1,500 DH, above the 1,000 DH constitution minimum:
+    # a fixed duty would have produced 1,000 DH if it existed in 2007.
+    company = _company_at(2007, apport_capital_numeraires=300_000)
+    assert float(
+        company.calculate("droits_enregistrement_constitution_societe", "2007")[0]
+    ) == pytest.approx(1_500)
+
+    small = _company_at(2007, apport_capital_numeraires=100_000)
+    assert float(
+        small.calculate("droits_enregistrement_constitution_societe", "2007")[0]
+    ) == pytest.approx(1_000)
+
+
+def test_2008_rates_stock_and_capital():
+    for nature, expected in (
+        ("immeuble_bati", 30_000),
+        ("terrain_nu", 30_000),
+        ("fonds_commerce", 60_000),
+    ):
+        simulation = _company_at(
+            2008,
+            type_acquisition_immobiliere_societe=nature,
+            valeur_bien_acquis_societe=1_000_000,
+        )
+        assert float(
+            simulation.calculate("droits_enregistrement_societe", "2008")[0]
+        ) == pytest.approx(expected)
+
+    stock = _company_at(
+        2008,
+        type_acquisition_immobiliere_societe="fonds_commerce",
+        valeur_bien_acquis_societe=1_000_000,
+        valeur_marchandises_stock_societe=500_000,
+        inventaire_detaille_marchandises_stock_societe=True,
+    )
+    # 500,000 at 6 % + 500,000 at 1.5 % = 37,500 DH.
+    assert float(stock.calculate("droits_enregistrement_societe", "2008")[0]) == (
+        pytest.approx(37_500)
+    )
+
+    capital = _company_at(2008, apport_capital_numeraires=1_000_000)
+    assert float(
+        capital.calculate("droits_enregistrement_constitution_societe", "2008")[0]
+    ) == pytest.approx(15_000)
+
+
+def test_mid_year_rate_boundaries_are_dated_in_parameters():
+    enr_2012_before = SYSTEM.parameters(
+        "2012-05-16"
+    ).enregistrement.droits.enregistrement
+    enr_2012_after = SYSTEM.parameters(
+        "2012-05-17"
+    ).enregistrement.droits.enregistrement
+    enr_2017_before = SYSTEM.parameters(
+        "2017-06-11"
+    ).enregistrement.droits.enregistrement
+    enr_2017_after = SYSTEM.parameters(
+        "2017-06-12"
+    ).enregistrement.droits.enregistrement
+    assert enr_2012_before.immeuble_bati == pytest.approx(0.03)
+    assert enr_2012_after.immeuble_bati == pytest.approx(0.04)
+    assert enr_2012_before.terrain_nu == pytest.approx(0.03)
+    assert enr_2012_after.terrain_nu == pytest.approx(0.04)
+    assert enr_2017_before.terrain_nu == pytest.approx(0.04)
+    assert enr_2017_after.terrain_nu == pytest.approx(0.05)
+    assert enr_2017_after.immeuble_bati == pytest.approx(0.04)
+
+
+def test_2014_period_acquisition_capital_and_conservation():
+    for nature, expected in (
+        ("immeuble_bati", 40_000),
+        ("terrain_nu", 40_000),
+        ("fonds_commerce", 60_000),
+    ):
+        simulation = _household_at(
+            2014,
+            type_acquisition_immobiliere=nature,
+            valeur_bien_acquis=1_000_000,
+        )
+        assert float(simulation.calculate("droits_enregistrement", "2014")[0]) == (
+            pytest.approx(expected)
+        )
+        assert (
+            float(simulation.calculate("frais_conservation_fonciere", "2014")[0]) == 0
+        )
+        assert float(
+            simulation.calculate("frais_acquisition_immobiliere_totaux", "2014")[0]
+        ) == pytest.approx(expected)
+
+    small = _company_at(2014, apport_capital_non_exonere=100_000)
+    assert float(
+        small.calculate("droits_enregistrement_constitution_societe", "2014")[0]
+    ) == pytest.approx(1_000)
+    large = _company_at(2014, apport_capital_non_exonere=1_000_000)
+    assert float(
+        large.calculate("droits_enregistrement_constitution_societe", "2014")[0]
+    ) == pytest.approx(15_000)
+    cash = _company_at(2014, apport_capital_numeraires=1_000_000)
+    assert float(
+        cash.calculate("droits_enregistrement_constitution_societe", "2014")[0]
+    ) == pytest.approx(15_000)
+
+
+def test_2018_capital_rate_and_art_129_exemptions():
+    company = _company_at(2018, apport_capital_non_exonere=1_000_000)
+    assert float(
+        company.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+    ) == pytest.approx(10_000)
+
+    cash = _company_at(2018, apport_capital_numeraires=1_000_000)
+    assert (
+        float(cash.calculate("droits_enregistrement_constitution_societe", "2018")[0])
+        == 0
+    )
+
+    threshold = _company_at(
+        2018,
+        apport_capital_numeraires=300_000,
+        apport_capital_non_exonere=200_000,
+    )
+    assert float(
+        threshold.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+    ) == pytest.approx(1_000)
+    above = _company_at(
+        2018,
+        apport_capital_numeraires=300_001,
+        apport_capital_non_exonere=200_000,
+    )
+    assert float(
+        above.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+    ) == pytest.approx(2_000)
+
+    natural = _company_at(
+        2018,
+        apport_capital_non_exonere=1_000_000,
+        motif_exoneration_enregistrement_societe="apport_nature_pur_simple",
+    )
+    assert (
+        float(
+            natural.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+        )
+        == 0
+    )
+
+    hotel = _household_at(
+        2018,
+        type_acquisition_immobiliere="terrain_nu",
+        valeur_bien_acquis=1_000_000,
+        motif_exoneration_enregistrement="etablissement_hotelier_terrains",
+    )
+    assert float(hotel.calculate("droits_enregistrement", "2018")[0]) == 0
+
+
+def test_2021_capital_rate_boundary_and_dated_exemption_gating():
+    before = _company_at(2020, apport_capital_non_exonere=1_000_000)
+    assert float(
+        before.calculate("droits_enregistrement_constitution_societe", "2020")[0]
+    ) == pytest.approx(10_000)
+    after = _company_at(2021, apport_capital_non_exonere=1_000_000)
+    assert float(
+        after.calculate("droits_enregistrement_constitution_societe", "2021")[0]
+    ) == pytest.approx(5_000)
+
+    with pytest.raises(ValueError, match="Article 129 exemptions"):
+        _company_at(
+            2017,
+            apport_capital_non_exonere=1_000_000,
+            motif_exoneration_enregistrement_societe="apport_nature_pur_simple",
+        ).calculate("droits_enregistrement_constitution_societe", "2017")
+    with pytest.raises(ValueError, match="Article 129 exemptions"):
+        _household_at(
+            2017,
+            type_acquisition_immobiliere="terrain_nu",
+            valeur_bien_acquis=1_000_000,
+            motif_exoneration_enregistrement="etablissement_hotelier_terrains",
+        ).calculate("droits_enregistrement", "2017")
+    with pytest.raises(ValueError, match="Article 129 exemptions"):
+        _company_at(
+            2020,
+            apport_capital_non_exonere=1_000_000,
+            motif_exoneration_enregistrement_societe="casablanca_finance_city",
+        ).calculate("droits_enregistrement_constitution_societe", "2020")
+    with pytest.raises(ValueError, match="Article 129 exemptions"):
+        _household_at(
+            2020,
+            type_acquisition_immobiliere="terrain_nu",
+            valeur_bien_acquis=1_000_000,
+            motif_exoneration_enregistrement="etat_etranger_representation",
+        ).calculate("droits_enregistrement", "2020")
+    with pytest.raises(ValueError, match="Article 129 exemptions"):
+        _company_at(
+            2020,
+            passif_apport_immeuble_bati=100_000,
+            motif_exoneration_enregistrement_societe="passif_restructuration",
+        ).calculate("droits_enregistrement_constitution_societe", "2020")
+
+    legacy = _household_at(
+        2021,
+        type_acquisition_immobiliere="terrain_nu",
+        valeur_bien_acquis=1_000_000,
+        motif_exoneration_enregistrement="etat_etranger_representation",
+    )
+    assert float(legacy.calculate("droits_enregistrement", "2021")[0]) == 0
+    cfc = _company_at(
+        2021,
+        apport_capital_non_exonere=1_000_000,
+        motif_exoneration_enregistrement_societe="casablanca_finance_city",
+    )
+    assert (
+        float(cfc.calculate("droits_enregistrement_constitution_societe", "2021")[0])
+        == 0
+    )
+
+
+def test_share_premium_is_excluded_from_threshold_and_included_in_base():
+    below_threshold = _company_at(
+        2026,
+        apport_capital_non_exonere=100_000,
+        apport_capital_prime_emission=1_000_000,
+    )
+    assert float(
+        below_threshold.calculate("droits_enregistrement_constitution_societe", "2026")[
+            0
+        ]
+    ) == pytest.approx(1_000)
+
+    above_threshold = _company_at(
+        2026,
+        apport_capital_non_exonere=600_000,
+        apport_capital_prime_emission=1_000_000,
+    )
+    assert float(
+        above_threshold.calculate("droits_enregistrement_constitution_societe", "2026")[
+            0
+        ]
+    ) == pytest.approx(8_000)
+
+    historical = _company_at(
+        2017,
+        apport_capital_non_exonere=600_000,
+        apport_capital_prime_emission=1_000_000,
+    )
+    # 1.5 % of 1,600,000 DH (prime included in base; pre-2018 modelled choice).
+    assert float(
+        historical.calculate("droits_enregistrement_constitution_societe", "2017")[0]
+    ) == pytest.approx(24_000)
+
+
+def test_multiple_acquisitions_in_the_same_entity_year():
+    household = _household_at(
+        2026,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        type_acquisition_immobiliere_2="terrain_nu",
+        valeur_bien_acquis_2=500_000,
+    )
+    assert float(household.calculate("droits_enregistrement", "2026")[0]) == (
+        pytest.approx(65_000)
+    )
+    assert float(household.calculate("frais_conservation_fonciere", "2026")[0]) == (
+        pytest.approx(22_700)
+    )
+    assert float(
+        household.calculate("frais_acquisition_immobiliere_totaux", "2026")[0]
+    ) == pytest.approx(87_700)
+
+    company = _company_at(
+        2018,
+        type_acquisition_immobiliere_societe="immeuble_bati",
+        valeur_bien_acquis_societe=1_000_000,
+        type_acquisition_immobiliere_societe_2="terrain_nu",
+        valeur_bien_acquis_societe_2=500_000,
+    )
+    assert float(company.calculate("droits_enregistrement_societe", "2018")[0]) == (
+        pytest.approx(65_000)
+    )
+    assert float(
+        company.calculate("frais_conservation_fonciere_societe", "2018")[0]
+    ) == pytest.approx(22_700)
+
+    exemption_only_on_first = _household_at(
+        2018,
+        type_acquisition_immobiliere="terrain_nu",
+        valeur_bien_acquis=1_000_000,
+        motif_exoneration_enregistrement="etablissement_hotelier_terrains",
+        type_acquisition_immobiliere_2="terrain_nu",
+        valeur_bien_acquis_2=1_000_000,
+    )
+    assert float(
+        exemption_only_on_first.calculate("droits_enregistrement", "2018")[0]
+    ) == pytest.approx(50_000)
+
+
+def test_five_times_covered_area_limit_on_attached_land():
+    over_limit = _household_at(
+        2026,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        valeur_terrain_attache=200_000,
+        superficie_couverte_batie=100,
+        superficie_terrain_attache=1_000,
+    )
+    # 800,000 built at 4 % + 100,000 eligible land at 4 % + 100,000 excess at 5 %.
+    assert float(over_limit.calculate("droits_enregistrement", "2026")[0]) == (
+        pytest.approx(41_000)
+    )
+
+    within_limit = _household_at(
+        2026,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        valeur_terrain_attache=200_000,
+        superficie_couverte_batie=100,
+        superficie_terrain_attache=400,
+    )
+    assert float(within_limit.calculate("droits_enregistrement", "2026")[0]) == (
+        pytest.approx(40_000)
+    )
+
+    no_covered_area = _household_at(
+        2026,
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        valeur_terrain_attache=200_000,
+        superficie_couverte_batie=0,
+        superficie_terrain_attache=1_000,
+    )
+    assert float(no_covered_area.calculate("droits_enregistrement", "2026")[0]) == (
+        pytest.approx(42_000)
+    )
+
+
+@pytest.mark.parametrize(
+    ("year", "input_name", "expected"),
+    [
+        (2007, "passif_apport_immeuble_bati", 2_500),
+        (2008, "passif_apport_biens_meubles", 3_000),
+        (2018, "passif_apport_terrain_nu", 5_000),
+        (2026, "passif_apport_fonds_commerce", 6_000),
+    ],
+)
+def test_liabilities_affecting_capital_contributions(year, input_name, expected):
+    company = _company_at(year, **{input_name: 100_000})
+    assert float(
+        company.calculate("droits_enregistrement_constitution_societe", str(year))[0]
+    ) == pytest.approx(expected)
+
+
+def test_liabilities_are_excluded_from_capital_base_and_taxed_as_mutation():
+    company = _company_at(
+        2018,
+        apport_capital_non_exonere=1_000_000,
+        passif_apport_immeuble_bati=200_000,
+    )
+    # 800,000 at 1 % capital duty + 200,000 at 4 % built-property duty.
+    assert float(
+        company.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+    ) == pytest.approx(16_000)
+
+
+def test_liabilities_proportional_minimum_is_100():
+    company = _company_at(2018, passif_apport_immeuble_bati=1_000)
+    assert float(
+        company.calculate("droits_enregistrement_constitution_societe", "2018")[0]
+    ) == pytest.approx(100)

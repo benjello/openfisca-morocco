@@ -26,7 +26,7 @@ benefit system, grounded in primary legal sources (*Bulletin officiel* and CGI).
 | **Family allowances & ASD** | CNSS family allowances (6-child cap, 60 % SMIG/SMAG condition, waived for CNSS pensioners and IPE recipients); Direct Social Assistance (monthly, school-return, placement, exceptional) | 1963 (values) / 1979 (calculations) / 2023 | [ASD](docs/legislation/aide-sociale-directe.md) |
 | **Unemployment & pensions** | Unemployment benefit (IPE); CNSS old-age (incl. Loi 02-24), invalidity & survivor pensions; RCAR general scheme | 1972 / 2014 | [IPE](docs/legislation/indemnite-perte-emploi.md) · [Retirement](docs/legislation/retraite.md) |
 | **Local taxes** | *Taxe d'habitation* (taxe urbaine before 2008), *taxe de services communaux* (taxe d'édilité before 2008), *taxe professionnelle* (impôt des patentes before 2008), TNB, *taxe de séjour*, *taxe sur les débits de boissons* | 1976 / 2021 | [Local taxes](docs/legislation/taxes-locales.md) |
-| **Registration, stamp & excises** | Registration duties, land conservation fees, stamp duty, insurance tax, TIC & price compensation | 2021 / 2026 | [Registration](docs/legislation/enregistrement.md) · [Other taxes](docs/legislation/autres-droits.md) · [Excises](docs/legislation/accises.md) |
+| **Registration, stamp & excises** | Registration duties, land conservation fees, stamp duty, insurance tax, TIC & price compensation | 2007 / 2026 | [Registration](docs/legislation/enregistrement.md) · [Other taxes](docs/legislation/autres-droits.md) · [Excises](docs/legislation/accises.md) |
 | **Labour code** | SMIG/SMAG floors, overtime, paid leave, seniority bonus, severance pay | 2004 | [Labour code](docs/legislation/code-travail.md) |
 
 Entities: `Person`, `Household`, `Company`. See the

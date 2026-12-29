@@ -1,7 +1,9 @@
-# Droits d'enregistrement et conservation foncière (CGI 2026, décret 2-16-375).
-# 4 % locaux construits, 5 % terrains nus, 6 % fonds de commerce ; minimum de
-# 100 DH sur les droits proportionnels ; conservation 1,5 % + 100 DH, minimum
-# 500 DH, certificat de 100 DH en option.
+# Droits d'enregistrement et conservation foncière (CGI 2007 à 2026, décret 2-16-375).
+# Historique : 2,5 % en 2007, 3 % en 2008, 4 % (bâti) / 4-5 % (terrain nu) à
+# partir de 2012-2017, 5-6 % fonds de commerce ; capital 0,5 % (2007), 1,5 %
+# (2008-2017), 1 % (2018-2020), 0,5 % (2021+), droit fixe de 1 000 DH jusqu'à
+# 500 000 DH à partir de 2013 ; conservation 1,5 % + 100 DH, minimum 500 DH,
+# certificat de 100 DH en option, à partir de 2016.
 
 - name: Local construit — 4 %, conservation et total
   period: 2026
@@ -205,6 +207,376 @@
         droits_enregistrement: 0
         frais_conservation_fonciere: 0
         frais_acquisition_immobiliere_totaux: 0
+
+# Historique vérifié au Bulletin officiel : 2007 (CGI), 2008 (LF 38-07),
+# 2012 (LF 22-12), 2014, 2016 (décret 2-16-375), 2018 (LF 68-17) et 2021 (LF 65-20).
+
+- name: 2007 — local construit à 2,5 %, sans conservation foncière
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2007: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 25000
+        frais_conservation_fonciere: 0
+        frais_acquisition_immobiliere_totaux: 25000
+
+- name: 2008 — fonds de commerce à 6 %
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: fonds_commerce
+        valeur_bien_acquis: {2008: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 60000
+        frais_conservation_fonciere: 0
+
+- name: 2014 — local construit à 4 % et conservation non encore due
+  period: 2014
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2014: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 40000
+        frais_conservation_fonciere: 0
+        frais_acquisition_immobiliere_totaux: 40000
+
+- name: 2016 — conservation foncière au tarif publié le 21 juillet 2016
+  period: 2016
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2016: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 40000
+        frais_conservation_fonciere: 15100
+        frais_acquisition_immobiliere_totaux: 55100
+
+- name: 2018 — terrain nu exonéré pour établissement hôtelier (art. 129-IV-24°)
+  period: 2018
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: terrain_nu
+        valeur_bien_acquis: {2018: 1000000}
+        motif_exoneration_enregistrement: etablissement_hotelier_terrains
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 0
+        frais_conservation_fonciere: 15100
+
+- name: 2021 — terrain nu à 5 % sans supplément de 2 % avant juillet 2026
+  period: 2021
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: terrain_nu
+        valeur_bien_acquis: {2021: 1000000}
+        paiement_par_moyen_tracable: false
+        references_paiement_omises: true
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 50000
+        frais_conservation_fonciere: 15100
+
+- name: 2007 — apport en numéraire à 0,5 %, sans droit fixe, minimum 1 000 DH
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_numeraires: {2007: 300000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 1500
+
+- name: 2014 — apport non exonéré au-delà de 500 000 DH à 1,5 %
+  period: 2014
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2014: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 15000
+
+- name: 2018 — apport non exonéré à 1 % et apport en numéraire exonéré
+  period: 2018
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2018: 1000000}
+        apport_capital_numeraires: {2018: 500000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 10000
+
+- name: 2018 — apport en numéraire pur et simple exonéré (art. 129-IV-23°)
+  period: 2018
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_numeraires: {2018: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 0
+
+- name: 2021 — apport non exonéré à 0,5 %
+  period: 2021
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2021: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 5000
+
+# Périodes historiques et règles de portée (issue #262).
+
+- name: 2007 — local construit à 2,5 %, pas de conservation foncière avant 2016
+  period: 2007
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2007: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 25000
+        frais_conservation_fonciere: 0
+        frais_acquisition_immobiliere_totaux: 25000
+
+- name: 2014 — local construit à 4 %, pas de conservation foncière avant 2016
+  period: 2014
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2014: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 40000
+        frais_conservation_fonciere: 0
+        frais_acquisition_immobiliere_totaux: 40000
+
+- name: 2016 — tarif de conservation foncière publié le 21 juillet 2016
+  period: 2016
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2016: 1000000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 40000
+        frais_conservation_fonciere: 15100
+        frais_acquisition_immobiliere_totaux: 55100
+
+- name: 2018 — terrain nu à 5 %, exonération hôtelière de l'article 129-IV-24°
+  period: 2018
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: terrain_nu
+        valeur_bien_acquis: {2018: 1000000}
+        motif_exoneration_enregistrement: etablissement_hotelier_terrains
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 0
+        frais_conservation_fonciere: 15100
+        frais_acquisition_immobiliere_totaux: 15100
+
+- name: 2021 — terrain nu à 5 %, sans supplément de 2 % avant juillet 2026
+  period: 2021
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: terrain_nu
+        valeur_bien_acquis: {2021: 1000000}
+        paiement_par_moyen_tracable: false
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 50000
+        frais_conservation_fonciere: 15100
+        frais_acquisition_immobiliere_totaux: 65100
+
+- name: 2007 — apport en numéraire imposable à 0,5 %, sans droit fixe avant 2013
+  period: 2007
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_numeraires: {2007: 300000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 1500
+
+- name: 2014 — apport en numéraire imposable à 1,5 %
+  period: 2014
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_numeraires: {2014: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 15000
+
+- name: 2018 — apport non exonéré à 1 %, apport en numéraire exonéré
+  period: 2018
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2018: 1000000}
+        apport_capital_numeraires: {2018: 500000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 10000
+
+- name: 2018 — apport en numéraire pur et simple exonéré
+  period: 2018
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_numeraires: {2018: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 0
+
+- name: 2021 — apport non exonéré à 0,5 %
+  period: 2021
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2021: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 5000
+
+- name: Prime d'émission exclue du seuil de 500 000 DH et incluse dans l'assiette
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        apport_capital_non_exonere: {2026: 100000}
+        apport_capital_prime_emission: {2026: 1000000}
+  output:
+    companies:
+      Societe:
+        droits_enregistrement_constitution_societe: 1000
+
+- name: Deux acquisitions dans la même année — droits et conservation additionnés
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2026: 1000000}
+        type_acquisition_immobiliere_2: terrain_nu
+        valeur_bien_acquis_2: {2026: 500000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 65000
+        frais_conservation_fonciere: 22700
+        frais_acquisition_immobiliere_totaux: 87700
 
 # Transmissions à titre gratuit et actes de succession (CGI, art. 132, 133, 135).
 # Aucun droit de mutation par décès n'existe au Maroc.

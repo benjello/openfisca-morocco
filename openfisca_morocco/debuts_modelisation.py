@@ -148,12 +148,41 @@ DEBUT_RETRAITE_DROITS_INDEPENDANTS = 2022
 
 # --- Enregistrement et transmissions ----------------------------------------
 
-DEBUT_ENREGISTREMENT = 2021
+DEBUT_ENREGISTREMENT = 2007
 """First year of the registration duties pipeline
-(``enregistrement.droits.enregistrement.constitution_societe``, LF 65-20 pour
-2021). Earlier acquisition rates (2008/2012/2017) and conservation fees (2016)
-carry their BO dates in the parameter tree; the art. 133-III 2 % non-traceable
-surcharge starts on 1 July 2026."""
+(``enregistrement.droits.enregistrement.constitution_societe``), with the
+BO-verified rate history: CGI 2007 (BO n° 5487 bis), LF n° 38-07 for 2008
+(BO n° 5591 bis), LF n° 22-12 for 2012 (BO n° 6048), LF n° 115-12 for 2013
+(BO n° 6113 bis; entry into force not confirmed, point à vérifier), LF n° 73-16
+for 2017 (BO n° 6577 bis), LF n° 68-17 for 2018 (BO n° 6633 bis) and LF n° 65-20
+for 2021 (BO n° 6944 bis). The art. 133-III 2 % non-traceable surcharge starts
+on 1 July 2026 (LF n° 50-25, BO n° 7465 bis)."""
+
+DEBUT_CONSERVATION_FONCIERE = 2016
+"""First year of the land-conservation tariff
+(``enregistrement.droits.conservation_fonciere.taux``, Décret n° 2-16-375,
+BO n° 6484, published on 21 July 2016; entry-into-force date and printed folio
+remain a point à vérifier). The annual model anchors the first year to 2016 and
+reads the tariff at its 21 July 2016 publication date."""
+
+DEBUT_DROIT_FIXE_CONSTITUTION = 2013
+"""First year of the 1,000 DH fixed duty and 500,000 DH threshold for company
+formations (``enregistrement.droits.enregistrement.droit_fixe_constitution``,
+LF n° 115-12, BO n° 6113 bis). Its entry-into-force date is not confirmed
+(point à vérifier); 2013-01-01 is the modelling date retained here. Before 2013
+the proportional capital rate applies with the 1,000 DH minimum."""
+
+DEBUT_EXONERATIONS_LF_68_17 = 2018
+"""First year of the art. 129-IV-23° and 24° exemptions introduced by
+LF n° 68-17 (BO n° 6633 bis): cash apports, apports en nature pur et simple
+evaluated by a commissaire aux apports, and hotel-establishment vacant land.
+No parameter starts in 2018: the 1 % capital rate changes on the same date."""
+
+DEBUT_EXONERATIONS_ARTICLE_129_NON_DATEES = 2021
+"""First year the other art. 129 exemptions are applied. Their pre-2021
+enactment dates have not been traced in this change (point à vérifier), so they
+are gated to the former modelled start and raise before it rather than being
+back-projected silently."""
 
 DEBUT_TRANSMISSIONS_GRATUITES = 2026
 """First year of the gift and succession duties
