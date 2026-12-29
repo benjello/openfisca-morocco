@@ -38,6 +38,8 @@
 # n° 1-61-442 ; aucune valeur nationale n'est embarquée.
 
 description: Impôt des patentes (régime antérieur à 2008)
+metadata:
+  label_ar: ضريبة البتانتا (النظام السابق لسنة 2008)
 documentation: |-
   Taux proportionnels par tableau et classe de l'article 5 du dahir n° 1-61-442
   (0,30 à 0,05 selon la classe) et droit minimum par établissement de
@@ -49,10 +51,13 @@ taux:
   description: >-
     Taux proportionnels de l'impôt des patentes par tableau et classe
     (fraction de la valeur locative)
+  metadata:
+    label_ar: الأسعار النسبية لضريبة البتانتا حسب الجدول والدرجة (جزء من القيمة الإيجارية)
   tableau_a_hors_classe:
     description: Tableau A, hors classe (30 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول أ، خارج الدرجة (30 درهما عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -68,6 +73,7 @@ taux:
     description: Tableau A, 1re classe (25 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول أ، الدرجة الأولى (25 درهما عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -83,6 +89,7 @@ taux:
     description: Tableau A, 2e, 3e et 4e classes (15 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول أ، الدرجات الثانية والثالثة والرابعة (15 درهما عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -98,6 +105,7 @@ taux:
     description: Tableau A, 5e et 6e classes (10 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول أ، الدرجتان الخامسة والسادسة (10 دراهم عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -113,6 +121,7 @@ taux:
     description: Tableau A, 7e classe (5 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول أ، الدرجة السابعة (5 دراهم عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -128,6 +137,7 @@ taux:
     description: Tableau B, 1re classe (20 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول ب، الدرجة الأولى (20 درهما عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -143,6 +153,7 @@ taux:
     description: Tableau B, 2e classe (10 DH pour 100 DH de valeur locative)
     unit: /1
     metadata:
+      label_ar: الجدول ب، الدرجة الثانية (10 دراهم عن كل 100 درهم من القيمة الإيجارية)
       reference:
         1976-01-01:
           - title: >-
@@ -158,14 +169,19 @@ droit_minimum:
   description: >-
     Droit minimum annuel par établissement ou centre d'affaires autonome
     (article 9), avant abrogation de 2008
+  metadata:
+    label_ar: الحد الأدنى السنوي للواجبات عن كل مؤسسة أو مركز أعمال مستقل (المادة 9)، قبل إلغائه سنة 2008
   tableau_a_hors_classe:
     description: >-
       Droit minimum — Tableau A, hors classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, hors classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -183,6 +199,7 @@ droit_minimum:
         Droit minimum — Tableau A, hors classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -200,6 +217,7 @@ droit_minimum:
         Droit minimum — Tableau A, hors classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -217,6 +235,7 @@ droit_minimum:
         Droit minimum — Tableau A, hors classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -234,6 +253,7 @@ droit_minimum:
         Droit minimum — Tableau A, hors classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، خارج الدرجة، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -249,11 +269,14 @@ droit_minimum:
   tableau_a_1re_classe:
     description: >-
       Droit minimum — Tableau A, 1re classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, 1re classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -271,6 +294,7 @@ droit_minimum:
         Droit minimum — Tableau A, 1re classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -288,6 +312,7 @@ droit_minimum:
         Droit minimum — Tableau A, 1re classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -305,6 +330,7 @@ droit_minimum:
         Droit minimum — Tableau A, 1re classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -322,6 +348,7 @@ droit_minimum:
         Droit minimum — Tableau A, 1re classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الأولى، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -337,11 +364,14 @@ droit_minimum:
   tableau_a_2e_classe:
     description: >-
       Droit minimum — Tableau A, 2e classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, 2e classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -359,6 +389,7 @@ droit_minimum:
         Droit minimum — Tableau A, 2e classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -376,6 +407,7 @@ droit_minimum:
         Droit minimum — Tableau A, 2e classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -393,6 +425,7 @@ droit_minimum:
         Droit minimum — Tableau A, 2e classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -410,6 +443,7 @@ droit_minimum:
         Droit minimum — Tableau A, 2e classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثانية، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -425,11 +459,14 @@ droit_minimum:
   tableau_a_3e_classe:
     description: >-
       Droit minimum — Tableau A, 3e classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, 3e classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -447,6 +484,7 @@ droit_minimum:
         Droit minimum — Tableau A, 3e classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -464,6 +502,7 @@ droit_minimum:
         Droit minimum — Tableau A, 3e classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -481,6 +520,7 @@ droit_minimum:
         Droit minimum — Tableau A, 3e classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -498,6 +538,7 @@ droit_minimum:
         Droit minimum — Tableau A, 3e classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الثالثة، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -513,11 +554,14 @@ droit_minimum:
   tableau_a_4e_classe:
     description: >-
       Droit minimum — Tableau A, 4e classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, 4e classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -535,6 +579,7 @@ droit_minimum:
         Droit minimum — Tableau A, 4e classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -552,6 +597,7 @@ droit_minimum:
         Droit minimum — Tableau A, 4e classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -569,6 +615,7 @@ droit_minimum:
         Droit minimum — Tableau A, 4e classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -586,6 +633,7 @@ droit_minimum:
         Droit minimum — Tableau A, 4e classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الرابعة، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -601,11 +649,14 @@ droit_minimum:
   tableau_a_5e_classe:
     description: >-
       Droit minimum — Tableau A, 5e classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau A, 5e classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -623,6 +674,7 @@ droit_minimum:
         Droit minimum — Tableau A, 5e classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -640,6 +692,7 @@ droit_minimum:
         Droit minimum — Tableau A, 5e classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -657,6 +710,7 @@ droit_minimum:
         Droit minimum — Tableau A, 5e classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -674,6 +728,7 @@ droit_minimum:
         Droit minimum — Tableau A, 5e classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول أ، الدرجة الخامسة، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -689,11 +744,14 @@ droit_minimum:
   tableau_b_1re_classe:
     description: >-
       Droit minimum — Tableau B, 1re classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau B, 1re classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -711,6 +769,7 @@ droit_minimum:
         Droit minimum — Tableau B, 1re classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -728,6 +787,7 @@ droit_minimum:
         Droit minimum — Tableau B, 1re classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -745,6 +805,7 @@ droit_minimum:
         Droit minimum — Tableau B, 1re classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -762,6 +823,7 @@ droit_minimum:
         Droit minimum — Tableau B, 1re classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الأولى، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -777,11 +839,14 @@ droit_minimum:
   tableau_b_2e_classe:
     description: >-
       Droit minimum — Tableau B, 2e classe
+    metadata:
+      label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية
     commune_urbaine_plus_150k:
       description: >-
         Droit minimum — Tableau B, 2e classe, commune urbaine de plus de 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية، الجماعة الحضرية التي يفوق عدد سكانها 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -799,6 +864,7 @@ droit_minimum:
         Droit minimum — Tableau B, 2e classe, commune urbaine de 50 000 à 150 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية، الجماعة الحضرية من 50 000 إلى 150 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -816,6 +882,7 @@ droit_minimum:
         Droit minimum — Tableau B, 2e classe, commune urbaine de 20 000 à 50 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية، الجماعة الحضرية من 20 000 إلى 50 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -833,6 +900,7 @@ droit_minimum:
         Droit minimum — Tableau B, 2e classe, commune urbaine de moins de 20 000 habitants
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية، الجماعة الحضرية التي يقل عدد سكانها عن 20 000 نسمة
         reference:
           1964-01-01:
             - title: >-
@@ -850,6 +918,7 @@ droit_minimum:
         Droit minimum — Tableau B, 2e classe, commune rurale
       unit: currency-MAD
       metadata:
+        label_ar: الحد الأدنى للرسم — الجدول ب، الدرجة الثانية، الجماعة القروية
         reference:
           1964-01-01:
             - title: >-
@@ -868,6 +937,7 @@ seuil_non_recouvrement:
     recouvrement
   unit: currency-MAD
   metadata:
+    label_ar: مبلغ الواجبات الذي لا تصدر دونه ضريبة البتانتا
     reference:
       1964-01-01:
         - title: >-

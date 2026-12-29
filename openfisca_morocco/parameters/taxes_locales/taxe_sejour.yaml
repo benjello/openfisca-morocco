@@ -42,6 +42,8 @@
 # (taux_communal_sejour).
 
 description: Taxe de séjour
+metadata:
+  label_ar: رسم الإقامة
 documentation: |-
   Fourchettes légales du tarif communal par personne et par nuitée selon la
   catégorie de l'établissement d'hébergement touristique (article 73 de la loi
@@ -56,12 +58,17 @@ documentation: |-
 tarif_communal:
   description: >-
     Fourchette légale du tarif communal par personne et par nuitée (dirhams)
+  metadata:
+    label_ar: المجال القانوني للتعريفة الجماعية عن كل شخص وعن كل ليلة (بالدرهم)
   luxe:
     description: Maisons d'hôtes, centres et palais de congrès, hôtels de luxe
+    metadata:
+      label_ar: دور الضيافة ومراكز وقصور المؤتمرات والفنادق الفاخرة
     minimum:
       description: Tarif minimum (luxe)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الفاخرة)
         reference:
           1990-06-06:
             - title: >-
@@ -93,6 +100,7 @@ tarif_communal:
       description: Tarif maximum (luxe)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الفاخرة)
         reference:
           1990-06-06:
             - title: >-
@@ -117,10 +125,13 @@ tarif_communal:
           value: 30.0
   hotel_5_etoiles:
     description: Hôtels 5 étoiles et clubs privés (clubs hôteliers depuis 2021)
+    metadata:
+      label_ar: الفنادق من فئة 5 نجوم والنوادي الخاصة (النوادي الفندقية منذ 2021)
     minimum:
       description: Tarif minimum (hôtels 5 étoiles et clubs privés)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الفنادق من فئة 5 نجوم والنوادي الخاصة)
         reference:
           1990-06-06:
             - title: >-
@@ -152,6 +163,7 @@ tarif_communal:
       description: Tarif maximum (hôtels 5 étoiles et clubs privés)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الفنادق من فئة 5 نجوم والنوادي الخاصة)
         reference:
           1990-06-06:
             - title: >-
@@ -177,10 +189,13 @@ tarif_communal:
           value: 25.0
   hotel_4_etoiles:
     description: Hôtels 4 étoiles et villages de vacances
+    metadata:
+      label_ar: الفنادق من فئة 4 نجوم وقرى العطل
     minimum:
       description: Tarif minimum (hôtels 4 étoiles et villages de vacances)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الفنادق من فئة 4 نجوم وقرى العطل)
         reference:
           1990-06-06:
             - title: >-
@@ -212,6 +227,7 @@ tarif_communal:
       description: Tarif maximum (hôtels 4 étoiles et villages de vacances)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الفنادق من فئة 4 نجوم وقرى العطل)
         reference:
           1990-06-06:
             - title: >-
@@ -237,10 +253,13 @@ tarif_communal:
           value: 10.0
   hotel_3_etoiles:
     description: Hôtels 3 étoiles et résidences touristiques
+    metadata:
+      label_ar: الفنادق من فئة 3 نجوم والإقامات السياحية
     minimum:
       description: Tarif minimum (hôtels 3 étoiles et résidences touristiques)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الفنادق من فئة 3 نجوم والإقامات السياحية)
         reference:
           1990-06-06:
             - title: >-
@@ -272,6 +291,7 @@ tarif_communal:
       description: Tarif maximum (hôtels 3 étoiles et résidences touristiques)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الفنادق من فئة 3 نجوم والإقامات السياحية)
         reference:
           1990-06-06:
             - title: >-
@@ -299,10 +319,13 @@ tarif_communal:
     description: >-
       Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres ; depuis
       2021, établissements et autres formes d'hébergement touristique (73-g)
+    metadata:
+      label_ar: الفنادق من فئة نجمتين ونجمة واحدة، والموتيلات، ودور الاستراحة ومحطاتها وغيرها؛ ومنذ 2021، مؤسسات وأشكال أخرى للإيواء السياحي (73-g)
     minimum:
       description: Tarif minimum (hôtels 1-2 étoiles et autres)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الفنادق من فئة نجمة ونجمتين وغيرها)
         reference:
           1990-06-06:
             - title: >-
@@ -334,6 +357,7 @@ tarif_communal:
       description: Tarif maximum (hôtels 1-2 étoiles et autres)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الفنادق من فئة نجمة ونجمتين وغيرها)
         reference:
           1990-06-06:
             - title: >-
@@ -360,10 +384,13 @@ tarif_communal:
 
   riad_maison_touristes:
     description: Riads et maisons loués aux touristes (catégorie créée par la loi n° 07-20)
+    metadata:
+      label_ar: الرياضات والبيوت المكتراة للسياح (فئة أحدثها القانون رقم 07.20)
     minimum:
       description: Tarif minimum (riads et maisons loués aux touristes)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة الدنيا (الرياضات والبيوت المكتراة للسياح)
         reference:
           2021-01-01:
             - title: >-
@@ -377,6 +404,7 @@ tarif_communal:
       description: Tarif maximum (riads et maisons loués aux touristes)
       unit: currency-MAD
       metadata:
+        label_ar: التعريفة القصوى (الرياضات والبيوت المكتراة للسياح)
         reference:
           2021-01-01:
             - title: >-

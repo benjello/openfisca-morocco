@@ -26,6 +26,8 @@
 # paramètre du package.
 
 description: Taxe d'habitation
+metadata:
+  label_ar: رسم السكن
 documentation: |-
   Taux marginaux de l'article 27 appliqués à la valeur locative, après
   abattement de 75 % pour l'habitation principale (article 24), réduction de
@@ -37,6 +39,7 @@ abattement_residence_principale:
   description: Abattement appliqué à la valeur locative de l'habitation principale
   unit: /1
   metadata:
+    label_ar: التخفيض المطبق على القيمة الإيجارية للسكنى الرئيسية
     reference:
       1990-01-01:
         - title: >-
@@ -58,6 +61,7 @@ reduction_ex_province_tanger:
   description: Réduction du montant de la taxe pour les immeubles de l'ex-province de Tanger
   unit: /1
   metadata:
+    label_ar: التخفيض من مبلغ الرسم بالنسبة لعقارات عمالة طنجة السابقة
     reference:
       1990-01-01:
         - title: >-
@@ -83,6 +87,7 @@ duree_exoneration_construction_neuve:
     ou de services, en années à compter de l'année d'achèvement ou d'installation
   unit: year
   metadata:
+    label_ar: مدة إعفاء البنايات الجديدة وإضافات البنايات والآلات أو الأجهزة المخصصة لإنتاج السلع أو الخدمات، بالسنوات ابتداء من سنة الإنجاز أو التركيب
     reference:
       1990-01-01:
         - title: >-
@@ -104,6 +109,7 @@ franchise:
   description: Montant en dessous duquel la taxe n'est ni établie ni émise
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الذي لا يحدد الرسم ولا يصدر دونه
     reference:
       1990-01-01:
         - title: >-
@@ -132,6 +138,7 @@ franchise:
 bareme:
   description: Barème marginal annuel de la taxe d'habitation sur la valeur locative
   metadata:
+    label_ar: الجدول الهامشي السنوي لرسم السكن المطبق على القيمة الإيجارية
     threshold_unit: currency-MAD
     rate_unit: /1
     reference:
@@ -171,6 +178,7 @@ bareme_taxe_urbaine:
     Barème marginal annuel de la taxe urbaine sur la valeur locative de
     l'habitation (loi n° 37-89, article 13), applicable avant 2008
   metadata:
+    label_ar: الجدول الهامشي السنوي للضريبة الحضرية على القيمة الإيجارية للسكن (القانون رقم 37.89، المادة 13)، المطبق قبل 2008
     threshold_unit: currency-MAD
     rate_unit: /1
     reference:

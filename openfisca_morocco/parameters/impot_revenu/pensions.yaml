@@ -22,6 +22,8 @@
 # L'abattement s'applique au montant brut imposable, après déduction des
 # cotisations et primes visées à l'article 59 (III et IV).
 description: Imposition des pensions et rentes viagères - articles 57-27° et 60-I du CGI
+metadata:
+  label_ar: فرض الضريبة على المعاشات والإيرادات العمرية - المادتان 57-27° و60-I من المدونة العامة للضرائب
 documentation: |-
   L'abattement de l'article 60-I s'applique au montant brut imposable des
   pensions et rentes viagères, après déduction des cotisations et primes
@@ -36,6 +38,7 @@ exoneration_regimes_base_en_vigueur:
   description: Exonération d'IR des pensions servies par les régimes de retraite de base (art. 57-27° ; 1 si en vigueur, 0 sinon)
   unit: /1
   metadata:
+    label_ar: الإعفاء من الضريبة على الدخل للمعاشات التي تصرفها أنظمة التقاعد الأساسية (المادة 57-27°؛ 1 إذا كان ساريا، 0 خلاف ذلك)
     reference:
       2007-01-01:
         - title: >-
@@ -58,6 +61,7 @@ exoneration_cimr_en_vigueur:
   description: Exonération d'IR des pensions des contrats de groupe de la CIMR (art. 57-27° ; 1 si en vigueur, 0 sinon)
   unit: /1
   metadata:
+    label_ar: الإعفاء من الضريبة على الدخل لمعاشات عقود المجموعة للصندوق المهني المغربي للتقاعد (CIMR) (المادة 57-27°؛ 1 إذا كان ساريا، 0 خلاف ذلك)
     reference:
       2007-01-01:
         - title: >-
@@ -81,6 +85,7 @@ reduction_ir_regimes_base:
   description: Taux de réduction transitoire de l'IR dû sur les pensions des régimes de retraite de base (50 % en 2025)
   unit: /1
   metadata:
+    label_ar: نسبة التخفيض الانتقالي من الضريبة على الدخل المستحقة عن معاشات أنظمة التقاعد الأساسية (50 % سنة 2025)
     reference:
       2007-01-01:
         - title: >-
@@ -112,6 +117,7 @@ seuil_premiere_tranche:
   description: Montant brut annuel supportant le taux de la première tranche, en dirhams
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الإجمالي السنوي الخاضع لسعر الشطر الأول، بالدرهم
     reference:
       2014-01-01:
         - title: >-
@@ -131,6 +137,7 @@ taux_premiere_tranche:
   description: Taux d'abattement sur la fraction annuelle inférieure ou égale au seuil
   unit: /1
   metadata:
+    label_ar: نسبة التخفيض المطبقة على الجزء السنوي الذي يساوي العتبة أو يقل عنها
     reference:
       2007-01-01:
         - title: >-
@@ -165,6 +172,7 @@ taux_surplus:
   description: Taux d'abattement sur la fraction annuelle supérieure au seuil
   unit: /1
   metadata:
+    label_ar: نسبة التخفيض المطبقة على الجزء السنوي الذي يفوق العتبة
     reference:
       2007-01-01:
         - title: >-

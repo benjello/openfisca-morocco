@@ -7,6 +7,8 @@
 # du décret n° 2-14-343 (1er juillet 2014), le régime dérogatoire textile a
 # disparu et le secteur relève du SMIG non agricole général.
 description: SMIG transitoire historique du secteur du textile et de l'habillement (2008–2013)
+metadata:
+  label_ar: الحد الأدنى القانوني للأجر الانتقالي التاريخي في قطاع النسيج والألبسة (2008–2013)
 documentation: |-
   Taux horaires transitoires applicables au secteur du textile et de
   l'habillement entre le 1er juillet 2008 et le 30 juin 2014 (Décrets
@@ -20,6 +22,7 @@ regime_derogatoire_en_vigueur:
     au 30 juin 2014, 0 à compter du 1er juillet 2014)
   unit: /1
   metadata:
+    label_ar: مؤشر سريان النظام الاستثنائي الخاص بالنسيج (1 من فاتح يوليوز 2008 إلى 30 يونيو 2014، و0 ابتداء من فاتح يوليوز 2014)
     reference:
       2008-07-01:
         - title: >-
@@ -50,6 +53,7 @@ smig_textile_horaire:
     jamais été applicable.
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى القانوني للأجر بالساعة الانتقالي في قطاع النسيج والألبسة (2008–2013؛ منعدم بعد انتهاء النظام الاستثنائي في فاتح يوليوز 2014)
     reference:
       2008-07-01:
           - title: >-

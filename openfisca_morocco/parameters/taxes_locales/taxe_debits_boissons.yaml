@@ -25,6 +25,8 @@
 #   la loi elle-même.
 
 description: Taxe sur les débits de boissons
+metadata:
+  label_ar: الرسم على محلات بيع المشروبات
 documentation: |-
   Fourchette légale du taux communal applicable aux recettes des exploitants de
   cafés, bars, salons de thé et tout débitant de boissons à consommer sur
@@ -38,6 +40,7 @@ taux_minimum:
     statutaire avant 2008 ; 2 % à compter de 2008)
   unit: /1
   metadata:
+    label_ar: السعر الجماعي الأدنى للرسم على محلات بيع المشروبات (لا حد أدنى قانوني قبل 2008؛ 2 % ابتداء من 2008)
     reference:
       1990-01-01:
         - title: >-
@@ -61,6 +64,7 @@ taux_maximum:
   description: Taux communal maximum de la taxe sur les débits de boissons
   unit: /1
   metadata:
+    label_ar: السعر الجماعي الأقصى للرسم على محلات بيع المشروبات
     reference:
       1990-01-01:
         - title: >-

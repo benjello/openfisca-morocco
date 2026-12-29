@@ -14,6 +14,8 @@
 # (voir `debuts_modelisation.py`). L'article 2 abroge l'arrêté du 9 kaada 1370
 # (13 août 1951) et le décret n° 2-74-526 du 6 février 1975.
 description: Délais de préavis de licenciement - décret n° 2-04-469
+metadata:
+  label_ar: آجال الإخطار بالفصل - المرسوم رقم 2.04.469
 documentation: |-
   Délais de préavis de licenciement du décret n° 2-04-469 (article 1er) :
   cadres et assimilés (1, 2 ou 3 mois selon l'ancienneté) et employés et
@@ -24,6 +26,7 @@ cadre_moins_1_an:
   description: Préavis des cadres et assimilés ayant moins d'un an d'ancienneté
   unit: month
   metadata:
+    label_ar: إخطار الأطر ومن في حكمهم الذين تقل أقدميتهم عن سنة
     reference:
       2005-01-01:
         - title: >-
@@ -39,6 +42,7 @@ cadre_1_5_ans:
   description: Préavis des cadres et assimilés ayant de un à cinq ans d'ancienneté
   unit: month
   metadata:
+    label_ar: إخطار الأطر ومن في حكمهم الذين تتراوح أقدميتهم بين سنة وخمس سنوات
     reference:
       2005-01-01:
         - title: >-
@@ -54,6 +58,7 @@ cadre_plus_5_ans:
   description: Préavis des cadres et assimilés ayant plus de cinq ans d'ancienneté
   unit: month
   metadata:
+    label_ar: إخطار الأطر ومن في حكمهم الذين تفوق أقدميتهم خمس سنوات
     reference:
       2005-01-01:
         - title: >-
@@ -69,6 +74,7 @@ employe_moins_1_an:
   description: Préavis des employés et ouvriers ayant moins d'un an d'ancienneté
   unit: day
   metadata:
+    label_ar: إخطار المستخدمين والعمال الذين تقل أقدميتهم عن سنة
     reference:
       2005-01-01:
         - title: >-
@@ -84,6 +90,7 @@ employe_1_5_ans:
   description: Préavis des employés et ouvriers ayant de un à cinq ans d'ancienneté
   unit: month
   metadata:
+    label_ar: إخطار المستخدمين والعمال الذين تتراوح أقدميتهم بين سنة وخمس سنوات
     reference:
       2005-01-01:
         - title: >-
@@ -99,6 +106,7 @@ employe_plus_5_ans:
   description: Préavis des employés et ouvriers ayant plus de cinq ans d'ancienneté
   unit: month
   metadata:
+    label_ar: إخطار المستخدمين والعمال الذين تفوق أقدميتهم خمس سنوات
     reference:
       2005-01-01:
         - title: >-

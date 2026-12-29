@@ -13,6 +13,8 @@
 # l'article 347), utilisée notamment pour apprécier le seuil de 60 % du SMAG
 # des allocations familiales agricoles (Décret n° 2-08-358, art. 2).
 description: SMAG agricole - articles 356 à 358 du Code du travail
+metadata:
+  label_ar: الحد الأدنى القانوني للأجر في الفلاحة - المواد 356 إلى 358 من مدونة الشغل
 documentation: |-
   Salaire minimum agricole garanti (SMAG) de 2004 à 2026 : montant journalier
   en espèces (`smag_journalier`, hors avantages en nature per art. 357) et
@@ -27,6 +29,7 @@ jours_mensuels:
     2 496 h/an ÷ 12 = 208 h/mois à 8 h/jour et la pratique CNSS)
   unit: day
   metadata:
+    label_ar: "العدد الاصطلاحي لأيام الشغل في الشهر في الأنشطة الفلاحية (26 يوما: اختيار نمذجة مبني على المدة القانونية 2496 ساعة في السنة ÷ 12 = 208 ساعة في الشهر بمعدل 8 ساعات في اليوم وعلى ممارسة الصندوق الوطني للضمان الاجتماعي)"
     reference:
       2004-06-07:
         - title: >-
@@ -48,6 +51,7 @@ heures_mensuelles:
     (2 496 h/an ÷ 12 = 208 h/mois)
   unit: hour
   metadata:
+    label_ar: ساعات الشغل الشهرية المرجعية في الأنشطة الفلاحية (2496 ساعة في السنة ÷ 12 = 208 ساعة في الشهر)
     reference:
       2004-07-01:
         - title: >-
@@ -69,6 +73,7 @@ smag_journalier:
   description: SMAG journalier en espèces dans les activités agricoles (hors avantages en nature)
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى القانوني اليومي للأجر نقدا في الأنشطة الفلاحية (دون المزايا العينية)
     reference:
       2004-06-07:
         - title: >-
@@ -178,6 +183,7 @@ smag_mensuel:
     smag_journalier × 26 jours ouvrables)
   unit: currency-MAD
   metadata:
+    label_ar: "الحد الأدنى القانوني الشهري المرجعي للأجر في الأنشطة الفلاحية (مشتق: الحد الأدنى اليومي × 26 يوم شغل)"
     reference:
       2004-06-07:
         - title: >-

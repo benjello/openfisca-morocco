@@ -8,6 +8,8 @@
 # 2004-07-01 est un choix de modélisation correspondant au premier mois complet
 # (voir `debuts_modelisation.py`).
 description: Dommages-intérêts pour licenciement abusif - article 41 du Code du travail
+metadata:
+  label_ar: التعويض عن الضرر الناتج عن الفصل التعسفي - المادة 41 من مدونة الشغل
 documentation: |-
   Dommages-intérêts de l'article 41 : un mois et demi de salaire par année de
   travail ou fraction d'année, plafonnés à trente-six mois de salaire. Le
@@ -19,6 +21,7 @@ mois_par_annee:
   description: Mois de salaire par année de travail ou fraction d'année (licenciement abusif)
   unit: month
   metadata:
+    label_ar: أشهر الأجر عن كل سنة شغل أو جزء من سنة (الفصل التعسفي)
     reference:
       2004-07-01:
         - title: >-
@@ -33,6 +36,7 @@ plafond_mois:
   description: Plafond des dommages-intérêts pour licenciement abusif, en mois de salaire
   unit: month
   metadata:
+    label_ar: سقف التعويض عن الضرر الناتج عن الفصل التعسفي، بأشهر الأجر
     reference:
       2004-07-01:
         - title: >-

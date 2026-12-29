@@ -14,6 +14,8 @@
 #     2027, art. 7-I et 7-IV-14°, CGI art. 74-I, BO n° 7568 bis p. 9545 et
 #     9566).
 description: Déduction pour charges de famille - article 74 du CGI
+metadata:
+  label_ar: الخصم عن الأعباء العائلية - المادة 74 من المدونة العامة للضرائب
 documentation: |-
   Déduction pour charges de famille de l'article 74 : 700 DH par personne à
   charge depuis 2027 (600 DH en 2026, 500 DH en 2025, 360 DH de 2009 à 2024,
@@ -30,6 +32,7 @@ montant_par_personne:
   description: Montant annuel déduit par personne à charge
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ السنوي المخصوم عن كل شخص في الكفالة
     reference:
       2007-01-01:
         - title: >-
@@ -80,6 +83,7 @@ nombre_maximum_personnes:
   description: Nombre maximum de personnes à charge prises en compte
   unit: /1
   metadata:
+    label_ar: العدد الأقصى للأشخاص في الكفالة المأخوذين في الاعتبار
     reference:
       2007-01-01:
         - title: >-
@@ -133,6 +137,7 @@ age_max_enfant:
     25 ans lorsque l'enfant poursuit ses études)
   unit: /1
   metadata:
+    label_ar: السن القصوى للأولاد في الكفالة بمعنى المادة 74-II (21 سنة؛ و25 سنة عندما يتابع الولد دراسته)
     reference:
       2007-01-01:
         - title: >-
@@ -152,6 +157,7 @@ age_max_enfant_etudes:
     l'article 74-II
   unit: /1
   metadata:
+    label_ar: السن القصوى للأولاد في الكفالة الذين يتابعون دراستهم بمعنى المادة 74-II
     reference:
       2007-01-01:
         - title: >-

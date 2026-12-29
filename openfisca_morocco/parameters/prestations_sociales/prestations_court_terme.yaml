@@ -11,6 +11,8 @@
 #   à 14 semaines.
 
 description: Prestations à court terme de la CNSS (maladie, maternité, décès)
+metadata:
+  label_ar: التعويضات القصيرة الأمد للصندوق الوطني للضمان الاجتماعي (المرض والأمومة والوفاة)
 documentation: |-
   Paramètres des prestations à court terme servies par la CNSS au titre du
   dahir portant loi n° 1-72-184 du 27 juillet 1972 (articles 32 à 46) :
@@ -19,12 +21,15 @@ documentation: |-
 
 maladie:
   description: Indemnité journalière de maladie (IJM)
+  metadata:
+    label_ar: التعويض اليومي عن المرض (IJM)
   jours_cotisation_requis:
     description: >-
       Nombre minimal de jours de cotisations requis au cours des 6 mois civils
       précédant l'incapacité de travail (hors accident non professionnel)
     unit: day
     metadata:
+      label_ar: الحد الأدنى لعدد أيام الاشتراك المطلوبة خلال الأشهر المدنية الستة السابقة للعجز عن الشغل (باستثناء الحادثة غير المهنية)
       reference:
         1972-10-01:
           - title: >-
@@ -43,6 +48,7 @@ maladie:
       renvoie le point de départ à un décret, non encodé)
     unit: day
     metadata:
+      label_ar: أجل التحمل قبل أداء التعويض اليومي عن المرض (يؤدى ابتداء من اليوم الرابع للعجز منذ القانون رقم 17.02؛ ومنذ اليوم الأول من 1992 إلى 2004؛ وفي 1972 تحيل المادة 34 نقطة الانطلاق على مرسوم، غير مرمز)
       reference:
         1992-12-30:
           - title: >-
@@ -69,6 +75,7 @@ maladie:
       période de 24 mois consécutifs
     unit: day
     metadata:
+      label_ar: المدة القصوى للتعويض (52 أسبوعا = 364 يوما) خلال فترة 24 شهرا متتالية
       reference:
         1972-10-01:
           - title: >-
@@ -84,6 +91,7 @@ maladie:
       Taux de remplacement de l'IJM (2/3 du salaire journalier moyen plafonné)
     unit: /1
     metadata:
+      label_ar: نسبة التعويض في التعويض اليومي عن المرض (ثلثا متوسط الأجر اليومي المسقف)
       reference:
         1972-10-01:
           - title: >-
@@ -106,12 +114,15 @@ maladie:
 
 maternite:
   description: Indemnité journalière de maternité (IJMat)
+  metadata:
+    label_ar: التعويض اليومي عن الأمومة (IJMat)
   jours_cotisation_requis:
     description: >-
       Nombre minimal de jours de cotisations requis au cours des 10 mois
       civils précédant l'arrêt de travail pour maternité
     unit: day
     metadata:
+      label_ar: الحد الأدنى لعدد أيام الاشتراك المطلوبة خلال الأشهر المدنية العشرة السابقة لتوقف الشغل بسبب الأمومة
       reference:
         1972-10-01:
           - title: >-
@@ -128,6 +139,7 @@ maternite:
       1972, 12 semaines en 1992, 14 semaines = 98 jours depuis 2004)
     unit: day
     metadata:
+      label_ar: المدة القصوى لتعويض رخصة الأمومة (10 أسابيع سنة 1972، و12 أسبوعا سنة 1992، و14 أسبوعا = 98 يوما منذ 2004)
       reference:
         1972-10-01:
           - title: >-
@@ -161,6 +173,7 @@ maternite:
       journalier moyen plafonné par la loi n° 2-91)
     unit: /1
     metadata:
+      label_ar: نسبة التعويض في التعويض اليومي عن الأمومة (50 % سنة 1972، رفعت إلى 100 % من متوسط الأجر اليومي المسقف بمقتضى القانون رقم 2.91)
       reference:
         1972-10-01:
           - title: >-
@@ -183,12 +196,15 @@ maternite:
 
 deces:
   description: Allocation au décès et frais funéraires
+  metadata:
+    label_ar: منحة الوفاة ومصاريف الجنازة
   jours_cotisation_requis:
     description: >-
       Nombre minimal de jours de cotisations requis au cours des 6 mois civils
       précédant le décès (hors accident ou titulaire de pension)
     unit: day
     metadata:
+      label_ar: الحد الأدنى لعدد أيام الاشتراك المطلوبة خلال الأشهر المدنية الستة السابقة للوفاة (باستثناء الحادثة أو صاحب المعاش)
       reference:
         1972-10-01:
           - title: >-
@@ -205,6 +221,7 @@ deces:
       calculer l'allocation au décès (60 jours)
     unit: day
     metadata:
+      label_ar: المضاعف المطبق على متوسط الأجر اليومي المسقف لاحتساب منحة الوفاة (60 يوما)
       reference:
         1972-10-01:
           - title: >-
@@ -221,6 +238,7 @@ deces:
       1er janvier 1991)
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الأدنى لمنحة الوفاة (10 000 درهم منذ فاتح يناير 1991)
       reference:
         1991-01-01:
           - title: >-
@@ -238,6 +256,7 @@ deces:
       ayants droit, en jours de salaire journalier moyen plafonné (30 jours)
     unit: day
     metadata:
+      label_ar: سقف تسديد مصاريف الجنازة المؤداة لغير ذوي الحقوق، بأيام متوسط الأجر اليومي المسقف (30 يوما)
       reference:
         1972-10-01:
           - title: >-
