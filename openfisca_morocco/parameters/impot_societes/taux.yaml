@@ -31,6 +31,8 @@
 # périmètre. Les exclusions du taux de 35 % de 2023 et l'exclusion microfinance
 # de 2026 sont modélisées par variables.
 description: Taux de l'impôt sur les sociétés - articles 19 et 247-XXXVII-A du CGI
+metadata:
+  label_ar: أسعار الضريبة على الشركات - المادتان 19 و247-XXXVII-A من المدونة العامة للضرائب
 documentation: |-
   Taux de l'IS (articles 19 et 247-XXXVII-A) : historique 2007–2022 (taux
   proportionnels, réduits sur chiffre d'affaires ou bénéfice, barèmes progressif
@@ -47,6 +49,7 @@ taux_normal_tranche_1:
   description: Taux normal de l'IS pour la tranche de bénéfice net <= 300 000 DH
   unit: /1
   metadata:
+    label_ar: السعر العادي للضريبة على الشركات بالنسبة لشطر الربح الصافي <= 300 000 درهم
     reference:
       2016-01-01:
         - title: >-
@@ -109,6 +112,7 @@ taux_normal:
     1 000 000 DH de 2016 à 2025, taux unifié à compter de 2026)
   unit: /1
   metadata:
+    label_ar: السعر العادي للضريبة على الشركات (القانون العام 2007–2015، والشطر الثاني من 300 001 إلى 1 000 000 درهم من 2016 إلى 2025، وسعر موحد ابتداء من 2026)
     reference:
       2007-01-01:
         - title: >-
@@ -193,6 +197,7 @@ taux_normal_tranche_3:
     30 % pour 1 000 001 à 5 000 000 DH (2016–2017)
   unit: /1
   metadata:
+    label_ar: السعر العادي للضريبة على الشركات بالنسبة للشطر الذي يفوق 1 000 000 درهم (جدول 2018 وما بعده، محدد في أقل من 100 000 000 درهم منذ 2023) والسعر النسبي 30 % من 1 000 001 إلى 5 000 000 درهم (2016–2017)
     reference:
       2016-01-01:
         - title: >-
@@ -270,6 +275,7 @@ seuil_tranche_1:
     taux réduit de 2013–2015 et plafond de la première tranche depuis 2016)
   unit: currency-MAD
   metadata:
+    label_ar: سقف الشطر الأول من جدول الضريبة على الشركات (<= 300 000 درهم؛ عتبة السعر المخفض لـ2013–2015 وسقف الشطر الأول منذ 2016)
     reference:
       2013-01-01:
         - title: >-
@@ -298,6 +304,7 @@ seuil_tranche_2:
     Plafond de la deuxième tranche du barème de l'IS (<= 1 000 000 DH)
   unit: currency-MAD
   metadata:
+    label_ar: سقف الشطر الثاني من جدول الضريبة على الشركات (<= 1 000 000 درهم)
     reference:
       2016-01-01:
         - title: >-
@@ -327,6 +334,7 @@ seuil_tranche_3:
     (<= 5 000 000 DH, exercices 2016–2017)
   unit: currency-MAD
   metadata:
+    label_ar: سقف الشطر الثالث من الجدول النسبي للضريبة على الشركات (<= 5 000 000 درهم، السنوات المحاسبية 2016–2017)
     reference:
       2016-01-01:
         - title: >-
@@ -349,6 +357,7 @@ taux_tranche_4:
     (barème proportionnel 2016–2017)
   unit: /1
   metadata:
+    label_ar: سعر الضريبة على الشركات بالنسبة للجزء من الربح الذي يفوق 5 000 000 درهم (الجدول النسبي 2016–2017)
     reference:
       2016-01-01:
         - title: >-
@@ -372,6 +381,7 @@ taux_reduit_chiffre_affaires_3m:
     inférieur ou égal à 3 000 000 DH hors TVA (exercices 2011–2012)
   unit: /1
   metadata:
+    label_ar: السعر المخفض للضريبة على الشركات بالنسبة للشركات التي يقل رقم أعمالها عن 3 000 000 درهم خارج الضريبة على القيمة المضافة أو يساويها (السنوات المحاسبية 2011–2012)
     reference:
       2011-01-01:
         - title: >-
@@ -394,6 +404,7 @@ seuil_chiffre_affaires_taux_reduit:
     (exercices 2011–2012)
   unit: currency-MAD
   metadata:
+    label_ar: عتبة رقم الأعمال خارج الضريبة على القيمة المضافة المخولة للسعر المخفض 15 % (السنوات المحاسبية 2011–2012)
     reference:
       2011-01-01:
         - title: >-
@@ -416,6 +427,7 @@ taux_reduit_benefice_300k:
     ou égal à 300 000 DH (exercices 2013–2015)
   unit: /1
   metadata:
+    label_ar: السعر المخفض للضريبة على الشركات بالنسبة للشركات التي يقل ربحها الضريبي عن 300 000 درهم أو يساويها (السنوات المحاسبية 2013–2015)
     reference:
       2013-01-01:
         - title: >-
@@ -436,6 +448,7 @@ taux_eleve:
   description: Taux applicable aux bénéfices nets égaux ou supérieurs au seuil
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأرباح الصافية التي تساوي العتبة أو تفوقها
     reference:
       2023-01-01:
         - title: >-
@@ -477,6 +490,7 @@ taux_financier:
     et aux entreprises d'assurances et de réassurance
   unit: /1
   metadata:
+    label_ar: السعر المطبق على مؤسسات الائتمان وبنك المغرب وصندوق الإيداع والتدبير ومقاولات التأمين وإعادة التأمين
     reference:
       2007-01-01:
         - title: >-
@@ -535,6 +549,7 @@ taux_forfaitaire_art_16:
     ayant opté pour le régime de l'article 16
   unit: /1
   metadata:
+    label_ar: سعر الضريبة الجزافية على مبلغ صفقات الأشغال أو البناء أو التركيب المنجزة من طرف الشركات غير المقيمة التي اختارت نظام المادة 16، خارج الضريبة على القيمة المضافة
     reference:
       2007-01-01:
         - title: >-
@@ -562,6 +577,7 @@ seuil_taux_eleve:
   description: Seuil de bénéfice net à partir duquel le taux élevé s'applique
   unit: currency-MAD
   metadata:
+    label_ar: عتبة الربح الصافي التي يطبق ابتداء منها السعر المرتفع
     reference:
       2023-01-01:
         - title: >-
@@ -583,6 +599,7 @@ exclusion_microfinance_en_vigueur:
     (1 à compter des exercices ouverts au 1er janvier 2026)
   unit: /1
   metadata:
+    label_ar: مؤشر سريان استبعاد سعر 40 % لمدة خمس سنوات بالنسبة لمؤسسات التمويل الأصغر المحدثة في شكل شركة مساهمة (1 ابتداء من السنوات المحاسبية المفتوحة في فاتح يناير 2026)
     reference:
       2023-01-01:
         - title: >-
@@ -614,6 +631,7 @@ duree_exclusion_microfinance:
     premier exercice d'exploitation)
   unit: year
   metadata:
+    label_ar: عدد السنوات المحاسبية المتتالية لاستبعاد سعر 40 % بالنسبة لمؤسسات التمويل الأصغر المحدثة في شكل شركة مساهمة (ابتداء من أول سنة استغلال)
     reference:
       2026-01-01:
         - title: >-

@@ -16,6 +16,8 @@
 # 8 décembre 2003, p. 4135) ; la date 2004-07-01 est un choix de modélisation
 # correspondant au premier mois complet (voir `debuts_modelisation.py`).
 description: Congé annuel payé - acquisition, indemnité et solde de fin de contrat
+metadata:
+  label_ar: العطلة السنوية المؤدى عنها - اكتسابها والتعويض عنها وتسوية نهاية العقد
 documentation: |-
   Droits acquis des articles 231 (1,5 jour par mois, 2 jours pour un mineur,
   après 6 mois de service et 1,5 jour par période de 5 ans, plafond de 30
@@ -28,6 +30,7 @@ mois_ouverture_droit:
   description: Service continu minimal ouvrant droit au congé annuel
   unit: month
   metadata:
+    label_ar: مدة الشغل المتصل الدنيا المخولة للحق في العطلة السنوية
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
@@ -39,6 +42,7 @@ jours_par_mois:
   description: Jours de congé acquis par mois de service
   unit: day
   metadata:
+    label_ar: أيام العطلة المكتسبة عن كل شهر من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
@@ -50,6 +54,7 @@ jours_par_mois_mineur:
   description: Jours de congé acquis par mois pour un salarié de moins de 18 ans
   unit: day
   metadata:
+    label_ar: أيام العطلة المكتسبة عن كل شهر بالنسبة لأجير يقل سنه عن 18 سنة
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
@@ -61,6 +66,7 @@ annees_par_periode_supplementaire:
   description: Années de service par période ouvrant droit à la majoration
   unit: year
   metadata:
+    label_ar: عدد سنوات العمل في كل فترة تخول الحق في الزيادة
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
@@ -72,6 +78,7 @@ jours_supplementaires_par_periode:
   description: Jours de congé ajoutés par période de cinq années de service
   unit: day
   metadata:
+    label_ar: أيام العطلة المضافة عن كل فترة خمس سنوات من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
@@ -83,6 +90,7 @@ plafond_jours:
   description: Durée totale maximale du congé annuel payé
   unit: day
   metadata:
+    label_ar: المدة الإجمالية القصوى للعطلة السنوية المؤدى عنها
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
@@ -96,6 +104,7 @@ jours_mensuels:
     article 238)
   unit: day
   metadata:
+    label_ar: أيام الشغل المقابلة لشهر من الشغل الفعلي (26 يوما، المادة 238)
     reference:
       2004-07-01:
         - title: >-
@@ -112,6 +121,7 @@ mois_minimum_compensation:
     congés non pris à la fin du contrat (article 252)
   unit: month
   metadata:
+    label_ar: المدة الدنيا للشغل الفعلي المخولة للحق في التعويض عن العطل غير المستفاد منها عند نهاية العقد (المادة 252)
     reference:
       2004-07-01:
         - title: >-

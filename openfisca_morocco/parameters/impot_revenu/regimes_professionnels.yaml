@@ -25,6 +25,8 @@
 # = 2022.
 
 description: Régimes de détermination du revenu professionnel
+metadata:
+  label_ar: أنظمة تحديد الدخل المهني
 documentation: |-
   Régimes professionnels de l'IR (articles 40-I, 41-II, 73-II-B-6° et 73-III) :
   net simplifié, contribution professionnelle unique (coefficients par catégorie
@@ -50,6 +52,8 @@ documentation: |-
 
 net_simplifie:
   description: Régime du résultat net simplifié
+  metadata:
+    label_ar: نظام النتيجة الصافية المبسطة
 
   abattement_centre_gestion:
     description: >-
@@ -57,6 +61,7 @@ net_simplifie:
       de comptabilité agréés (article 38-III)
     unit: /1
     metadata:
+      label_ar: التخفيض من الوعاء الضريبي لفائدة المنخرطين في مراكز تدبير المحاسبة المعتمدة (المادة 38-III)
       reference:
         2007-01-01:
           - title: Loi de finances n° 43-06 pour 2007, Code Général des Impôts, article 38-III — abattement de 15 %, BO n° 5487 bis du 1er janvier 2007, p. 25
@@ -67,11 +72,14 @@ net_simplifie:
 
 cpu:
   description: Contribution professionnelle unique (articles 40 et 73-II-B-6°)
+  metadata:
+    label_ar: المساهمة المهنية الموحدة (المادتان 40 و73-II-B-6°)
 
   taux:
     description: Taux appliqué à la base obtenue en multipliant le chiffre d'affaires par le coefficient
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الأساس المحصل عليه بضرب رقم الأعمال في المعامل
       reference:
         2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -84,6 +92,7 @@ cpu:
     description: Chiffre d'affaires maximal des activités commerciales, industrielles et artisanales
     unit: currency-MAD
     metadata:
+      label_ar: الحد الأقصى لرقم الأعمال بالنسبة للأنشطة التجارية والصناعية والحرفية
       reference:
         2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, seuils de la contribution professionnelle unique (article 41-II-A), BO n° 6944 bis du 18 décembre 2020, p. 2057
@@ -96,6 +105,7 @@ cpu:
     description: Chiffre d'affaires maximal des prestataires de services
     unit: currency-MAD
     metadata:
+      label_ar: الحد الأقصى لرقم الأعمال بالنسبة لمقدمي الخدمات
       reference:
         2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, seuils de la contribution professionnelle unique (article 41-II-A), BO n° 6944 bis du 18 décembre 2020, p. 2057
@@ -107,6 +117,7 @@ cpu:
   coefficients:
     description: Coefficients par catégorie de professions (article 40-I)
     metadata:
+      label_ar: المعاملات حسب أصناف المهن (المادة 40-I)
       reference:
         2022-01-01:
           - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I), BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -114,6 +125,7 @@ cpu:
     alimentation_generale:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — alimentation générale » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — المواد الغذائية العامة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie alimentation_generale, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -124,6 +136,7 @@ cpu:
     autres_produits_alimentaires:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits alimentaires » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — مواد غذائية أخرى » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_produits_alimentaires, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -134,6 +147,7 @@ cpu:
     matieres_premieres:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matières premières » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — المواد الأولية » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie matieres_premieres, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -144,6 +158,7 @@ cpu:
     materiaux_construction:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matériaux de construction » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — مواد البناء » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie materiaux_construction, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -154,6 +169,7 @@ cpu:
     produits_chimiques:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — produits chimiques et engrais » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — المواد الكيميائية والأسمدة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie produits_chimiques, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -164,6 +180,7 @@ cpu:
     autres_produits_non_alimentaires:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits non alimentaires » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « التجارة — مواد غير غذائية أخرى » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_produits_non_alimentaires, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -174,6 +191,7 @@ cpu:
     restauration_rapide:
       description: Coefficient de la contribution professionnelle unique pour « Services — restauration légère ou rapide » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — الإطعام الخفيف أو السريع » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie restauration_rapide, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -184,6 +202,7 @@ cpu:
     restaurant_debit_boissons:
       description: Coefficient de la contribution professionnelle unique pour « Services — restaurant et débit de boissons » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — مطعم ومحل لبيع المشروبات » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie restaurant_debit_boissons, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -194,6 +213,7 @@ cpu:
     transport:
       description: Coefficient de la contribution professionnelle unique pour « Services — transport de personnes et de marchandises » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — نقل الأشخاص والبضائع » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie transport, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -204,6 +224,7 @@ cpu:
     entretien:
       description: Coefficient de la contribution professionnelle unique pour « Services — activités d'entretien » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — أنشطة الصيانة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie entretien, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -214,6 +235,7 @@ cpu:
     location_biens_meubles:
       description: Coefficient de la contribution professionnelle unique pour « Services — location de biens meubles » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — كراء المنقولات » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie location_biens_meubles, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -224,6 +246,7 @@ cpu:
     autres_locations_gestion:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres locations et gestion » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — أنشطة كراء وتسيير أخرى » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_locations_gestion, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -234,6 +257,7 @@ cpu:
     coiffure_esthetique:
       description: Coefficient de la contribution professionnelle unique pour « Services — coiffure et esthétique » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — الحلاقة والتجميل » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie coiffure_esthetique, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -244,6 +268,7 @@ cpu:
     metiers_techniques:
       description: Coefficient de la contribution professionnelle unique pour « Services — mécanicien, réparateur électronique, activités artistiques, moulin » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — ميكانيكي، مصلح الأجهزة الإلكترونية، أنشطة فنية، مطحنة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie metiers_techniques, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -254,6 +279,7 @@ cpu:
     autres_artisans_services:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres artisans de services » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — حرفيو خدمات آخرون » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_artisans_services, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -264,6 +290,7 @@ cpu:
     courtiers:
       description: Coefficient de la contribution professionnelle unique pour « Services — courtiers » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — السماسرة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie courtiers, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -274,6 +301,7 @@ cpu:
     autres_prestations:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres prestations » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الخدمات — خدمات أخرى » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_prestations, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -284,6 +312,7 @@ cpu:
     fabrication_alimentaire:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits alimentaires » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الصناعة — المواد الغذائية » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie fabrication_alimentaire, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -294,6 +323,7 @@ cpu:
     fabrication_non_alimentaire:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits non alimentaires » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « الصناعة — المواد غير الغذائية » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie fabrication_non_alimentaire, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -304,6 +334,7 @@ cpu:
     chevillard:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — chevillard » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — بائع اللحوم بالجملة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie chevillard, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -314,6 +345,7 @@ cpu:
     marchand_tabac:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de tabac » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — بائع التبغ » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_tabac, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -324,6 +356,7 @@ cpu:
     marchand_gaz:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de gaz » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — بائع الغاز » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_gaz, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -334,6 +367,7 @@ cpu:
     marchand_farine:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de farine » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — بائع الدقيق » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_farine, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -344,6 +378,7 @@ cpu:
     armateur_peche:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — armateur ou fermier de pêche » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — مجهز سفن الصيد أو مستغل مصيدة » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie armateur_peche, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -354,6 +389,7 @@ cpu:
     boulanger:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — boulanger » (article 40-I)
       metadata:
+        label_ar: معامل المساهمة المهنية الموحدة بالنسبة لفئة « تجارات خاصة — خباز » (المادة 40-I)
         reference:
           2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie boulanger, BO n° 7049 bis du 20 décembre 2021, p. 2618
@@ -365,6 +401,7 @@ cpu:
   droits_complementaires:
     description: Droits complémentaires annuels selon le montant des droits dus (article 73-II-B-6°)
     metadata:
+      label_ar: الواجبات التكميلية السنوية حسب مبلغ الضريبة المستحقة (المادة 73-II-B-6°)
       reference:
         2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -372,6 +409,7 @@ cpu:
     seuil_1:
       description: Seuil n° 1 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 1 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -382,6 +420,7 @@ cpu:
     seuil_2:
       description: Seuil n° 2 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 2 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -392,6 +431,7 @@ cpu:
     seuil_3:
       description: Seuil n° 3 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 3 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -402,6 +442,7 @@ cpu:
     seuil_4:
       description: Seuil n° 4 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 4 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -412,6 +453,7 @@ cpu:
     seuil_5:
       description: Seuil n° 5 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 5 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -422,6 +464,7 @@ cpu:
     seuil_6:
       description: Seuil n° 6 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 6 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -432,6 +475,7 @@ cpu:
     seuil_7:
       description: Seuil n° 7 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
+        label_ar: العتبة رقم 7 من جدول الواجبات التكميلية، بالدرهم من الضريبة المستحقة (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -442,6 +486,7 @@ cpu:
     montant_1:
       description: Montant n° 1 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 1 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -452,6 +497,7 @@ cpu:
     montant_2:
       description: Montant n° 2 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 2 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -462,6 +508,7 @@ cpu:
     montant_3:
       description: Montant n° 3 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 3 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -472,6 +519,7 @@ cpu:
     montant_4:
       description: Montant n° 4 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 4 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -482,6 +530,7 @@ cpu:
     montant_5:
       description: Montant n° 5 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 5 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -492,6 +541,7 @@ cpu:
     montant_6:
       description: Montant n° 6 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 6 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -502,6 +552,7 @@ cpu:
     montant_7:
       description: Montant n° 7 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 7 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -512,6 +563,7 @@ cpu:
     montant_8:
       description: Montant n° 8 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
+        label_ar: المبلغ رقم 8 من جدول الواجبات التكميلية (المادة 73-II-B-6°)
         reference:
           2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
@@ -522,11 +574,14 @@ cpu:
 
 auto_entrepreneur:
   description: Régime de l'auto-entrepreneur (articles 42 bis et 73-III)
+  metadata:
+    label_ar: نظام المقاول الذاتي (المادتان 42 المكررة و73-III)
 
   taux_commercial:
     description: Taux applicable au chiffre d'affaires commercial, industriel ou artisanal
     unit: /1
     metadata:
+      label_ar: السعر المطبق على رقم الأعمال التجاري أو الصناعي أو الحرفي
       reference:
         2014-01-01:
           - title: >-
@@ -553,6 +608,7 @@ auto_entrepreneur:
     description: Taux applicable au chiffre d'affaires des prestataires de services
     unit: /1
     metadata:
+      label_ar: السعر المطبق على رقم أعمال مقدمي الخدمات
       reference:
         2014-01-01:
           - title: >-
@@ -578,6 +634,7 @@ auto_entrepreneur:
     description: Plafond de chiffre d'affaires des activités commerciales, industrielles et artisanales
     unit: currency-MAD
     metadata:
+      label_ar: سقف رقم الأعمال بالنسبة للأنشطة التجارية والصناعية والحرفية
       reference:
         2014-01-01:
           - title: >-
@@ -595,6 +652,7 @@ auto_entrepreneur:
     description: Plafond de chiffre d'affaires des prestataires de services
     unit: currency-MAD
     metadata:
+      label_ar: سقف رقم الأعمال بالنسبة لمقدمي الخدمات
       reference:
         2014-01-01:
           - title: >-
@@ -613,6 +671,8 @@ services_client_unique:
     Retenue libératoire sur le surplus de prestations de services réalisées
     avec un même client au-delà du seuil annuel (CGI arts. 40-I dernier alinéa,
     42 bis, 45 bis-II et 73-II-G-8°, puis 73-II-F-17° à compter de 2027)
+  metadata:
+    label_ar: الحجز الإبرائي على الفائض من الخدمات المنجزة لفائدة نفس الزبون فوق العتبة السنوية (المدونة العامة للضرائب، المواد 40-I الفقرة الأخيرة، و42 المكررة، و45 المكررة-II، و73-II-G-8°، ثم 73-II-F-17° ابتداء من 2027)
 
   seuil_par_client:
     description: >-
@@ -620,6 +680,7 @@ services_client_unique:
       au-delà duquel le surplus supporte la retenue libératoire
     unit: currency-MAD
     metadata:
+      label_ar: العتبة السنوية لرقم أعمال الخدمات عن كل زبون التي يخضع الفائض فوقها للحجز الإبرائي
       reference:
         2023-01-01:
           - title: >-
@@ -655,6 +716,7 @@ services_client_unique:
       et 22 % pour 2027-2030) ne sont pas modélisés.
     unit: /1
     metadata:
+      label_ar: سعر الحجز الإبرائي المطبق على الفائض السنوي من الخدمات عن كل زبون (30 % في 2023-2026، و20 % ابتداء من 2027). الأسعار الانتقالية للمادة 247-XXXVIII (28 % و26 % و24 % و22 % برسم 2027-2030) غير منمذجة.
       reference:
         2023-01-01:
           - title: >-

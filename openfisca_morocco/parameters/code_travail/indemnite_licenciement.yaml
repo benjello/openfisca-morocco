@@ -17,6 +17,8 @@
 # salariés et représentants syndicaux licenciés pendant leur mandat est majorée
 # de 100 % (art. 58).
 description: Indemnité légale de licenciement - articles 52, 53 et 55 à 58 du Code du travail
+metadata:
+  label_ar: التعويض القانوني عن الفصل - المواد 52 و53 و55 إلى 58 من مدونة الشغل
 documentation: |-
   Indemnité légale de licenciement du Code du travail (loi n° 65-99).
   L'ancienneté ouvre le droit après le minimum de l'article 52 ; l'indemnité est
@@ -32,6 +34,7 @@ anciennete_minimale_mois:
   description: Ancienneté minimale ouvrant droit à l'indemnité
   unit: month
   metadata:
+    label_ar: الأقدمية الدنيا المخولة للحق في التعويض
     reference:
       2004-07-01:
         - title: >-
@@ -46,6 +49,7 @@ heures_par_annee_1_5:
   description: Heures de salaire par année d'ancienneté pour les cinq premières années
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية بالنسبة للسنوات الخمس الأولى
     reference:
       2004-07-01:
         - title: >-
@@ -60,6 +64,7 @@ heures_par_annee_6_10:
   description: Heures de salaire par année d'ancienneté pour les années 6 à 10
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية من السنة 6 إلى السنة 10
     reference:
       2004-07-01:
         - title: >-
@@ -74,6 +79,7 @@ heures_par_annee_11_15:
   description: Heures de salaire par année d'ancienneté pour les années 11 à 15
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية من السنة 11 إلى السنة 15
     reference:
       2004-07-01:
         - title: >-
@@ -88,6 +94,7 @@ heures_par_annee_16_plus:
   description: Heures de salaire par année d'ancienneté au-delà de quinze ans
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية تتجاوز خمس عشرة سنة
     reference:
       2004-07-01:
         - title: >-
@@ -104,6 +111,7 @@ majoration_representant_salaries:
     représentants syndicaux licenciés pendant leur mandat (100 %)
   unit: /1
   metadata:
+    label_ar: الزيادة في تعويض الفصل لفائدة مندوبي الأجراء والممثلين النقابيين المفصولين أثناء مدة انتدابهم (100 %)
     reference:
       2004-07-01:
         - title: >-

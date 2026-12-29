@@ -8,6 +8,8 @@
 # docs/legislation/accises.md.
 
 description: Taxe intérieure de consommation (TIC)
+metadata:
+  label_ar: الضرائب الداخلية على الاستهلاك
 documentation: |-
   Quotités de la TIC (dahir n° 1-77-340, article 9) encodées depuis les
   réimpressions officielles des lois de finances et les décrets parus au
@@ -19,14 +21,19 @@ documentation: |-
 
 tabacs:
   description: Taxes intérieures de consommation sur les tabacs manufacturés
+  metadata:
+    label_ar: الضرائب الداخلية على الاستهلاك المتعلقة بالتبغ المصنع
   cigarettes:
     description: Cigarettes (tableau G)
+    metadata:
+      label_ar: السجائر (الجدول G)
     specifique:
       description: >-
         Cigarettes (tableau G) - quotité spécifique en dirhams par 1000
         cigarettes
       unit: currency-MAD
       metadata:
+        label_ar: السجائر (الجدول G) - المقدار العيني بالدرهم لكل 1000 سيجارة
         reference:
           2022-01-01:
             - title: >-
@@ -70,6 +77,7 @@ tabacs:
         TIC spécifique
       unit: /1
       metadata:
+        label_ar: السجائر - المقدار القيمي لثمن البيع للعموم خارج الضريبة على القيمة المضافة وخارج المقدار العيني للضريبة الداخلية على الاستهلاك
         reference:
           2022-01-01:
             - title: >-
@@ -112,6 +120,7 @@ tabacs:
         Cigarettes - minimum de perception en dirhams par 1000 cigarettes
       unit: currency-MAD
       metadata:
+        label_ar: السجائر - المبلغ الأدنى للتحصيل بالدرهم لكل 1000 سيجارة
         reference:
           2022-01-01:
             - title: >-
@@ -152,8 +161,12 @@ tabacs:
 
 boissons_alcools:
   description: Taxes intérieures de consommation sur les boissons
+  metadata:
+    label_ar: الضرائب الداخلية على الاستهلاك المتعلقة بالمشروبات
   eaux_et_limonades:
     description: Eaux et limonades
+    metadata:
+      label_ar: المياه والمشروبات الغازية
     sucre_5g_ou_moins_100ml:
       description: >-
         Eaux gazéifiées ou non, eaux minérales et de table, limonades
@@ -161,6 +174,7 @@ boissons_alcools:
         hectolitre, contenant 5 g/100 ml de sucre ou moins
       unit: currency-MAD
       metadata:
+        label_ar: المياه الغازية أو غير الغازية والمياه المعدنية ومياه المائدة والمشروبات المحضرة بعصير الليمون (الجدول A-I-a) - بالدرهم لكل هيكتولتر، المحتوية على 5 غ/100 مل من السكر أو أقل
         reference:
           2024-01-01:
             - title: >-
@@ -176,6 +190,7 @@ boissons_alcools:
         plus de 5 g/100 ml et moins de 10 g/100 ml de sucre
       unit: currency-MAD
       metadata:
+        label_ar: المنتجات نفسها (الجدول A-I-a) - بالدرهم لكل هيكتولتر، المحتوية على أكثر من 5 غ/100 مل وأقل من 10 غ/100 مل من السكر
         reference:
           2024-01-01:
             - title: >-
@@ -191,6 +206,7 @@ boissons_alcools:
         10 g/100 ml de sucre ou plus
       unit: currency-MAD
       metadata:
+        label_ar: المنتجات نفسها (الجدول A-I-a) - بالدرهم لكل هيكتولتر، المحتوية على 10 غ/100 مل من السكر أو أكثر
         reference:
           2024-01-01:
             - title: >-
@@ -205,6 +221,7 @@ boissons_alcools:
         Autres eaux et limonades du tableau A-I - dirhams par hectolitre
       unit: currency-MAD
       metadata:
+        label_ar: المياه والمشروبات الغازية الأخرى الواردة في الجدول A-I - بالدرهم لكل هيكتولتر
         reference:
           2024-01-01:
             - title: >-
@@ -219,6 +236,7 @@ boissons_alcools:
       Bières (tableau A-II) - dirhams par hectolitre
     unit: currency-MAD
     metadata:
+      label_ar: الجعة (الجدول A-II) - بالدرهم لكل هيكتولتر
       reference:
         2024-01-01:
           - title: >-
@@ -233,6 +251,7 @@ boissons_alcools:
       Vins (tableau A-III) - dirhams par hectolitre
     unit: currency-MAD
     metadata:
+      label_ar: الخمور (الجدول A-III) - بالدرهم لكل هيكتولتر
       reference:
         2024-01-01:
           - title: >-
@@ -248,6 +267,7 @@ boissons_alcools:
       spiritueux (tableau A-IV-d) - dirhams par hectolitre d'alcool pur
     unit: currency-MAD
     metadata:
+      label_ar: الكحول المعدة لمياه الحياة والمشروبات الروحية وفاتحات الشهية وغيرها (الجدول A-IV-d) - بالدرهم لكل هيكتولتر من الكحول الصافي
       reference:
         2024-01-01:
           - title: >-
@@ -260,12 +280,15 @@ boissons_alcools:
 
 produits_energetiques:
   description: Taxes intérieures de consommation sur les produits énergétiques
+  metadata:
+    label_ar: الضرائب الداخلية على الاستهلاك المتعلقة بالمنتجات الطاقية
   fuel_oil_lourd:
     description: >-
       Fuel oils lourds (FO n° 2) et fuel oils récupérés (tableau C) - dirhams
       par 100 kg
     unit: currency-MAD
     metadata:
+      label_ar: زيوت الوقود الثقيلة (FO رقم 2) وزيوت الوقود المسترجعة (الجدول C) - بالدرهم لكل 100 كلغ
       reference:
         2025-01-01:
           - title: >-
@@ -280,6 +303,7 @@ produits_energetiques:
       Fuel oils récupérés (tableau C) - dirhams par 100 kg
     unit: currency-MAD
     metadata:
+      label_ar: زيوت الوقود المسترجعة (الجدول C) - بالدرهم لكل 100 كلغ
       reference:
         2025-01-01:
           - title: >-
@@ -295,6 +319,7 @@ produits_energetiques:
       dirhams par 100 kg nets
     unit: currency-MAD
     metadata:
+      label_ar: الفحم الحجري وقوالبه والمحروقات الصلبة المماثلة (الجدول C) - بالدرهم لكل 100 كلغ صافية
       reference:
         2025-01-01:
           - title: >-
@@ -310,6 +335,7 @@ produits_energetiques:
       100 kg
     unit: currency-MAD
     metadata:
+      label_ar: القار والإسفلت والمخاليط القارية (الجدول C) - بالدرهم لكل 100 كلغ
       reference:
         2025-01-01:
           - title: >-
@@ -325,6 +351,7 @@ produits_energetiques:
       100 kg
     unit: currency-MAD
     metadata:
+      label_ar: الزيوت المزلقة والمستحضرات المماثلة (الجدول C) - بالدرهم لكل 100 كلغ
       reference:
         2025-01-01:
           - title: >-
@@ -339,6 +366,7 @@ produits_energetiques:
       Gasoil (huiles lourdes, tableau C) - dirhams par hectolitre
     unit: currency-MAD
     metadata:
+      label_ar: الغازوال (الزيوت الثقيلة، الجدول C) - بالدرهم لكل هيكتولتر
       reference:
         1995-01-01:
           - title: >-
@@ -361,6 +389,7 @@ produits_energetiques:
       par hectolitre
     unit: currency-MAD
     metadata:
+      label_ar: الوقود الممتاز، ولو كان خاليا من الرصاص (الزيوت الخفيفة، الجدول C) - بالدرهم لكل هيكتولتر
       reference:
         1995-01-01:
           - title: >-

@@ -19,6 +19,8 @@
 # BO n° 5167 du 8 décembre 2003, p. 4135) ; la date 2004-07-01 est un choix de
 # modélisation correspondant au premier mois complet (voir `debuts_modelisation.py`).
 description: Heures supplémentaires - majorations, heures mensuelles et plafond annuel
+metadata:
+  label_ar: الساعات الإضافية - الزيادات والساعات الشهرية والسقف السنوي
 documentation: |-
   Majorations des heures supplémentaires de l'article 201 du Code du travail
   (25 % le jour, 50 % la nuit, 50 % et 100 % le jour du repos hebdomadaire),
@@ -33,6 +35,7 @@ majoration_jour:
   description: Majoration des heures supplémentaires effectuées de 6 h à 21 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة فيما بين السادسة صباحا والتاسعة ليلا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
@@ -44,6 +47,7 @@ majoration_nuit:
   description: Majoration des heures supplémentaires effectuées de 21 h à 6 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة فيما بين التاسعة ليلا والسادسة صباحا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
@@ -55,6 +59,7 @@ majoration_repos_jour:
   description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 6 h à 21 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة في يوم الراحة الأسبوعية فيما بين السادسة صباحا والتاسعة ليلا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
@@ -66,6 +71,7 @@ majoration_repos_nuit:
   description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 21 h à 6 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة في يوم الراحة الأسبوعية فيما بين التاسعة ليلا والسادسة صباحا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
@@ -77,6 +83,7 @@ majoration_agricole_jour:
   description: Majoration des heures supplémentaires agricoles effectuées de 5 h à 20 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية الفلاحية المنجزة فيما بين الخامسة صباحا والثامنة ليلا
     reference:
       2004-07-01:
         - title: >-
@@ -90,6 +97,7 @@ majoration_agricole_nuit:
   description: Majoration des heures supplémentaires agricoles effectuées de 20 h à 5 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية الفلاحية المنجزة فيما بين الثامنة ليلا والخامسة صباحا
     reference:
       2004-07-01:
         - title: >-
@@ -105,6 +113,7 @@ majoration_agricole_repos_jour:
     hebdomadaire, de 5 h à 20 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية الفلاحية المنجزة في يوم الراحة الأسبوعية فيما بين الخامسة صباحا والثامنة ليلا
     reference:
       2004-07-01:
         - title: >-
@@ -120,6 +129,7 @@ majoration_agricole_repos_nuit:
     hebdomadaire, de 20 h à 5 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية الفلاحية المنجزة في يوم الراحة الأسبوعية فيما بين الثامنة ليلا والخامسة صباحا
     reference:
       2004-07-01:
         - title: >-
@@ -133,6 +143,7 @@ plafond_annuel:
   description: Plafond annuel d'heures supplémentaires par salarié
   unit: hour
   metadata:
+    label_ar: السقف السنوي للساعات الإضافية عن كل أجير
     reference:
       2005-01-01:
         - title: >-
@@ -148,6 +159,7 @@ plafond_annuel_avec_accord:
   description: Plafond annuel après consultation des délégués des salariés
   unit: hour
   metadata:
+    label_ar: السقف السنوي بعد استشارة مندوبي الأجراء
     reference:
       2005-01-01:
         - title: >-

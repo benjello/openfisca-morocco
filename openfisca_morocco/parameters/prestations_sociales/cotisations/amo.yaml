@@ -59,6 +59,8 @@
 #   modélisée ; seule la pension RCAR entre dans le secteur public.
 
 description: Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité
+metadata:
+  label_ar: التأمين الإجباري الأساسي عن المرض والمساهمة التضامنية للمشغل
 documentation: |-
   Taux de l'AMO des salariés du secteur privé, sans plafond, d'après la
   Loi n° 65-00 (art. 106, 107, 113 et 147) et le décret n° 2-05-734 modifié :
@@ -103,10 +105,13 @@ documentation: |-
 
 base:
   description: Cotisation AMO de base sans plafond pour les salariés du secteur privé
+  metadata:
+    label_ar: الاشتراك الأساسي في التأمين الإجباري عن المرض دون سقف بالنسبة لأجراء القطاع الخاص
   salarie:
     description: Part salariale AMO de base (2 % en 2006, 2,26 % depuis 2016)
     unit: /1
     metadata:
+      label_ar: حصة الأجير في التأمين الإجباري الأساسي عن المرض (2 % سنة 2006، و2,26 % منذ 2016)
       reference:
         2006-01-01:
           - title: >-
@@ -150,6 +155,7 @@ base:
     description: Part patronale AMO de base (2 % en 2006, 2,26 % depuis 2016)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في التأمين الإجباري الأساسي عن المرض (2 % سنة 2006، و2,26 % منذ 2016)
       reference:
         2006-01-01:
           - title: >-
@@ -194,10 +200,13 @@ base:
 
 solidarite:
   description: Contribution patronale de solidarité AMO sans plafond
+  metadata:
+    label_ar: المساهمة التضامنية للمشغل في التأمين الإجباري الأساسي عن المرض دون سقف
   employeur:
     description: Part patronale solidarité AMO (1 % en 2006, 1,5 % de 2007 à 2015, 1,85 % depuis 2016)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في المساهمة التضامنية للتأمين الإجباري الأساسي عن المرض (1 % سنة 2006، و1,5 % من 2007 إلى 2015، و1,85 % منذ 2016)
       reference:
         2006-01-01:
           - title: >-
@@ -256,12 +265,17 @@ solidarite:
 
 pensions:
   description: Cotisation AMO des titulaires de pensions, à leur charge
+  metadata:
+    label_ar: اشتراك التأمين الإجباري الأساسي عن المرض الخاص بالمتقاعدين، على نفقتهم
   secteur_prive:
     description: Pensionnés du secteur privé (CNSS)
+    metadata:
+      label_ar: المتقاعدون من القطاع الخاص (الصندوق الوطني للضمان الاجتماعي)
     taux:
       description: Taux sur le montant global des pensions de base (4 % en 2006, 4,52 % depuis 2016)
       unit: /1
       metadata:
+        label_ar: النسبة المطبقة على المبلغ الإجمالي للمعاشات الأساسية (4 % سنة 2006، و4,52 % منذ 2016)
         reference:
           2006-01-01:
           - title: >-
@@ -312,6 +326,7 @@ pensions:
         minimum CNSS depuis le 1er octobre 2011, non lu par la formule)
       unit: currency-MAD
       metadata:
+        label_ar: الراتب الشهري الأدنى الذي يستحق عنده الاشتراك (القطاعات غير الفلاحية إلى غاية 31 يوليوز 2007؛ عتبة موحدة قدرها 500 درهم من فاتح غشت 2007 إلى 30 شتنبر 2011؛ وعتبة محددة بالرجوع إلى الحد الأدنى المعتمد لدى الصندوق الوطني للضمان الاجتماعي منذ فاتح أكتوبر 2011، ولا تقرؤها الصيغة)
         reference:
           2006-01-01:
           - title: >-
@@ -361,6 +376,7 @@ pensions:
         par la formule
       unit: currency-MAD
       metadata:
+        label_ar: العتبة الفلاحية القديمة البالغة 910 درهم إلى غاية 31 يوليوز 2007؛ خفضت إلى عتبة موحدة قدرها 500 درهم من فاتح غشت 2007 إلى 30 شتنبر 2011؛ وحددت بالرجوع إلى الحد الأدنى المعتمد لدى الصندوق الوطني للضمان الاجتماعي منذ فاتح أكتوبر 2011، ولا تقرؤها الصيغة
         reference:
           2006-01-01:
           - title: >-
@@ -399,10 +415,13 @@ pensions:
           value: 500
   secteur_public:
     description: Pensionnés du secteur public (CMR, RCAR, autres caisses ; gestion CNOPS)
+    metadata:
+      label_ar: المتقاعدون من القطاع العام (الصندوق المغربي للتقاعد، النظام الجماعي لمنح رواتب التقاعد، صناديق أخرى؛ تدبير الصندوق الوطني لمنظمات الاحتياط الاجتماعي)
     taux:
       description: Taux sur le montant global des pensions de base
       unit: /1
       metadata:
+        label_ar: النسبة المطبقة على المبلغ الإجمالي للمعاشات الأساسية
         reference:
           2006-01-01:
           - title: >-
@@ -428,6 +447,7 @@ pensions:
       description: Cotisation mensuelle minimale
       unit: currency-MAD
       metadata:
+        label_ar: الاشتراك الشهري الأدنى
         reference:
           2006-01-01:
           - title: >-
@@ -448,6 +468,7 @@ pensions:
       description: Cotisation mensuelle maximale
       unit: currency-MAD
       metadata:
+        label_ar: الاشتراك الشهري الأقصى
         reference:
           2006-01-01:
           - title: >-

@@ -28,6 +28,8 @@
 # 135-I-1°) depuis 2013.
 
 description: Droits d'enregistrement et de conservation foncière
+metadata:
+  label_ar: واجبات التسجيل والمحافظة العقارية
 documentation: |-
   Droits d'enregistrement (CGI, articles 133 et 135) sur les acquisitions
   immobilières, la cession de fonds de commerce et la constitution de sociétés,
@@ -39,6 +41,8 @@ documentation: |-
 
 enregistrement:
   description: Droits proportionnels et droits fixes d'enregistrement
+  metadata:
+    label_ar: واجبات التسجيل النسبية والثابتة
 
   immeuble_bati:
     description: >-
@@ -46,6 +50,7 @@ enregistrement:
       d'habitation, commercial, professionnel ou administratif
     unit: /1
     metadata:
+      label_ar: السعر المطبق على اقتناء المحلات المبنية المعدة للسكنى أو للاستعمال التجاري أو المهني أو الإداري
       reference:
         2007-01-01:
           - title: >-
@@ -77,6 +82,7 @@ enregistrement:
     description: Taux applicable à l'acquisition de terrains nus ou de constructions destinées à être démolies
     unit: /1
     metadata:
+      label_ar: السعر المطبق على اقتناء الأراضي العارية أو البنايات المعدة للهدم
       reference:
         2007-01-01:
           - title: >-
@@ -118,6 +124,7 @@ enregistrement:
     description: Taux applicable à la cession d'un fonds de commerce ou d'une clientèle
     unit: /1
     metadata:
+      label_ar: السعر المطبق على تفويت أصل تجاري أو زبناء
       reference:
         2007-01-01:
           - title: >-
@@ -142,6 +149,7 @@ enregistrement:
       estimation séparée (CGI art. 133-I-C-10°)
     unit: /1
     metadata:
+      label_ar: السعر المطبق على البضائع المخزنة المفوتة مع أصل تجاري عندما تكون موضوع جرد مفصل وتقدير مستقل (المدونة العامة للضرائب، المادة 133-I-C-10°)
       reference:
         2007-01-01:
           - title: >-
@@ -167,6 +175,7 @@ enregistrement:
       correspondant à des biens meubles, CGI art. 133-I-H)
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الأموال المنقولة (جزء الخصوم المتعلق بالحصص المقابلة للأموال المنقولة، المدونة العامة للضرائب، المادة 133-I-H)
       reference:
         2007-01-01:
           - title: >-
@@ -190,6 +199,7 @@ enregistrement:
       augmentation de capital ; minimum de perception de 1 000 DH (art. 133-II)
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الحصص في رأس المال عند تأسيس الشركات أو الزيادة في رأس مالها؛ الحد الأدنى للاستخلاص 1000 درهم (المادة 133-II)
       reference:
         2007-01-01:
           - title: >-
@@ -234,6 +244,7 @@ enregistrement:
       apport non exonéré est présent (article 135-I-1°) ; à partir de 2013
     unit: currency-MAD
     metadata:
+      label_ar: الواجب الثابت المطبق عندما لا يتجاوز مجموع رأس المال المكتتب (الحصص النقدية والحصص غير المعفاة) 500 000 درهم وتوجد حصة غير معفاة (المادة 135-I-1°)؛ ابتداء من 2013
       reference:
         2013-01-01:
           - title: >-
@@ -251,6 +262,7 @@ enregistrement:
     description: Seuil de capital souscrit total sous lequel le droit fixe de constitution s'applique
     unit: currency-MAD
     metadata:
+      label_ar: عتبة رأس المال المكتتب الإجمالي التي يطبق دونها الواجب الثابت للتأسيس
       reference:
         2013-01-01:
           - title: >-
@@ -270,6 +282,7 @@ enregistrement:
       d'augmentation de capital (article 133-II)
     unit: currency-MAD
     metadata:
+      label_ar: الحد الأدنى للاستخلاص البالغ 1000 درهم بالنسبة لعقود تأسيس الشركات والزيادة في رأس مالها (المادة 133-II)
       reference:
         2007-01-01:
           - title: Code Général des Impôts, article 133-II — minimum de 1 000 DH pour les actes de constitution, BO n° 5487 bis du 1er janvier 2007, p. 65
@@ -284,6 +297,7 @@ enregistrement:
       à 1 000 DH pour les actes de constitution et d'augmentation de capital
     unit: currency-MAD
     metadata:
+      label_ar: الحد الأدنى لاستخلاص الواجبات النسبية (المادة 133-II)، المرفوع إلى 1000 درهم بالنسبة لعقود تأسيس الشركات والزيادة في رأس مالها
       reference:
         2007-01-01:
           - title: Code Général des Impôts, article 133-II — minimum de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 65
@@ -300,6 +314,7 @@ enregistrement:
       concerné, le fonds de commerce n'ayant pas de seuil
     unit: /1
     metadata:
+      label_ar: واجب إضافي بنسبة 2 % يطبق على العقود ابتداء من فاتح يوليوز 2026 عندما لا يؤدى الثمن بوسيلة قابلة للتتبع (المادة 133-III)؛ بالنسبة للعقارات لا يشمل إلا الثمن الذي يفوق 300 000 درهم، ولا حد بالنسبة للأصل التجاري
       reference:
         2026-01-01:
           - title: >-
@@ -317,6 +332,7 @@ enregistrement:
     description: Seuil de prix des immeubles au-delà duquel le supplément de l'article 133-III s'applique (sans seuil pour un fonds de commerce)
     unit: currency-MAD
     metadata:
+      label_ar: عتبة ثمن العقارات التي يطبق فوقها الواجب الإضافي المنصوص عليه في المادة 133-III (دون عتبة بالنسبة للأصل التجاري)
       reference:
         2026-01-01:
           - title: >-
@@ -329,11 +345,14 @@ enregistrement:
 
 conservation_fonciere:
   description: Droits de conservation foncière (Décret n° 2-16-375)
+  metadata:
+    label_ar: وجيبات المحافظة العقارية (المرسوم رقم 2-16-375)
 
   taux:
     description: Droit ad valorem applicable à l'inscription d'un droit réel
     unit: /1
     metadata:
+      label_ar: الوجيبة بحسب القيمة المطبقة على تقييد حق عيني
       reference:
         2016-07-21:
           - title: >-
@@ -349,6 +368,7 @@ conservation_fonciere:
     description: Droit fixe par propriété pour l'inscription d'un droit réel
     unit: currency-MAD
     metadata:
+      label_ar: الوجيبة الثابتة عن كل عقار بالنسبة لتقييد حق عيني
       reference:
         2016-07-21:
           - title: >-
@@ -364,6 +384,7 @@ conservation_fonciere:
     description: Minimum de perception de l'inscription (hors certificat)
     unit: currency-MAD
     metadata:
+      label_ar: الحد الأدنى للاستخلاص عن التقييد (باستثناء الشهادة)
       reference:
         2016-07-21:
           - title: >-
@@ -381,6 +402,7 @@ conservation_fonciere:
       (chapitre IV-H-1)
     unit: currency-MAD
     metadata:
+      label_ar: الوجيبة الثابتة لشهادة الملكية، إجراء مستقل واختياري (الفصل IV-H-1)
       reference:
         2016-07-21:
           - title: >-

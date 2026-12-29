@@ -24,6 +24,8 @@
 # suivant le début d'exploitation, dans la limite de 60 mois depuis la
 # constitution (LF n° 43-06, BO n° 5487 bis p. 69).
 description: Cotisation minimale - article 144 du CGI
+metadata:
+  label_ar: الحد الأدنى للضريبة - المادة 144 من المدونة العامة للضرائب
 documentation: |-
   Cotisation minimale de l'IS (article 144) : historique des taux normaux et
   réduits de 2007 à 2022, taux unifiés de 0,25 % (normal) et 0,15 % (produits
@@ -38,6 +40,7 @@ taux_normal:
   description: Taux normal de la cotisation minimale
   unit: /1
   metadata:
+    label_ar: السعر العادي للحد الأدنى للضريبة
     reference:
       2007-01-01:
         - title: >-
@@ -89,6 +92,7 @@ taux_produits_reduits:
     sucre, farine, eau, électricité et médicaments (médicaments ajoutés en 2019)
   unit: /1
   metadata:
+    label_ar: السعر المطبق على مبيعات المنتجات البترولية والغاز والزبدة والزيت والسكر والدقيق والماء والكهرباء والأدوية (أضيفت الأدوية سنة 2019)
     reference:
       2007-01-01:
         - title: >-
@@ -124,6 +128,7 @@ minimum_societe:
     l'IS, même en l'absence de chiffre d'affaires
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الأدنى للحد الأدنى للضريبة بالنسبة للخاضعين للضريبة على الشركات، ولو في غياب رقم الأعمال
     reference:
       2007-01-01:
         - title: >-
@@ -148,6 +153,7 @@ duree_exoneration_debut_exploitation_mois:
     d'exploitation (36 premiers mois)
   unit: month
   metadata:
+    label_ar: مدة الإعفاء من الحد الأدنى للضريبة ابتداء من تاريخ بدء الاستغلال (36 شهرا الأولى)
     reference:
       2007-01-01:
         - title: >-
@@ -166,6 +172,7 @@ plafond_exoneration_depuis_constitution_mois:
     constitution (60 premiers mois)
   unit: month
   metadata:
+    label_ar: سقف الإعفاء من الحد الأدنى للضريبة ابتداء من تاريخ التأسيس (60 شهرا الأولى)
     reference:
       2007-01-01:
         - title: >-
@@ -185,6 +192,7 @@ taux_majore:
     consécutifs au-delà de la période d'exonération (exercices 2020–2022)
   unit: /1
   metadata:
+    label_ar: السعر العادي المرفوع للحد الأدنى للضريبة عندما يصرح بنتيجة جارية سلبية دون احتساب الاستهلاكات برسم سنتين محاسبيتين متتاليتين بعد فترة الإعفاء (السنوات المحاسبية 2020–2022)
     reference:
       2020-01-01:
         - title: >-
@@ -207,6 +215,7 @@ taux_reduit_resultat_positif:
     hors amortissement est déclaré positif (exercice 2022)
   unit: /1
   metadata:
+    label_ar: السعر العادي المخفض للحد الأدنى للضريبة عندما يصرح بنتيجة جارية موجبة دون احتساب الاستهلاكات (السنة المحاسبية 2022)
     reference:
       2022-01-01:
         - title: >-

@@ -21,6 +21,8 @@
 #   pp. 607-608) : modalités générales de remboursement et d'exonération ALD/ALC.
 
 description: Taux de remboursement de l'Assurance Maladie Obligatoire (AMO — CNSS)
+metadata:
+  label_ar: نسبة التعويض عن النفقات في إطار التأمين الإجباري الأساسي عن المرض (الصندوق الوطني للضمان الاجتماعي)
 documentation: |-
   Taux de couverture des frais de soins de santé pris en charge par la CNSS
   au titre de l'Assurance Maladie Obligatoire de base (Loi n° 65-00,
@@ -32,6 +34,7 @@ taux_standard:
     la Tarification nationale de référence (TNR)
   unit: /1
   metadata:
+    label_ar: النسبة المعيارية لتعويض التأمين الإجباري الأساسي عن المرض (القطاع الخاص / الصندوق الوطني للضمان الاجتماعي) المطبقة على التعريفة المرجعية الوطنية (TNR)
     reference:
       2005-08-18:
         - title: >-
@@ -49,6 +52,7 @@ taux_ald_hopital_public:
     et établissements de santé relevant de l'État
   unit: /1
   metadata:
+    label_ar: النسبة المرتفعة لتعويض التأمين الإجباري الأساسي عن المرض بالنسبة للأمراض الطويلة الأمد أو المكلفة (ALD/ALC) المتكفل بها في المستشفيات العمومية ومؤسسات الصحة التابعة للدولة
     reference:
       2005-08-18:
         - title: >-

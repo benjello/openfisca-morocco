@@ -20,6 +20,8 @@
 # d'entrée en vigueur n'a pas été relu sont des choix de modélisation.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
+metadata:
+  label_ar: أسعار وعتبات أصناف الدخول الخاضعة للضريبة على الدخل
 documentation: |-
   Règles des revenus par catégorie : abattement foncier de 40 % (article 64-II),
   retenue foncière (article 160 bis), taux réduits et taux libératoires des
@@ -28,6 +30,8 @@ documentation: |-
 
 revenus_fonciers:
   description: Revenus fonciers (locations d'immeubles)
+  metadata:
+    label_ar: الدخول العقارية (كراء العقارات)
 
   abattement:
     description: >-
@@ -35,6 +39,7 @@ revenus_fonciers:
       revenu net imposable (article 64-II)
     unit: /1
     metadata:
+      label_ar: التخفيض الجزافي المطبق على الدخل العقاري الإجمالي للحصول على الدخل الصافي الخاضع للضريبة (المادة 64-II)
       reference:
         2007-01-01:
           - title: >-
@@ -53,6 +58,7 @@ revenus_fonciers:
       (article 73-II-C-4°)
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الإجمالي للدخول العقارية الذي يطبق دونه سعر 10 % (المادة 73-II-B-5°)؛ وابتداء من هذا المبلغ يكون السعر 15 % (المادة 73-II-C-4°)
       reference:
         2019-01-01:
           - title: >-
@@ -74,6 +80,7 @@ revenus_fonciers:
     description: Taux applicable au revenu foncier brut inférieur à 120 000 DH
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الدخل العقاري الإجمالي الذي يقل عن 120 000 درهم
       reference:
         2019-01-01:
           - title: >-
@@ -94,6 +101,7 @@ revenus_fonciers:
     description: Taux applicable au revenu foncier brut égal ou supérieur à 120 000 DH
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الدخل العقاري الإجمالي الذي يساوي 120 000 درهم أو يفوقه
       reference:
         2019-01-01:
           - title: >-
@@ -116,6 +124,7 @@ revenus_fonciers:
       n'opère pas la retenue à la source de l'article 160 bis
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الإجمالي السنوي للدخول العقارية الذي لا يقوم المدين دونه بالحجز في المنبع المنصوص عليه في المادة 160 المكررة
       reference:
         2025-01-01:
           - title: >-
@@ -143,6 +152,8 @@ revenus_fonciers:
 
 capitaux_mobiliers:
   description: Revenus et profits de capitaux mobiliers à taux libératoire
+  metadata:
+    label_ar: عائدات وأرباح رؤوس الأموال المنقولة الخاضعة للسعر الإبرائي
 
   taux_dividendes:
     description: >-
@@ -153,6 +164,7 @@ capitaux_mobiliers:
       2025, articles 73-II-B-7° et 247-XXXVII-C)
     unit: /1
     metadata:
+      label_ar: السعر الإبرائي لعائدات الأسهم وحصص المشاركة (10 % من 2007 إلى 2012، المادة 73-II-B-2°؛ و15 % من 2013 إلى 2024، المادة 73-II-C-3°، والجدول الانتقالي 2023-2024 حسب سنة أصل الأرباح غير منمذج؛ والجدول التنازلي حسب تاريخ التوزيع منذ 2025، المادتان 73-II-B-7° و247-XXXVII-C)
       reference:
         2007-01-01:
           - title: >-
@@ -206,6 +218,7 @@ capitaux_mobiliers:
       (article 73-II-G-3°)
     unit: /1
     metadata:
+      label_ar: السعر الإبرائي لعائدات التوظيفات ذات الدخل الثابت (المادة 73-II-G-3°)
       reference:
         2007-01-01:
           - title: >-
@@ -224,6 +237,7 @@ capitaux_mobiliers:
       2010)
     unit: /1
     metadata:
+      label_ar: سعر الأرباح الصافية الناتجة عن تفويت الأسهم وحصص هيئات التوظيف الجماعي للقيم المنقولة (المادة 73-II-B-3° سنة 2007، و73-II-C سنة 2008، و73-II-C-1° ابتداء من 2010)
       reference:
         2007-01-01:
           - title: >-
@@ -262,6 +276,7 @@ capitaux_mobiliers:
       non vérifié)
     unit: /1
     metadata:
+      label_ar: سعر الأرباح الصافية الناتجة عن تفويت الأسهم غير المسعرة والسندات وغيرها من القيم المنقولة (المادة 73-II-F-2° ابتداء من 2010؛ النظام السابق غير متحقق منه)
       reference:
         2010-01-01:
           - title: >-

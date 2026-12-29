@@ -22,6 +22,8 @@
 # 2016) ne sont pas modélisées.
 
 description: Patrimoine immobilier et revenus étrangers
+metadata:
+  label_ar: الأملاك العقارية والدخول الأجنبية
 documentation: |-
   Impôt sur les profits de cession d'immeubles et taux libératoires des revenus
   de capitaux (articles 63-II, 65-II, 73-II). Les exonérations encodées
@@ -35,6 +37,7 @@ taux_plus_value_immobiliere:
   description: Taux applicable au profit net de cession d'immeubles
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الربح الصافي الناتج عن تفويت العقارات
     reference:
       2007-01-01:
         - title: >-
@@ -57,6 +60,7 @@ seuil_exoneration_cessions:
     est exonéré (article 63-II-A)
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الإجمالي السنوي لتفويت العقارات الذي يعفى الربح دونه (المادة 63-II-A)
     reference:
       2007-01-01:
         - title: >-
@@ -81,6 +85,7 @@ duree_habitation_principale:
   description: Durée minimale de détention comme habitation principale ouvrant l'exonération
   unit: year
   metadata:
+    label_ar: المدة الدنيا لتخصيص العقار للسكنى الرئيسية المخولة للإعفاء
     reference:
       2007-01-01:
         - title: >-
@@ -106,6 +111,7 @@ frais_acquisition_forfait:
     d'acquisition (article 65-II)
   unit: /1
   metadata:
+    label_ar: مصاريف الاقتناء المقدرة جزافيا بنسبة مئوية من ثمن الاقتناء (المادة 65-II)
     reference:
       2007-01-01:
         - title: >-
@@ -121,6 +127,7 @@ taux_revenus_capitaux_etrangers:
   description: Taux applicable aux revenus bruts de capitaux mobiliers de source étrangère
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الدخول الإجمالية لرؤوس الأموال المنقولة ذات المصدر الأجنبي
     reference:
       2008-01-01:
         - title: >-
@@ -156,6 +163,7 @@ taux_profits_capitaux_etrangers:
   description: Taux applicable aux profits bruts de capitaux mobiliers de source étrangère
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأرباح الإجمالية لرؤوس الأموال المنقولة ذات المصدر الأجنبي
     reference:
       2008-01-01:
         - title: >-

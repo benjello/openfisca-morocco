@@ -32,6 +32,7 @@
 #   `value: null`.
 description: Barème de l'impôt sur le revenu - articles 73-I et 247-XXXXVII du CGI
 metadata:
+  label_ar: جدول الضريبة على الدخل - المادتان 73-I و247-XXXXVII من المدونة العامة للضرائب
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
   documentation: |-

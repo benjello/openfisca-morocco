@@ -19,6 +19,8 @@
 #   - Plancher IR (RNR / RNS) : aucun minimum fixe avant 2014 ; 1 500 DH depuis
 #     le 1er janvier 2014 (LF n° 110-13 pour 2014).
 description: Cotisation minimale IR (revenus professionnels RNR / RNS) - article 144 du CGI
+metadata:
+  label_ar: "الحد الأدنى للضريبة على الدخل (الدخول المهنية: النتيجة الصافية الحقيقية / المبسطة) - المادة 144 من المدونة العامة للضرائب"
 documentation: |-
   Taux et plancher de la cotisation minimale applicable aux contribuables soumis
   à l'IR au titre de leurs revenus professionnels (résultat net réel et résultat
@@ -31,6 +33,7 @@ taux_normal:
   description: Taux normal de la cotisation minimale IR (RNR / RNS)
   unit: /1
   metadata:
+    label_ar: السعر العادي للحد الأدنى للضريبة على الدخل (النتيجة الصافية الحقيقية / المبسطة)
     reference:
       2007-01-01:
         - title: >-
@@ -71,6 +74,7 @@ taux_produits_reduits:
     médicaments (médicaments ajoutés par LF 2019)
   unit: /1
   metadata:
+    label_ar: السعر المخفض للحد الأدنى للضريبة على الدخل بالنسبة لمبيعات المنتجات البترولية والغاز والزبدة والزيت والسكر والدقيق والماء والكهرباء والأدوية (أضيفت الأدوية بقانون المالية 2019)
     reference:
       2007-01-01:
         - title: >-
@@ -95,6 +99,7 @@ taux_professions_liberales:
     visées aux articles 89-I-12° et 91-VI-1° du CGI
   unit: /1
   metadata:
+    label_ar: السعر الخاص للحد الأدنى للضريبة على الدخل بالنسبة للمهن الحرة المشار إليها في المادتين 89-I-12° و91-VI-1° من المدونة العامة للضرائب
     reference:
       2007-01-01:
         - title: >-
@@ -121,6 +126,7 @@ minimum_ir:
     chiffre d'affaires
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الأدنى للحد الأدنى للضريبة بالنسبة للخاضعين للضريبة على الدخل برسم الدخول المهنية (النتيجة الصافية الحقيقية / المبسطة)، ولو في غياب رقم الأعمال
     reference:
       2007-01-01:
         - title: >-
@@ -146,6 +152,7 @@ duree_exoneration_debut_activite:
     suivant la date de début de l'activité professionnelle (art. 144-I-C-2°)
   unit: year
   metadata:
+    label_ar: عدد السنوات المحاسبية للإعفاء من الحد الأدنى للضريبة على الدخل بعد تاريخ بدء النشاط المهني (المادة 144-I-C-2°)
     reference:
       2007-01-01:
         - title: >-
