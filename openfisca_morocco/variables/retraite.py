@@ -681,4 +681,17 @@ class pension_retraite_rcar(Variable):
         )
         # Below three years of valid service the RCAR pays a pécule, not a
         # pension; the pécule is not modelled (see docs/legislation/retraite.md).
-        return where(annees >= parametres.duree_minimum_annees, pension, 0.0)
+        pension = where(annees >= parametres.duree_minimum_annees, pension, 0.0)
+
+        # Dahir 1-77-216 art. 35 bis (loi 91-12, then loi 96-15): minimum monthly
+        # retirement or invalidity pension from 2012-07-01, for at least five
+        # years of valid service; the full amount needs ten years. Death in
+        # service, the cumul rule and survivors' pensions are not modelled.
+        minimum = parametres.pension_minimale
+        montant_minimum = where(
+            annees >= minimum.duree_plein_montant_annees,
+            minimum.plus_de_10_ans,
+            minimum.moins_de_10_ans,
+        )
+        ouvre_minimum = annees >= minimum.duree_minimum_annees
+        return where(ouvre_minimum, max_(pension, montant_minimum), pension)

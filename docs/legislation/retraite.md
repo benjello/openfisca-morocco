@@ -78,6 +78,17 @@ The RCAR rules implemented here are the ones published on its official
 - invalidity: the years left until 60 are added free, capped at a 60 % rate;
 - death: 50 % to the spouses together, 50 % to the orphans;
 - below 3 years, a lump-sum *pécule* replaces the pension;
+- minimum pension (dahir n° 1-77-216 art. 35 bis, loi n° 91-12 and décret
+  n° 2-13-437 art. 37 bis, then loi n° 96-15): `pension_retraite_rcar` is raised
+  to `rcar.pension_minimale` for retirement and invalidity pensions with at
+  least 5 valid years of service, from `2012-07-01`: 1,000 DH, then for 10 years
+  or more 1,200 DH from `2016-09-01` (first day of the month after the
+  publication of BO n° 6495 bis AR of 30 August 2016), 1,350 DH in 2017 and
+  1,500 DH from `2018-01-01`; 1,000 DH between 5 and under 10 years. Not
+  modelled: death in service (no length condition) and survivors' pensions
+  (RCAR death pensions are not modelled), the cumul rule with another
+  social-security pension (art. 35 bis, formula-based supplement) and the
+  pro-rata of coordinated pensions;
 - annual revalorisation rate (décret n° 2-20-935 art. 2, new art. 35, 2°):
   `max(0, min(2/3 × salary growth, CPI growth))`. The rate is computed by
   `taux_revalorisation_annuel_rcar` from caller-supplied annual
