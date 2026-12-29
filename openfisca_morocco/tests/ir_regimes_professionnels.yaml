@@ -450,3 +450,54 @@
       contribuable:
         surplus_services_client_unique: 1
         retenue_surplus_services_client_unique: 0.30
+
+# --- Repères 2022 : premier exercice des régimes unifiés --------------------
+
+- name: 2022 — CPU alimentation générale, coefficient de 6 % et droit de 2 280 DH
+  period: 2022
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        categorie_professionnelle: alimentation_generale
+        chiffre_affaires_professionnel: 200000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_contribution_professionnelle_unique: 3480
+
+- name: 2022 — auto-entrepreneur commercial, 0,5 % et droit de 1 560 DH
+  period: 2022
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: commercial
+        chiffre_affaires_professionnel: 200000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_auto_entrepreneur: 2560
+
+- name: 2022 — net simplifié avec adhésion, abattement de 15 %
+  period: 2022
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: net_simplifie
+        adherent_centre_gestion: true
+        revenu_professionnel_net: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_professionnel_imposable: 85000
+        impot_sur_le_revenu: 11700

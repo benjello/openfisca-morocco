@@ -1,28 +1,30 @@
 # IR: professional, rental and capital income
 
-This page documents the categories added to the `impot_revenu` pipeline for the
-2026 rules, together with the 2027 update of LF n° 60-26 for the salary scale,
-professional expenses and family deduction. The salarial pipeline runs from
-2007 (see the historical scales in [coverage](coverage.md)).
+This page documents the non-salary categories of the `impot_revenu` pipeline,
+the dated historical rules encoded from the 2007 finance law, and the 2027
+update of LF n° 60-26 for the salary scale, professional expenses and family
+deduction. The salarial pipeline runs from 2007 (see the historical scales in
+[coverage](coverage.md)).
 
 ## Scope
 
 | Category | Variable | Rule |
 |---|---|---|
-| Professional | `revenu_professionnel_net` | Net profit under the *résultat net réel* or *simplifié*, supplied as an input (CGI arts. 30–39) |
-| Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II) |
-| Rental withholding | `retenue_fonciere` | 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH in 2026 and 60,000 DH from 2027 (arts. 73-II-B-5°, C-4°, 160 bis; LF n° 60-26 art. 7-I); non-liberatory excess is refundable through the annual reconciliation outputs |
+| Professional | `revenu_professionnel_net` | Net profit under the *résultat net réel* (from 2007) or *simplifié* (from 2022), supplied as an input (CGI arts. 30–39) |
+| Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II, from 2007); pre-2019 withholding rates and the 30,000 DH rental exemption are not encoded |
+| Rental withholding | `retenue_fonciere` | From 2025 only: 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH in 2026 and 60,000 DH from 2027 (arts. 73-II-B-5°, C-4°, 160 bis; LF n° 60-24, LF n° 60-26 art. 7-I); non-liberatory excess is refundable through the annual reconciliation outputs; pre-2025 rental inputs raise when withholding is read |
 | Pensions | `pension_nette_imposable_annuelle` | Historical art. 60-I abatements from 2007; 50 % IR reduction on base schemes in 2025 (LF 60-24 art. 8-IV-8); base-scheme and CIMR group-contract pensions exempt from 2026 (arts. 57-27°, 60-I, 73-I) |
-| Dividends | `dividendes_bruts` | 15 % through 2022, 12.5 % from 2025, 11.25 % in 2026, 10 % from 2027 (art. 73-II-B-7° and art. 247-XXXVII-C; 2023–2024 depended on profit fiscal year; capital income is computed from 2026) |
-| Fixed-income interest | `interets_bruts` | 30 % liberatory (art. 73-II-G-3°) |
-| Listed shares | `plus_values_actions_cotees` | 15 % (art. 73-II-C-1°) |
-| Unlisted securities | `plus_values_titres_non_cotes` | 20 % (art. 73-II-F-2°) |
-| Global base | `revenu_global_imposable` | Salary net + pension net + professional net + rental net + foreign income, floored at zero (arts. 22, 25) |
-| Global IR | `impot_sur_le_revenu` | Barème on the global base after article 28 deductions, less the family deduction, less the rental withholding (none under the 20 % option); the historical formula floors the credit at zero |
+| Dividends | `dividendes_bruts` | 10 % in 2007–2012, 15 % in 2013–2024, 12.5 % in 2025, 11.25 % in 2026 and 10 % from 2027 (art. 73-II-B/C, 247-XXXVII-C; the 2023–2024 profit-year schedule is not modelled) |
+| Fixed-income interest | `interets_bruts` | 30 % liberatory from 2007 (art. 73-II-G-3°) |
+| Listed shares | `plus_values_actions_cotees` | 10 % in 2007 and 15 % from 2008 (art. 73-II-B/C) |
+| Unlisted securities | `plus_values_titres_non_cotes` | 20 % from 2010 (art. 73-II-F-2°); the pre-2010 rate is not verified |
+| Foreign capital | `revenus_capitaux_etrangers_bruts`, `taux_profits_capitaux_etrangers` | Foreign capital income and profits taxed separately from 2008: 30 %/20 % in 2008–2010, 15 %/20 % from 2011 (art. 73-II-C-2°, F-5°, G-6°) |
+| Global base | `revenu_global_imposable` | Salary net + pension net + professional net + rental net + foreign income (from 2008), floored at zero (arts. 22, 25) |
+| Global IR | `impot_sur_le_revenu` | Barème on the global base after article 28 deductions, less the family deduction, less the rental withholding (2025+; none under the 20 % option); the historical formula floors the credit at zero |
 | Annual reconciliation | `ir_prelevement_source_annuel`, `credit_retenues_ir`, `remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues` | Sums the twelve monthly salary withholdings and the non-liberatory rental withholding, credits them up to the annual tax before withholdings and refunds the excess (CGI art. 241 bis-I; BO page *point à vérifier*); the CM complement is neither credited nor refunded and liberatory withholdings are excluded |
 | Family deduction | `deduction_charges_famille` | Amount in force × dependents; art. 74-II eligibility is computed from household roles, age, studies, disability and the exempt-bracket income ceiling (narrow declarations; legacy `nombre_personnes_a_charge` override) |
 | Capital total | `impot_capitaux_mobiliers` | Sum of the three liberatory tax leaves (the plus-values leaf carries two rates) |
-| Household total | `impot_sur_le_revenu_menage` | Sum of members' global IR and capital taxes |
+| Household total | `impot_sur_le_revenu_menage` | Sum of members' global IR, capital taxes and foreign capital taxes |
 
 The salary barème (art. 73-I) is unchanged from 2025 through 2026: 0 % up to
 40,000 DH, then 10 %, 20 %, 30 %, 34 % and 37 %. LF n° 60-26 replaces it with
@@ -62,23 +64,23 @@ mid-year changes effective on the first day of the next month are also out.
 | Articles | Status |
 |---|---|
 | 21–24 | out — definitions, territoriality and general exemptions; no computation |
-| 25 | modelled — global taxable income |
+| 25 | modelled — global taxable income (foreign income at gross from 2008) |
 | 26, 27 | out — group and arrival-in-Morocco rules |
-| 28 | partial — donations, housing interest and retirement premiums with their ceilings and the salary election; non-cumulation rules out |
+| 28 | partial — donations, housing-loan interest (10 % since 2007) and retirement premiums (6 % 2007–2014, 10 % from 2015; salary-only cap full net salary 2007–2014, 50 % from 2015); non-cumulation rules out |
 | 29 | out — assessment of living expenses |
 | 30, 31 | partial — professional-income definition used, exemptions and reductions in 31 not modelled |
 | 32–39 | modelled — net réel input, net simplifié with the 15 % centres-de-gestion abatement, loss carry-forward supplied as an input; the art. 39 turnover ceilings are not checked |
-| 40–42 bis | modelled — CPU coefficients, ceilings and annual duty table, auto-entrepreneur rates and ceilings; the single-client service surplus of 2023+ uses caller scalar inputs; 42 ter out |
+| 40–42 bis | modelled — CPU coefficients, ceilings and annual duty table, auto-entrepreneur rates and ceilings (unified regimes from 2022); the single-client service surplus of 2023+ uses caller scalar inputs; 42 ter out |
 | 43–55 | partial — 45 bis-II represented only by the single-client service turnover and client-count inputs; turnover options, agricultural regimes and related procedures out |
 | 56–60 | modelled — salarial pipeline and pensions (60-I abatement) |
 | 61-I | modelled — definition of rental income |
-| 61-II, 63, 65 | partial — profit on disposal, 15 % forfait, main-residence and 140,000 DH exemptions; other transactions and exemptions of 61-II/63 and 62 out |
-| 64 | modelled — 40 % abatement and the 20 % liberatory option of 64-IV |
-| 66, 69 | modelled — capital income definition and net amount |
+| 61-II, 63, 65 | partial — profit on disposal, 15 % forfait, main-residence exemption (8 years 2007–2022, 5 years from 2023) and annual exemption (60,000 DH in 2007, 140,000 DH for disposals from 17 May 2012); other transactions and exemptions of 61-II/63 and 62 out |
+| 64 | modelled — 40 % abatement (2007+) and the 20 % liberatory option of 64-IV (2025+); pre-2019 withholding rates not encoded |
+| 66, 69 | modelled — capital income definition and net amount; dated liberatory rates from 2007 (unlisted gains from 2010) |
 | 67, 68 | out — taxable event and exemptions |
 | 70, 70 bis | out — net profit on disposals (the 65 computation is used for property) |
 | 71, 72 | out — tax period and place |
-| 73 | modelled — barème, 2027–2030 transitional schedules and specific rates |
+| 73 | modelled — barème, 2027–2030 transitional schedules and dated specific rates (including foreign capital income and profits) |
 | 74 | partial — family deduction and art. 74-II eligibility computed from roles and narrow declarations; 27-year rule unverified, woman-taxpayer clause and mid-month transitions out |
 | 75–81 | partial — the family reductions are imputed on the pension withholding (75); other reductions, the 80 % foreign-pension reduction (76) and related rules out |
 | 82–86 | out — declaration and payment procedure |
@@ -106,7 +108,10 @@ mid-year changes effective on the first day of the next month are also out.
 
 Above its art. 41-II ceiling the CPU regime does not apply and the tax is zero,
 as for the auto-entrepreneur. Both taxes are liberatory: they are reported
-separately and added to the household total, not to the global base.
+separately and added to the household total, not to the global base. The
+simplified, CPU and auto-entrepreneur parameter trees keep documentary earlier
+dates (2014 and 2019 for the auto-entrepreneur, 2021 for the CPU) marked
+`point à vérifier`; the computation is gated at 2022 and raises earlier.
 
 ### Single-client service turnover (CGI arts. 40-I, 42 bis, 45 bis-II)
 
@@ -186,17 +191,17 @@ forfait (art. 15 of loi 99-15).
 
 `deductions_revenu_global` sums donations (no ceiling in art. 28-I for individuals;
 the 2 ‰ cap of art. 10-I-B-2° applies to the corporate taxable result and is not
-applied here), housing-loan
-interest capped at 10 % of global income, and retirement premiums. For a
-taxpayer with only salary income the premium cap is 50 % of net salary; with
-salary and other income the taxpayer may elect between 50 % of net salary and
-10 % of global income, and the model keeps the more favourable; with no salary
-the cap is 10 % of global income. The barème applies to the income after these
-deductions.
+applied here), housing-loan interest capped at 10 % of global income since 2007,
+and retirement premiums. The retirement-premium cap is 6 % of global income in
+2007–2014 and 10 % from 2015. For a taxpayer with only salary income the cap is
+the full net salary in 2007–2014 and 50 % of net salary from 2015; with salary
+and other income the taxpayer may elect between that salary cap and the global
+cap, and the model keeps the more favourable; with no salary the cap is the
+global cap. The barème applies to the income after these deductions.
 
-`option_foncier_liberatoire` moves gross rents out of the global base and taxes
-them at 20 % (arts. 64-IV and 73-II-F-12°); the 10 %/15 % withholding is then not
-imputed. The request procedure is not modelled.
+`option_foncier_liberatoire` (2025+) moves gross rents out of the global base
+and taxes them at 20 % (arts. 64-IV and 73-II-F-12°); the 10 %/15 % withholding
+is then not imputed. The request procedure is not modelled.
 
 ## Pensions and life annuities
 
@@ -236,14 +241,18 @@ when the household also has other income. Pension income before 2007 raises.
 
 The taxable profit on a property disposal is the sale price less sale costs,
 less the acquisition price increased by the 15 % acquisition-cost forfait and by
-investment expenses (art. 65). Disposals totalling at most 140,000 DH in the
-year are exempt (art. 63-II-A), as is a main residence held for at least five
-years (art. 63-II-B). The rate is 20 % (art. 73-II-F-6°). The annual
-revaluation coefficient is not applied.
+investment expenses (art. 65). Disposals totalling at most 60,000 DH in 2007
+and 140,000 DH for disposals from 17 May 2012 are exempt (art. 63-II-A); the
+2012 annual period resolves 60,000 DH at 1 January 2012 and a `2012-05-17`
+parameter key carries the new threshold. A main residence held for at least
+eight years is exempt in 2007–2022, five years from 2023 (art. 63-II-B). The
+rate is 20 % (art. 73-II-F-6°) from 2007. The annual revaluation coefficient is
+not applied.
 
 Foreign income other than capital is included in the global base at gross
-(art. 25). Foreign capital income and profits are taxed at 15 % and 20 %
-(art. 73-II-C-2° and F-5°) and are not added to the base.
+(art. 25) from 2008; before 2008 it raises. Foreign capital income and profits
+are taxed from 2008 (30 % and 20 % in 2008–2010, 15 % and 20 % from 2011) under
+art. 73-II-C-2°, F-5° and G-6° and are not added to the base.
 
 ## Individual taxation
 
@@ -253,7 +262,7 @@ a **sum of individual liabilities**, not a joint barème. It is informational an
 matches what the household owes in total, but it cannot be used to derive a
 marginal rate for the household.
 
-## Before 2026
+## Historical depth (2007–2025)
 
 Historical depth is tracked in #256; current-law salary and withholding gaps in #257.
 
@@ -267,22 +276,46 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
   the whole forfait to 25 %; and a flat 45 % capped at 35 000 DH from 2027.
   The family deduction is 180 DH in 2007–2008, 360 DH from 2009 to 2024, 500 DH
   in 2025, 600 DH in 2026 and 700 DH from 2027. IR before 2007 is not modelled.
-- Rental, capital and foreign-income rules are encoded **from 2026 only**
-  (pension taxation runs from 2007, including the 2025 50 % IR reduction on
-  base schemes).
-  A simulation before 2026 that supplies rental, capital or foreign income
-  **raises an error** instead of applying a 2026 rate to an earlier year.
-  Annual reconciliation of salary withholdings applies from 2007; the
-  non-liberatory rental withholding enters it from 2026.
+- Non-salary rules are dated in the parameter tree from the first visually
+  verified finance law, and a simulation before the category's start year
+  raises instead of applying a later rate:
+  - **Rental:** 40 % abatement (`revenu_foncier_net`) from 2007 (LF n° 43-06).
+    The 10 %/15 % withholding and the 40,000 DH dispensation apply from 2025
+    (LF n° 60-24), as does the 20 % liberatory option (`option_foncier_liberatoire`,
+    art. 64-IV).
+  - **Capital income:** dividends 10 % in 2007–2012 (LF n° 43-06), 15 % from
+    2013 (LF n° 115-12), 12.5 % in 2025, 11.25 % in 2026 and 10 % from 2027
+    (LF n° 60-24 / LF n° 60-26); fixed-income interest 30 % from 2007; listed
+    share gains 10 % in 2007 and 15 % from 2008 (LF n° 38-07 / LF n° 48-09);
+    unlisted securities gains 20 % from 2010 (earlier rates not verified).
+  - **Property gains:** 20 % rate and 15 % acquisition-cost forfait from 2007;
+    annual exemption threshold 60,000 DH in 2007, raised to 140,000 DH for
+    disposals from 17 May 2012 (LF n° 22-12); main-residence period 8 years in
+    2007–2022 and 5 years from 2023 (LF n° 50-22). The 2012 annual period
+    resolves the threshold at 1 January 2012 and therefore keeps 60,000 DH;
+    an explicit `2012-05-17` parameter key carries the new value.
+  - **Article 28 deductions:** housing-loan interest capped at 10 % from 2007;
+    retirement premiums capped at 6 % of global income in 2007–2014 and 10 %
+    from 2015; for salary-only taxpayers the cap is the full net salary in
+    2007–2014 (LF n° 43-06) and 50 % of net salary from 2015 (LF n° 100-14).
+  - **Foreign income:** included in the global base at gross from 2008, when
+    LF n° 38-07 removed foreign movable capital income from the global base
+    and introduced the specific rates; foreign capital income and profits are
+    taxed at 30 % and 20 % in 2008–2010 and 15 % and 20 % from 2011 (LF
+    n° 43-10), with the 2008-01-01 date a documented modelling choice because
+    the 2008 finance law's entry-into-force wording was not inspected.
+- Annual reconciliation of salary withholdings applies from 2007; the
+  non-liberatory rental withholding enters it from 2025.
 - Professional net income under the *résultat net réel* regime is accepted
   from 2007, whenever the barème exists; the simplified, CPU and
   auto-entrepreneur regimes are modelled from **2022** (LF 76-21 CPU
-  coefficients table; earlier net simplifié 2007, auto-entrepreneur 2014/2019,
-  and CPU 2021 rates are dated in the parameter tree). Before 2022, the
-  simplified, CPU and auto-entrepreneur regimes raise. The LF 50-22 (2023)
-  single-client service withholding is modelled separately from 2023
-  (80,000 DH per client, 30 %; 100,000 DH and 20 % from 2027), with separate
-  liberatory outputs outside `impot_regimes_professionnels`.
+  coefficients table). Earlier parameter dates (net simplifié 2007,
+  auto-entrepreneur 2014 and 2019, CPU 2021) are documentary only; the
+  2014/2019 auto-entrepreneur effective dates and the 2021 CPU coefficient
+  table are marked `point à vérifier`, so those regimes raise before 2022. The
+  LF 50-22 (2023) single-client service withholding is modelled separately
+  from 2023 (80,000 DH per client, 30 %; 100,000 DH and 20 % from 2027), with
+  separate liberatory outputs outside `impot_regimes_professionnels`.
 - The AMO and pension contributions on forfait income are modelled from 2019
   (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
   follow the 2026 regimes.
@@ -293,23 +326,27 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
   From 2007 the annual contribution deduction computes from monthly
   `salaire_brut` without an explicit override; before 2006-01 the AMO
   parameters are absent.
-- From 2026, foreign income is taken at its gross positive amount: a negative
-  `revenus_etrangers_bruts` is clamped to zero; before 2026 a nonzero negative
+- Foreign income is taken at its gross positive amount from 2008: a negative
+  `revenus_etrangers_bruts` is clamped to zero; before 2008 a nonzero negative
   input raises. Foreign capital income must use
   `revenus_capitaux_etrangers_bruts`, not `revenus_etrangers_bruts`.
-- The pre-2026 gates are simulation-wide: a calculation that reads a gated
-  variable raises when any person in the simulation has a nonzero foreign,
-  rental or capital input, even if another household is the one being
-  inspected.
-- The family deduction is 180 DH per dependent in 2007–2008, 360 DH from 2009
-  to 2024, 500 DH in 2025, 600 DH in 2026 and 700 DH from 2027.
+- The start guards are simulation-wide: a calculation that reads a gated
+  variable raises when any person in the simulation has a nonzero input before
+  the category's start year, even if another household is the one being
+  inspected. Because `impot_sur_le_revenu` reads `retenue_fonciere` whenever
+  `option_foncier_liberatoire` is false, a nonzero rental input in 2007–2024
+  raises at the 2025 withholding guard even though `revenu_foncier_net`
+  itself computes. A nonzero unlisted-securities-gains input before 2010
+  raises, and foreign income or foreign capital income raises before 2008.
 
 ## Rental withholding
 
-The withholding is a prepayment, not a final tax: rental income stays in the
-global base and the withholding is imputed against the IR due. The historical
-`impot_sur_le_revenu` formula still caps its credit at the tax otherwise due;
-the separate reconciliation outputs (`total_retenues_ir_imputables`,
+Rental withholding is modelled from 2025 only (LF n° 60-24); the pre-2019
+rates and the 30,000 DH exemption are not encoded, and the withholding raises
+before 2025. The withholding is a prepayment, not a final tax: rental income
+stays in the global base and the withholding is imputed against the IR due. The
+historical `impot_sur_le_revenu` formula still caps its credit at the tax
+otherwise due; the separate reconciliation outputs (`total_retenues_ir_imputables`,
 `credit_retenues_ir`, `remboursement_retenues_ir`) include the non-liberatory
 rental withholding and refund the excess under CGI art. 241 bis-I (BO page
 *point à vérifier*). Under `option_foncier_liberatoire` the withholding is
@@ -367,8 +404,12 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
   acquisition costs above the 15 % forfait, and the revaluation coefficient;
 - treaty relief, the credit mechanism of arts. 77 and 173/174, and exchange
   rates for foreign income;
-- agricultural rents (art. 64-III), OPCI/OPCC/plan d'épargne specifics, and the
-  2025 rates for the capital categories;
+- agricultural rents (art. 64-III), OPCI/OPCC/plan d'épargne specifics, the
+  pre-2019 rental withholding rates and the 30,000 DH gross-rent exemption
+  (art. 63-I), the pre-2010 unlisted-securities-gains rate, the 2023–2024
+  dividend transitional schedule, the 2014/2019 auto-entrepreneur effective
+  dates and the 2021 CPU coefficient table (*points à vérifier*), and the 2024
+  one-off regularisation;
 - art. 74-II: the 27-year age limit / no-studies rule of the 2026 finding aid
   (official amending BO page not transcribed, `point à vérifier`), the
   woman-taxpayer clause, mid-year eligibility changes taking effect on the
@@ -390,12 +431,15 @@ Historical depth is tracked in #256; current-law salary and withholding gaps in 
   58), and the other IR article amendments (art. 57-16°, 63-II-A, 82, 82 bis,
   82 quater, 173-IV and the remaining paragraphs of art. 241 bis).
 
-The rates encoded are those of the CGI 2026 consolidated edition and, for the
-2027–2031 salary schedules, professional expenses and family deduction, of
-Loi de finances n° 60-26 (BO n° 7568 bis, Arabic edition). The reviewed CGI text is the 2026 consolidated edition in the project corpus
-(consolidated `CGI-2026-FR`),
-which reproduces the *Bulletin Officiel* and states that the Arabic edition
-controls in case of divergence.
+The rules encoded are those of the CGI 2026 consolidated edition, completed by
+the dated historical rules of the finance laws cited in the parameter
+references (Lois de finances n° 43-06, 38-07, 48-09, 43-10, 22-12, 115-12,
+100-14, 80-18, 50-22 and 60-24) and, for the 2027–2031 salary schedules,
+professional expenses and family deduction, of Loi de finances n° 60-26
+(BO n° 7568 bis, Arabic edition). The reviewed CGI text is the 2026
+consolidated edition in the project corpus (consolidated `CGI-2026-FR`), which
+reproduces the *Bulletin Officiel* and states that the Arabic edition controls
+in case of divergence.
 
 ## Sources
 
@@ -411,7 +455,17 @@ controls in case of divergence.
   - Article 160 bis (rental withholding)
   - Article 241 bis-I (annual reconciliation and automatic refund; BO page *point à vérifier*)
   - Article 247-XXXXVII (2027–2030 transitional schedules, Loi de finances n° 60-26)
-- [Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis du 23 décembre 2022 (texte français)](https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf)
+- Historical finance laws (visual *Bulletin officiel* reading):
+  - [Loi de finances n° 43-06 pour 2007, BO n° 5487 bis](https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=33) (arts. 28, 63–65, 73 and 160 bis, PDF pages 22 and 33–36)
+  - [Loi de finances n° 38-07 pour 2008, BO n° 5591 bis](https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10) (arts. 25 and 73, PDF pages 8–10)
+  - [Loi de finances n° 48-09 pour 2010, BO n° 5800 bis](https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10) (arts. 63-II, 64-II, 73-II and 247-II, PDF pages 9–10 and 19–20)
+  - [Loi de finances n° 43-10 pour 2011, BO n° 5904 bis](https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=15) (art. 73-II-C, PDF pages 15 and 21)
+  - [Loi de finances n° 22-12 pour 2012, BO n° 6048](https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=8) (arts. 63-II and 65, PDF pages 8 and 13)
+  - [Loi de finances n° 115-12 pour 2013, BO n° 6113 bis](https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6113-bis_fr.pdf#page=63) (art. 73-II-C-3°, PDF pages 63 and 73)
+  - [Loi de finances n° 100-14 pour 2015, BO n° 6320 bis](https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6320-bis_Fr.pdf#page=7) (art. 6-I, PDF page 7)
+  - [Loi de finances n° 80-18 pour 2019, BO n° 6736 bis](https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13) (arts. 63-I and 64-III, PDF pages 13–14 and 28–29)
+  - [Loi de finances n° 50-22 pour 2023, BO n° 7154 bis](https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=30) (arts. 63-II-B and 73-II, PDF pages 24, 30–31 and 39–40)
+  - [Loi de finances n° 60-24 pour 2025, BO n° 7362](https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=31) (arts. 64-IV, 73-II-F-12° and 160 bis, PDF pages 31, 36, 39 and 43)
 - [Loi de finances n° 60-26 pour l'année budgétaire 2027, BO n° 7568 bis du 11 décembre 2026 (texte arabe)](https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf)
 
 ## Tests
@@ -422,12 +476,14 @@ base, the two rental withholding rates with the 120,000 DH boundary, the
 the 60,001 DH and 120,000 DH reconciliation cases, the 20 % liberatory rental
 option, a professional deficit that cannot offset rental income, a credit that
 binds, the 2026 family deduction and its six-person cap, the four liberatory
-capital taxes (including the 2027 dividend rate), and a two-person household
-with mixed professional, rental and dividend income.
+capital taxes (including the 2007/2013/2025 historical dividend rates and the
+2027 rate), and a two-person household with mixed professional, rental and
+dividend income, together with dated historical boundary cases.
 
 `test_ir_regularisation.py` and `test_ir_mensuel.py` cover the annual
 reconciliation outputs, refunds, the cotisation minimale complement, zero and
-pre-2007 guards, multi-person and 500-person vectorisation; `test_ir_charges_famille.py` covers the art. 74-II dependent eligibility and
+pre-2007 guards, multi-person and 500-person vectorisation;
+`test_ir_charges_famille.py` covers the art. 74-II dependent eligibility and
 age/income/study/disability boundaries; `test_ir_services_client_unique.py`
 covers the single-client service withholding thresholds, rates, eligibility,
 liberatory exclusion and 500-person vectorisation.
@@ -435,13 +491,17 @@ liberatory exclusion and 500-person vectorisation.
 `ir_regimes_professionnels.yaml` covers both CPU coefficient bands, the
 complementary duty, both auto-entrepreneur ceilings, the simplified abatement,
 the loss carry-forward and the 2023 and 2026–2027 single-client service
-withholding cases. `ir_deductions_globales.yaml` covers each art. 28
-ceiling and the 20 % rental option. `ir_patrimoine.yaml` covers the property
-profit computation, both exemptions, the foreign-income base and the two foreign
-capital rates.
+withholding cases. `ir_deductions_globales.yaml` covers each art. 28 ceiling,
+the pre-2015 retirement rules and the 20 % rental option. `ir_patrimoine.yaml`
+covers the property profit computation, the historical exemptions and
+thresholds, the foreign-income base and the foreign capital rates.
 
 `openfisca_morocco/tests/test_ir_historical.py` checks the 2027–2031 annual and
-monthly schedules, the 45 % professional-expense forfait and the 700 DH family
-deduction; `openfisca_morocco/tests/test_ir_categories_gating.py` checks that the
-2026-only rules and the rental withholding reconciliation raise before 2026 and
-that professional net income applies in 2025.
+monthly schedules, the 2007–2025 non-salary parameter anchors and transitions,
+2007 property and deduction simulations, the 2012/2013/2023 property threshold
+and residence changes, the 2008–2011 foreign income and capital rules and the
+2025 rental option. `openfisca_morocco/tests/test_ir_categories_gating.py`
+checks the start-year guards and dated category transitions, including the
+2007/2014/2022/2026 regression years; `test_ir_deductions_election.py` checks
+the salary-only and mixed-income article 28 elections before and after 2015;
+`test_debuts_modelisation.py` checks the `debuts_modelisation` constants.

@@ -2,20 +2,22 @@
 #
 # Sources : Code Général des Impôts (articles 25 à 41, 61 à 64, 66 à 69, 73-II,
 # 160 bis et 247-XXXVII-C), tels qu'institués ou modifiés par les lois de
-# finances n° 43-06 pour 2007 (BO n° 5487 bis), n° 48-09 pour 2010
-# (BO n° 5800 bis), n° 80-18 pour 2019 (BO n° 6736 bis) et n° 60-24 pour 2025
-# (BO n° 7362). Les règles foncières et de capitaux mobiliers sont encodées à
-# partir de 2026 ; le revenu professionnel net est accepté dès 2025, comme le
-# barème. Une simulation antérieure à 2026 qui fournit un revenu foncier ou du
-# capital lève une erreur.
+# finances n° 43-06 pour 2007 (BO n° 5487 bis), n° 38-07 pour 2008
+# (BO n° 5591 bis), n° 48-09 pour 2010 (BO n° 5800 bis), n° 115-12 pour 2013
+# (BO n° 6113 bis), n° 80-18 pour 2019 (BO n° 6736 bis) et n° 60-24 pour 2025
+# (BO n° 7362).
 #
 # Les revenus du capital modélisés sont ceux soumis à un taux libératoire
 # (article 73-II-B-7°, G-3°, C-1° et F-2°) : ils ne s'ajoutent pas au barème.
 #
-# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
-# modélisation correspondant à l'instantané 2026 du modèle pour les règles
-# foncières et de capitaux mobiliers ; les dates d'effet législatives sont
-# précisées dans chaque référence BO.
+# Limites documentées : les taux et seuils des revenus fonciers antérieurs au
+# 1er janvier 2019 ne sont pas vérifiés et ne sont donc pas encodés ;
+# l'exonération annuelle de 30 000 DH de loyers bruts de l'article 63-I
+# (LF 80-18, p. 1971) et le barème transitoire des dividendes 2023-2024 par
+# exercice d'origine des bénéfices ne sont pas modélisés. Le taux des profits
+# de cession de titres non cotés avant 2010 n'est pas vérifié (point à
+# vérifier). Les dates d'ancrage 2008-01-01 et 2010-01-01 dont l'article
+# d'entrée en vigueur n'a pas été relu sont des choix de modélisation.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
 documentation: |-
@@ -34,15 +36,14 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2007-01-01:
           - title: >-
-              Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 64-II,
-              abattement de 40 % à compter du 1er janvier 2007), BO n° 5487 bis
-              du 1er janvier 2007, p. 33 (ancrage 2026-01-01 : choix de
-              modélisation)
+              Loi de finances n° 43-06 pour 2007 (CGI art. 64-II, abattement
+              forfaitaire de 40 % sur le revenu foncier brut), BO n° 5487 bis
+              du 1er janvier 2007, p. 33
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=33
     values:
-      2026-01-01:
+      2007-01-01:
         value: 0.40
 
   seuil_taux_reduit:
@@ -53,14 +54,20 @@ revenus_fonciers:
     unit: currency-MAD
     metadata:
       reference:
-        2026-01-01:
+        2019-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
-              73-II-B-5° et C-4°), BO n° 6736 bis du 21 décembre 2018, p. 1971
-              (ancrage 2026-01-01 : choix de modélisation)
+              Loi de finances n° 80-18 pour 2019 (CGI art. 73-II-B-5°, taux de
+              10 % sur les loyers bruts inférieurs à 120 000 DH et art.
+              73-II-C-4°, taux de 15 % à partir de 120 000 DH), BO n° 6736 bis
+              du 21 décembre 2018, p. 1971
             href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, article V (entrée en vigueur
+              au 1er janvier 2019 des règles des revenus fonciers), BO n° 6736
+              bis du 21 décembre 2018, pp. 1986-1987
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=28
     values:
-      2026-01-01:
+      2019-01-01:
         value: 120000.0
 
   taux_reduit:
@@ -68,14 +75,19 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2019-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
-              73-II-B-5°), BO n° 6736 bis du 21 décembre 2018, p. 1971
-              (ancrage 2026-01-01 : choix de modélisation)
+              Loi de finances n° 80-18 pour 2019 (CGI art. 73-II-B-5°, taux de
+              10 % sur les loyers bruts inférieurs à 120 000 DH), BO n° 6736
+              bis du 21 décembre 2018, p. 1971
             href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, article V (entrée en vigueur
+              au 1er janvier 2019 des règles des revenus fonciers), BO n° 6736
+              bis du 21 décembre 2018, pp. 1986-1987
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=28
     values:
-      2026-01-01:
+      2019-01-01:
         value: 0.10
 
   taux_normal:
@@ -83,14 +95,19 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2019-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
-              73-II-C-4°), BO n° 6736 bis du 21 décembre 2018, p. 1971
-              (ancrage 2026-01-01 : choix de modélisation)
+              Loi de finances n° 80-18 pour 2019 (CGI art. 73-II-C-4°, taux de
+              15 % sur les loyers bruts égaux ou supérieurs à 120 000 DH),
+              BO n° 6736 bis du 21 décembre 2018, p. 1971
             href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, article V (entrée en vigueur
+              au 1er janvier 2019 des règles des revenus fonciers), BO n° 6736
+              bis du 21 décembre 2018, pp. 1986-1987
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=28
     values:
-      2026-01-01:
+      2019-01-01:
         value: 0.15
 
   seuil_exoneration_retenue:
@@ -130,9 +147,10 @@ capitaux_mobiliers:
   taux_dividendes:
     description: >-
       Taux libératoire des produits d'actions et parts sociales (10 % de 2007
-      à 2012, article 73-II-B-2° ; 15 % de 2013 à 2022 ; barème transitoire par exercice d'origine des bénéfices en
-      2023-2024 ; barème dégressif par date de distribution depuis 2025,
-      articles 73-II-B-7° et 247-XXXVII-C)
+      à 2012, article 73-II-B-2° ; 15 % de 2013 à 2024, article 73-II-C-3°,
+      le barème transitoire 2023-2024 par exercice d'origine des bénéfices
+      n'étant pas modélisé ; barème dégressif par date de distribution depuis
+      2025, articles 73-II-B-7° et 247-XXXVII-C)
     unit: /1
     metadata:
       reference:
@@ -145,17 +163,12 @@ capitaux_mobiliers:
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
         2013-01-01:
           - title: >-
-              Loi de finances n° 115-12 pour 2013, article 7-I (abrogation de
-              l'article 73-II-B-2° et inscription des produits de l'article
-              66-I-A au taux de 15 % de l'article 73-II-C-3°) et article 7-II-10
-              (applicable aux produits versés, mis à la disposition ou inscrits
-              en compte des personnes physiques à compter du 1er janvier 2013),
-              BO n° 6113 bis du 31 décembre 2012, pp. 3025 et 3035 ; taux
-              maintenu jusqu'au 31 décembre 2022 (LF n° 50-22, article
-              247-XXXVII-C ; en 2023-2024 le taux dépendait de l'exercice
-              d'origine des bénéfices : 15 % pour les bénéfices antérieurs à
-              2023 ou 13,75 % / 12,50 %), BO n° 7154 bis du 23 décembre 2022,
-              pp. 2165-2166
+              Loi de finances n° 115-12 pour 2013, article 7 (CGI art.
+              73-II-C-3°, taux de 15 % pour les produits de l'article 66-I-A,
+              applicable aux produits versés, mis à la disposition ou inscrits
+              en compte des personnes physiques à compter du 1er janvier 2013,
+              art. 7-II-10), BO n° 6113 bis du 31 décembre 2012, pp. 3025 et
+              3035
             href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6113-bis_fr.pdf#page=63
         2025-01-01:
           - title: >-
@@ -194,49 +207,70 @@ capitaux_mobiliers:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2007-01-01:
           - title: >-
-              Loi de finances n° 43-06 pour 2007, article 5 (CGI art.
-              73-II-G-3° — 30 % à compter du 1er janvier 2007), BO n° 5487 bis
-              du 1er janvier 2007, p. 36 (ancrage 2026-01-01 : choix de
-              modélisation)
+              Loi de finances n° 43-06 pour 2007 (CGI art. 73-II-G-3°, taux
+              libératoire de 30 % sur les produits de placements à revenu
+              fixe), BO n° 5487 bis du 1er janvier 2007, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
     values:
-      2026-01-01:
+      2007-01-01:
         value: 0.30
 
   taux_plus_values_cotees:
     description: >-
-      Taux des profits nets de cession d'actions cotées en bourse
-      (article 73-II-C-1°)
+      Taux des profits nets de cession d'actions et de parts d'OPCVM
+      (article 73-II-B-3° en 2007, 73-II-C en 2008, 73-II-C-1° à compter de
+      2010)
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2007-01-01:
           - title: >-
-              Loi de finances n° 48-09 pour 2010, article 7 (CGI art. 73-II-C —
-              15 % à compter du 1er janvier 2010), BO n° 5800 bis du
-              31 décembre 2009, p. 1742 (ancrage 2026-01-01 : choix de
-              modélisation)
+              Loi de finances n° 43-06 pour 2007 (CGI art. 73-II-B-3°, taux de
+              10 % sur les profits nets de cession d'actions et de parts
+              d'OPCVM détenant au moins 60 % d'actions), BO n° 5487 bis du
+              1er janvier 2007, p. 36
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
+        2008-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008 (CGI art. 73-II-C, taux de
+              15 % sur les profits nets de cession de valeurs mobilières ; date
+              d'effet 2008-01-01 retenue comme choix de modélisation, article
+              d'entrée en vigueur non relu), BO n° 5591 bis du 31 décembre
+              2007, p. 1754
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
+        2010-01-01:
+          - title: >-
+              Loi de finances n° 48-09 pour 2010 (CGI art. 73-II-C-1°, taux de
+              15 % sur les profits nets de cession d'actions cotées et de parts
+              d'OPCVM détenant au moins 60 % d'actions cotées), BO n° 5800 bis
+              du 31 décembre 2009, p. 1742
             href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10
     values:
-      2026-01-01:
+      2007-01-01:
+        value: 0.10
+      2008-01-01:
+        value: 0.15
+      2010-01-01:
         value: 0.15
 
   taux_plus_values_non_cotees:
     description: >-
       Taux des profits nets de cession d'actions non cotées, d'obligations et
-      d'autres titres (article 73-II-F-2°)
+      d'autres titres (article 73-II-F-2° à compter de 2010 ; régime antérieur
+      non vérifié)
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2010-01-01:
           - title: >-
-              Loi de finances n° 48-09 pour 2010, article 7 (CGI art.
-              73-II-F-2° — 20 % à compter du 1er janvier 2010), BO n° 5800 bis
-              du 31 décembre 2009, p. 1742 (ancrage 2026-01-01 : choix de
-              modélisation)
+              Loi de finances n° 48-09 pour 2010 (CGI art. 73-II-F-2°, taux de
+              20 % sur les profits nets de cession d'actions non cotées,
+              d'obligations et d'autres titres ; entrée en vigueur au 1er
+              janvier 2010, art. 247-II pp. 1751-1752), BO n° 5800 bis du
+              31 décembre 2009, p. 1742
             href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10
     values:
-      2026-01-01:
+      2010-01-01:
         value: 0.20

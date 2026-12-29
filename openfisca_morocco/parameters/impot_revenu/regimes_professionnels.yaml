@@ -19,16 +19,23 @@
 # 73-II-F-17° à compter de 2027) est un prélèvement libératoire distinct des
 # droits CPU et auto-entrepreneur : elle n'entre ni dans le revenu global
 # imposable, ni dans le crédit d'impôt annuel de l'article 241 bis-I.
+# Points à vérifier : la date d'effet des taux auto-entrepreneur 2014/2019 et
+# le tableau des coefficients CPU 2021 n'ont pas été confirmés dans une page
+# d'entrée en vigueur ; le modèle conserve donc DEBUT_REGIMES_PROFESSIONNELS
+# = 2022.
 
 description: Régimes de détermination du revenu professionnel
 documentation: |-
   Régimes professionnels de l'IR (articles 40-I, 41-II, 73-II-B-6° et 73-III) :
   net simplifié, contribution professionnelle unique (coefficients par catégorie
   et droits complémentaires) et auto-entrepreneur (0,5 % commercial, 1 %
-  services, seuils). Les régimes simplifié, CPU et auto-entrepreneur sont modélisés à
-  partir de 2022 (tableau des coefficients CPU LF 2022) ; les taux antérieurs
-  (net simplifié 2007, auto-entrepreneur 2014/2019, CPU 2021) sont également
-  datés dans l'arbre de paramètres ; les cotisations sociales des indépendants ne sont pas incluses
+  services, seuils). L'exploitation des régimes simplifié, CPU et
+  auto-entrepreneur est autorisée à partir de 2022 (tableau des coefficients CPU
+  LF 2022) ; les valeurs antérieures (net simplifié 2007, auto-entrepreneur
+  2014/2019, CPU 2021) sont datées dans l'arbre de paramètres à titre
+  documentaire, mais leur date d'effet ou le tableau des coefficients CPU 2021
+  n'ont pas encore été vérifiés au BO et une simulation antérieure à 2022 lève
+  une erreur. Les cotisations sociales des indépendants ne sont pas incluses
   (issue #91).
 
   La retenue libératoire sur le surplus annuel de prestations de services
@@ -52,7 +59,7 @@ net_simplifie:
     metadata:
       reference:
         2007-01-01:
-          - title: Code Général des Impôts, article 38-III — abattement de 15 %, p. 25
+          - title: Loi de finances n° 43-06 pour 2007, Code Général des Impôts, article 38-III — abattement de 15 %, BO n° 5487 bis du 1er janvier 2007, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=25
     values:
       2007-01-01:
@@ -524,15 +531,17 @@ auto_entrepreneur:
         2014-01-01:
           - title: >-
               Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
-              73-III), BO n° 6217 bis du 31 décembre 2013, p. 2910 (taux initial
-              de 1 % pour les activités commerciales, industrielles et
-              artisanales à compter du 1er janvier 2014)
+              73-III, taux initial de 1 % pour les activités commerciales,
+              industrielles et artisanales ; date d'effet au 1er janvier 2014
+              non vérifiée dans le BO — point à vérifier), BO n° 6217 bis du
+              31 décembre 2013, p. 2910
             href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
         2019-01-01:
           - title: >-
               Loi de finances n° 80-18 pour 2019, taux de 0,5 % de
-              l'auto-entrepreneur (article 73-III), BO n° 6736 bis du
-              21 décembre 2018, p. 1972
+              l'auto-entrepreneur (article 73-III ; date d'effet au 1er janvier
+              2019 non vérifiée dans le BO — point à vérifier), BO n° 6736 bis
+              du 21 décembre 2018, p. 1972
             href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=14
     values:
       2014-01-01:
@@ -548,15 +557,16 @@ auto_entrepreneur:
         2014-01-01:
           - title: >-
               Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
-              73-III), BO n° 6217 bis du 31 décembre 2013, p. 2910 (taux initial
-              de 2 % pour les prestations de services à compter du 1er janvier
-              2014)
+              73-III, taux initial de 2 % pour les prestations de services ;
+              date d'effet au 1er janvier 2014 non vérifiée dans le BO — point
+              à vérifier), BO n° 6217 bis du 31 décembre 2013, p. 2910
             href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
         2019-01-01:
           - title: >-
               Loi de finances n° 80-18 pour 2019, taux de 1 % de
-              l'auto-entrepreneur (article 73-III), BO n° 6736 bis du
-              21 décembre 2018, p. 1972
+              l'auto-entrepreneur (article 73-III ; date d'effet au 1er janvier
+              2019 non vérifiée dans le BO — point à vérifier), BO n° 6736 bis
+              du 21 décembre 2018, p. 1972
             href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=14
     values:
       2014-01-01:
@@ -572,9 +582,10 @@ auto_entrepreneur:
         2014-01-01:
           - title: >-
               Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
-              42 bis), BO n° 6217 bis du 31 décembre 2013, p. 2910 (seuil de
-              500 000 DH, maintenu par la LF n° 80-18 pour 2019, BO n° 6736 bis
-              p. 1972)
+              42 bis, seuil de 500 000 DH, maintenu par la LF n° 80-18 pour
+              2019, BO n° 6736 bis p. 1972 ; date d'effet au 1er janvier 2014
+              non vérifiée dans le BO — point à vérifier), BO n° 6217 bis du
+              31 décembre 2013, p. 2910
             href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
     values:
       2014-01-01:
@@ -588,9 +599,10 @@ auto_entrepreneur:
         2014-01-01:
           - title: >-
               Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
-              42 bis), BO n° 6217 bis du 31 décembre 2013, p. 2910 (seuil de
-              200 000 DH, maintenu par la LF n° 80-18 pour 2019, BO n° 6736 bis
-              p. 1972)
+              42 bis, seuil de 200 000 DH, maintenu par la LF n° 80-18 pour
+              2019, BO n° 6736 bis p. 1972 ; date d'effet au 1er janvier 2014
+              non vérifiée dans le BO — point à vérifier), BO n° 6217 bis du
+              31 décembre 2013, p. 2910
             href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
     values:
       2014-01-01:

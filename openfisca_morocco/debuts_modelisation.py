@@ -35,31 +35,60 @@ The monthly barème is the annual article 73-I scale divided by twelve
 2007–2008, 2009, 2010–2024, 2025–2026, 2027–2030 transitional and 2031
 target scales."""
 
-DEBUT_REVENUS_FONCIERS = 2026
-"""First year of the rental income rules
-(``impot_revenu.revenus_categories.revenus_fonciers.abattement``).
-``seuil_exoneration_retenue`` and
-``impot_revenu.deductions_globales.taux_foncier_liberatoire`` carry 2025
-values, but the 2025 rules are not encoded."""
+DEBUT_REVENUS_FONCIERS = 2007
+"""First year of the net rental income abatement
+(``impot_revenu.revenus_categories.revenus_fonciers.abattement``). The 2019
+rates and the 2025 withholding/option parameters are later leaves of the same
+node."""
 
-DEBUT_CAPITAUX_MOBILIERS = 2026
-"""First year of the capital income rules, gated together
+DEBUT_RETENUE_FONCIERE = 2025
+"""First year of the article 160 bis withholding threshold
+(``impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue``).
+No pre-2025 threshold is encoded, so a pre-2025 rental input raises when the
+withholding itself is requested."""
+
+DEBUT_OPTION_FONCIER_LIBERATOIRE = 2025
+"""First year of the optional 20 % rental tax
+(``impot_revenu.deductions_globales.taux_foncier_liberatoire``)."""
+
+DEBUT_CAPITAUX_MOBILIERS = 2007
+"""First year of the capital income rules
 (``impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets``).
-``taux_dividendes`` carries a 2025 value, but the 2025 rules are not
-encoded."""
+Dividends, interest and listed-securities gains start in 2007; the non-listed
+securities rate starts in 2010
+(``DEBUT_PLUS_VALUES_NON_COTEES``)."""
 
-DEBUT_REVENUS_ETRANGERS = 2026
+DEBUT_PLUS_VALUES_NON_COTEES = 2010
+"""First year of the non-listed securities gains rate
+(``impot_revenu.revenus_categories.capitaux_mobiliers.taux_plus_values_non_cotees``);
+the pre-2010 rate is unverified and not encoded."""
+
+DEBUT_PROFITS_CAPITAUX_ETRANGERS = 2008
+"""First year of the foreign capital profits rate
+(``impot_revenu.patrimoine.taux_profits_capitaux_etrangers``). The
+2008-01-01 date is a modelling choice because the entry-into-force article of
+LF 38-07 was not re-read."""
+
+DEBUT_REVENUS_CAPITAUX_ETRANGERS = 2008
+"""First year of the foreign capital income rate
+(``impot_revenu.patrimoine.taux_revenus_capitaux_etrangers``): 30 % under
+LF 38-07 art. 73-II-G-6° (the 2008-01-01 date is a modelling choice because
+the entry-into-force article was not re-read), 15 % from 1 January 2011
+under LF 43-10 art. 7."""
+
+DEBUT_REVENUS_ETRANGERS = 2008
 """First year of foreign income in the global income. No parameter carries
-this start: the variable only clamps its input, and the 2026 CGI edition is
-the first encoded."""
+this start: the variable only clamps its input, and 1 January 2008 is a
+modelling choice because the 2007 foreign-income schedule was not verified."""
 
-DEBUT_DEDUCTIONS_GLOBALES = 2026
+DEBUT_DEDUCTIONS_GLOBALES = 2007
 """First year of the article 28 deductions
 (``impot_revenu.deductions_globales.taux_plafond_logement``)."""
 
-DEBUT_PATRIMOINE = 2026
-"""First year of the property gains and foreign capital income rules
-(``impot_revenu.patrimoine``)."""
+DEBUT_PATRIMOINE = 2007
+"""First year of the property gains rules and the foreign capital income node
+(``impot_revenu.patrimoine``). Foreign capital income and profits start in
+2008 (later leaves of the node)."""
 
 DEBUT_IMPOSITION_PENSIONS = 2007
 """First year of pension taxation (``impot_revenu.pensions``): art. 60-I
@@ -133,10 +162,13 @@ threshold crossing caused by art. 9-I-C-1° non-current disposal gains
 # --- Régimes professionnels et indépendants ---------------------------------
 
 DEBUT_REGIMES_PROFESSIONNELS = 2022
-"""First year of the unified simplified, CPU and auto-entrepreneur regimes
-(``impot_revenu.regimes_professionnels.cpu.coefficients``, LF 76-21 pour 2022).
-Net simplifié (2007), auto-entrepreneur (2014/2019) and CPU rates/thresholds
-(2021) carry earlier BO dates in the parameter tree."""
+"""First year of the encoded unified simplified, CPU and auto-entrepreneur
+formulas (``impot_revenu.regimes_professionnels.cpu.coefficients``, LF 76-21
+pour 2022). Net simplifié (2007), auto-entrepreneur rates/thresholds
+(2014/2019) and CPU rates/thresholds (2021) carry earlier BO dates in the
+parameter tree, but the 2014 and 2019 auto-entrepreneur effective dates and
+the 2021 CPU coefficient table remain ``point à vérifier``; those earlier
+values are documentary only."""
 
 DEBUT_SERVICES_CLIENT_UNIQUE = 2023
 """First year of the liberatory withholding on annual service turnover above
@@ -154,12 +186,41 @@ DEBUT_RETRAITE_DROITS_INDEPENDANTS = 2022
 
 # --- Enregistrement et transmissions ----------------------------------------
 
-DEBUT_ENREGISTREMENT = 2021
+DEBUT_ENREGISTREMENT = 2007
 """First year of the registration duties pipeline
-(``enregistrement.droits.enregistrement.constitution_societe``, LF 65-20 pour
-2021). Earlier acquisition rates (2008/2012/2017) and conservation fees (2016)
-carry their BO dates in the parameter tree; the art. 133-III 2 % non-traceable
-surcharge starts on 1 July 2026."""
+(``enregistrement.droits.enregistrement.constitution_societe``), with the
+BO-verified rate history: CGI 2007 (BO n° 5487 bis), LF n° 38-07 for 2008
+(BO n° 5591 bis), LF n° 22-12 for 2012 (BO n° 6048), LF n° 115-12 for 2013
+(BO n° 6113 bis; entry into force not confirmed, point à vérifier), LF n° 73-16
+for 2017 (BO n° 6577 bis), LF n° 68-17 for 2018 (BO n° 6633 bis) and LF n° 65-20
+for 2021 (BO n° 6944 bis). The art. 133-III 2 % non-traceable surcharge starts
+on 1 July 2026 (LF n° 50-25, BO n° 7465 bis)."""
+
+DEBUT_CONSERVATION_FONCIERE = 2016
+"""First year of the land-conservation tariff
+(``enregistrement.droits.conservation_fonciere.taux``, Décret n° 2-16-375,
+BO n° 6484, published on 21 July 2016; entry-into-force date and printed folio
+remain a point à vérifier). The annual model anchors the first year to 2016 and
+reads the tariff at its 21 July 2016 publication date."""
+
+DEBUT_DROIT_FIXE_CONSTITUTION = 2013
+"""First year of the 1,000 DH fixed duty and 500,000 DH threshold for company
+formations (``enregistrement.droits.enregistrement.droit_fixe_constitution``,
+LF n° 115-12, BO n° 6113 bis). Its entry-into-force date is not confirmed
+(point à vérifier); 2013-01-01 is the modelling date retained here. Before 2013
+the proportional capital rate applies with the 1,000 DH minimum."""
+
+DEBUT_EXONERATIONS_LF_68_17 = 2018
+"""First year of the art. 129-IV-23° and 24° exemptions introduced by
+LF n° 68-17 (BO n° 6633 bis): cash apports, apports en nature pur et simple
+evaluated by a commissaire aux apports, and hotel-establishment vacant land.
+No parameter starts in 2018: the 1 % capital rate changes on the same date."""
+
+DEBUT_EXONERATIONS_ARTICLE_129_NON_DATEES = 2021
+"""First year the other art. 129 exemptions are applied. Their pre-2021
+enactment dates have not been traced in this change (point à vérifier), so they
+are gated to the former modelled start and raise before it rather than being
+back-projected silently."""
 
 DEBUT_TRANSMISSIONS_GRATUITES = 2026
 """First year of the gift and succession duties

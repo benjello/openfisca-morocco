@@ -58,6 +58,8 @@ from openfisca_morocco.debuts_modelisation import (
     DEBUT_CAPITAUX_MOBILIERS,
     DEBUT_FRAIS_PROFESSIONNELS,
     DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES,
+    DEBUT_PLUS_VALUES_NON_COTEES,
+    DEBUT_RETENUE_FONCIERE,
     DEBUT_RETENUE_MENSUELLE,
     DEBUT_REVENUS_ETRANGERS,
     DEBUT_REVENUS_FONCIERS,
@@ -404,7 +406,7 @@ class revenu_foncier_net(Variable):
         if period.start.year < DEBUT_REVENUS_FONCIERS:
             if (brut != 0).any():
                 raise ValueError(
-                    "Rental income is only modelled from 2026; no pre-2026 "
+                    "Rental income is only modelled from 2007; no earlier "
                     "rules are encoded."
                 )
             return person.filled_array(0.0)
@@ -422,11 +424,11 @@ class retenue_fonciere(Variable):
 
     def formula(person, period, parameters):
         brut = person("revenus_fonciers_bruts", period)
-        if period.start.year < DEBUT_REVENUS_FONCIERS:
+        if period.start.year < DEBUT_RETENUE_FONCIERE:
             if (brut != 0).any():
                 raise ValueError(
-                    "Rental income is only modelled from 2026; no pre-2026 "
-                    "rules are encoded."
+                    "Rental withholding is only modelled from 2025; no pre-2025 "
+                    "threshold is encoded."
                 )
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.revenus_categories.revenus_fonciers
@@ -454,7 +456,7 @@ class revenu_etranger_imposable(Variable):
         brut = person("revenus_etrangers_bruts", period)
         if period.start.year < DEBUT_REVENUS_ETRANGERS and (brut != 0).any():
             raise ValueError(
-                "Foreign income is only modelled from 2026; no pre-2026 rules "
+                "Foreign income is only modelled from 2008; no pre-2008 rules "
                 "are encoded."
             )
         return max_(brut, 0)
@@ -537,7 +539,7 @@ class impot_dividendes(Variable):
         if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if (person("dividendes_bruts", period) != 0).any():
                 raise ValueError(
-                    "Capital income is only modelled from 2026; no pre-2026 "
+                    "Capital income is only modelled from 2007; no earlier "
                     "rates are encoded."
                 )
             return person.filled_array(0.0)
@@ -559,7 +561,7 @@ class impot_interets(Variable):
         if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if (person("interets_bruts", period) != 0).any():
                 raise ValueError(
-                    "Capital income is only modelled from 2026; no pre-2026 "
+                    "Capital income is only modelled from 2007; no earlier "
                     "rates are encoded."
                 )
             return person.filled_array(0.0)
@@ -583,15 +585,20 @@ class impot_plus_values(Variable):
         if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if ((actions != 0) | (titres != 0)).any():
                 raise ValueError(
-                    "Capital income is only modelled from 2026; no pre-2026 "
+                    "Capital income is only modelled from 2007; no earlier "
                     "rates are encoded."
                 )
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.revenus_categories.capitaux_mobiliers
-        return (
-            max_(actions, 0) * params.taux_plus_values_cotees
-            + max_(titres, 0) * params.taux_plus_values_non_cotees
-        )
+        impot_actions = max_(actions, 0) * params.taux_plus_values_cotees
+        if period.start.year < DEBUT_PLUS_VALUES_NON_COTEES:
+            if (titres != 0).any():
+                raise ValueError(
+                    "Non-listed securities gains are only modelled from 2010; "
+                    "the pre-2010 rate is not verified."
+                )
+            return impot_actions
+        return impot_actions + max_(titres, 0) * params.taux_plus_values_non_cotees
 
 
 class impot_capitaux_mobiliers(Variable):
@@ -603,9 +610,9 @@ class impot_capitaux_mobiliers(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73-II
 
     def formula(person, period, parameters):
-        # Each leaf applies its own pre-2026 gate. Summing the leaves rather
-        # than the raw inputs prevents offsetting gains and losses from
-        # cancelling out and slipping past the gate.
+        # Each leaf applies its own start guard. Summing the leaves rather than
+        # the raw inputs prevents offsetting gains and losses from cancelling
+        # out and slipping past the guard.
         return (
             person("impot_dividendes", period)
             + person("impot_interets", period)

@@ -44,8 +44,28 @@ LIES_A_UN_PARAMETRE = [
         "impot_revenu.revenus_categories.revenus_fonciers.abattement",
     ),
     (
+        "DEBUT_RETENUE_FONCIERE",
+        "impot_revenu.revenus_categories.revenus_fonciers.seuil_exoneration_retenue",
+    ),
+    (
+        "DEBUT_OPTION_FONCIER_LIBERATOIRE",
+        "impot_revenu.deductions_globales.taux_foncier_liberatoire",
+    ),
+    (
         "DEBUT_CAPITAUX_MOBILIERS",
         "impot_revenu.revenus_categories.capitaux_mobiliers.taux_interets",
+    ),
+    (
+        "DEBUT_PLUS_VALUES_NON_COTEES",
+        "impot_revenu.revenus_categories.capitaux_mobiliers.taux_plus_values_non_cotees",
+    ),
+    (
+        "DEBUT_PROFITS_CAPITAUX_ETRANGERS",
+        "impot_revenu.patrimoine.taux_profits_capitaux_etrangers",
+    ),
+    (
+        "DEBUT_REVENUS_CAPITAUX_ETRANGERS",
+        "impot_revenu.patrimoine.taux_revenus_capitaux_etrangers",
     ),
     (
         "DEBUT_DEDUCTIONS_GLOBALES",
@@ -109,6 +129,14 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_ENREGISTREMENT",
         "enregistrement.droits.enregistrement.constitution_societe",
     ),
+    (
+        "DEBUT_CONSERVATION_FONCIERE",
+        "enregistrement.droits.conservation_fonciere.taux",
+    ),
+    (
+        "DEBUT_DROIT_FIXE_CONSTITUTION",
+        "enregistrement.droits.enregistrement.droit_fixe_constitution",
+    ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
     ("DEBUT_PREAVIS", "code_travail.preavis.cadre_moins_1_an"),
@@ -160,6 +188,8 @@ SANS_PARAMETRE = {
     "DEBUT_IS_TAUX_PROPORTIONNELS_2022",
     "DEBUT_CESSATION_TEMPORAIRE_CM",
     "DEBUT_DEROGATION_SEUIL_CESSION_IMMOBILISATIONS",
+    "DEBUT_EXONERATIONS_LF_68_17",
+    "DEBUT_EXONERATIONS_ARTICLE_129_NON_DATEES",
     "DEBUT_TAUX_REVALORISATION_RCAR",
 }
 

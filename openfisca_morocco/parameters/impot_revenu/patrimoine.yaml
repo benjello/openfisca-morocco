@@ -2,40 +2,53 @@
 #
 # Sources : Code Général des Impôts (articles 25, 61-II, 63, 65 et 73-II-C-2° /
 # F-5° / F-6°), tels qu'institués ou modifiés par les lois de finances n° 43-06
-# pour 2007 (BO n° 5487 bis), n° 38-07 pour 2008 (BO n° 5591 bis), n° 22-12
-# pour 2012 (BO n° 6048) et n° 50-22 pour 2023 (BO n° 7154 bis).
+# pour 2007 (BO n° 5487 bis), n° 38-07 pour 2008 (BO n° 5591 bis), n° 43-10
+# pour 2011 (BO n° 5904 bis), n° 22-12 pour 2012 (BO n° 6048) et n° 50-22 pour
+# 2023 (BO n° 7154 bis).
 #
-# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
-# modélisation correspondant à l'instantané 2026 du modèle ; les dates d'effet
-# législatives sont précisées dans chaque référence BO.
+# Les dates d'effet portées dans values sont celles des textes vérifiés. La
+# date d'effet 2008-01-01 des taux de l'article 73-II-F-5°, G-6° et de
+# l'article 73-II-C-1° / F-2° est un choix de modélisation lorsque l'article
+# d'entrée en vigueur n'a pas été relu (LF 38-07 pour 2008, LF 48-09 pour
+# 2010). Le seuil
+# de 140 000 DH s'applique aux cessions réalisées à compter du 17 mai 2012
+# (art. 8-III-4° à 6° de la LF 22-12) ; la période annuelle 2012 résout le seuil
+# au 1er janvier 2012 et conserve donc 60 000 DH (limite de modélisation
+# annuelle).
+#
+# Limites documentées : l'assiette d'évaluation d'office des locaux
+# professionnels (prix de vente moins 10 % en 2007, moins 20 % à partir de
+# 2012) et la période de vacance d'un an de l'article 63-II-B (LF 70-15 pour
+# 2016) ne sont pas modélisées.
 
 description: Patrimoine immobilier et revenus étrangers
 documentation: |-
   Impôt sur les profits de cession d'immeubles et taux libératoires des revenus
   de capitaux (articles 63-II, 65-II, 73-II). Les exonérations encodées
-  (habitation principale après cinq ans, seuil annuel de cessions) et le forfait
-  de frais d'acquisition de l'article 65-II sont appliqués aux prix fournis en
-  entrée ; le modèle ne vérifie pas les justificatifs.
+  (habitation principale après huit ans de 2007 à 2022 puis cinq ans à compter
+  de 2023, seuil annuel de cessions de 60 000 DH en 2007 puis 140 000 DH pour
+  les cessions réalisées à compter du 17 mai 2012) et le forfait de frais
+  d'acquisition de l'article 65-II sont appliqués aux prix fournis en entrée ;
+  le modèle ne vérifie pas les justificatifs.
 
 taux_plus_value_immobiliere:
   description: Taux applicable au profit net de cession d'immeubles
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 38-07 pour 2008, article 8 (CGI art. 73-II-F-6°,
-            taux de 20 % à compter du 1er janvier 2008), BO n° 5591 bis du
-            31 décembre 2007, p. 1754 (ancrage 2026-01-01 : choix de
-            modélisation)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
+            Loi de finances n° 43-06 pour 2007 (CGI art. 73-II-F-3°, taux de
+            20 % applicable aux profits de cession d'immeubles), BO n° 5487 bis
+            du 1er janvier 2007, p. 36
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
         - title: >-
             Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 73-II-F-6°,
             maintien du taux de 20 %), BO n° 7154 bis du 23 décembre 2022,
             p. 2157
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=31
   values:
-    2026-01-01:
+    2007-01-01:
       value: 0.20
 
 seuil_exoneration_cessions:
@@ -45,15 +58,23 @@ seuil_exoneration_cessions:
   unit: currency-MAD
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 22-12 pour 2012, article 7 (CGI art. 63-II-A,
-            seuil de 140 000 DH ; entrée en vigueur au 17 mai 2012, art.
-            7-III-4° p. 1999), BO n° 6048 du 17 mai 2012, p. 1994 (ancrage
-            2026-01-01 : choix de modélisation)
+            Loi de finances n° 43-06 pour 2007 (CGI art. 63-II-A, seuil annuel
+            d'exonération des cessions d'immeubles de 60 000 DH), BO n° 5487 bis
+            du 1er janvier 2007, p. 33
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=33
+      2012-05-17:
+        - title: >-
+            Loi de finances n° 22-12 pour 2012, article 8 (CGI art. 63-II-A,
+            seuil de 140 000 DH pour les cessions réalisées à compter du 17 mai
+            2012, art. 8-III-4° à 6° p. 1999), BO n° 6048 du 17 mai 2012,
+            p. 1994
           href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=8
   values:
-    2026-01-01:
+    2007-01-01:
+      value: 60000.0
+    2012-05-17:
       value: 140000.0
 
 duree_habitation_principale:
@@ -61,15 +82,22 @@ duree_habitation_principale:
   unit: year
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI art. 63-II-B, durée de
+            détention de 8 ans comme habitation principale), BO n° 5487 bis du
+            1er janvier 2007, p. 33
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=33
+      2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 63-II-B,
             durée de 5 ans ; entrée en vigueur au 1er janvier 2023, art. 6-I
-            p. 2150), BO n° 7154 bis du 23 décembre 2022, p. 2156 (ancrage
-            2026-01-01 : choix de modélisation)
+            p. 2150), BO n° 7154 bis du 23 décembre 2022, p. 2156
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=30
   values:
-    2026-01-01:
+    2007-01-01:
+      value: 8
+    2023-01-01:
       value: 5
 
 frais_acquisition_forfait:
@@ -79,15 +107,14 @@ frais_acquisition_forfait:
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 65-II,
-            forfait de 15 % du prix d'acquisition à compter du 1er janvier
-            2007), BO n° 5487 bis du 1er janvier 2007, p. 34 (ancrage
-            2026-01-01 : choix de modélisation)
+            Loi de finances n° 43-06 pour 2007 (CGI art. 65-II, forfait de
+            15 % du prix d'acquisition), BO n° 5487 bis du 1er janvier 2007,
+            p. 34
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=34
   values:
-    2026-01-01:
+    2007-01-01:
       value: 0.15
 
 taux_revenus_capitaux_etrangers:
@@ -95,17 +122,34 @@ taux_revenus_capitaux_etrangers:
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2008-01-01:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008 (CGI art. 73-II-G-6°, taux de
+            30 % sur les revenus bruts de capitaux mobiliers de source
+            étrangère ; date d'effet 2008-01-01 retenue comme choix de
+            modélisation, article d'entrée en vigueur non relu), BO n° 5591 bis
+            du 31 décembre 2007, p. 1754
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
+      2011-01-01:
+        - title: >-
+            Loi de finances n° 43-10 pour 2011 (CGI art. 73-II-C-2°, taux de
+            15 % sur les revenus bruts de capitaux mobiliers de source
+            étrangère), BO n° 5904 bis du 30 décembre 2010, p. 2169
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=15
+        - title: >-
+            Loi de finances n° 43-10 pour 2011, article 7 (entrée en vigueur au
+            1er janvier 2011 de l'article 73-II-C-2°), BO n° 5904 bis du
+            30 décembre 2010, p. 2175
+          href: https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5904_fr.pdf#page=21
         - title: >-
             Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 73-II-C-2°,
-            taux de 15 % sur les revenus de capitaux de source étrangère,
-            institué par la LF n° 43-10 pour 2011 — BO n° 5904 bis non hébergé
-            en version française sur sgg.gov.ma — et maintenu au 1er janvier
-            2023), BO n° 7154 bis du 23 décembre 2022, p. 2157 (ancrage
-            2026-01-01 : choix de modélisation)
+            maintien du taux de 15 %), BO n° 7154 bis du 23 décembre 2022,
+            p. 2157
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=31
   values:
-    2026-01-01:
+    2008-01-01:
+      value: 0.30
+    2011-01-01:
       value: 0.15
 
 taux_profits_capitaux_etrangers:
@@ -113,13 +157,19 @@ taux_profits_capitaux_etrangers:
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2008-01-01:
         - title: >-
-            Loi de finances n° 38-07 pour 2008, article 8 (CGI art. 73-II-F-5°,
-            taux de 20 % à compter du 1er janvier 2008), BO n° 5591 bis du
-            31 décembre 2007, p. 1754 (ancrage 2026-01-01 : choix de
-            modélisation)
+            Loi de finances n° 38-07 pour 2008 (CGI art. 73-II-F-5°, taux de
+            20 % sur les profits bruts de capitaux mobiliers de source
+            étrangère ; date d'effet 2008-01-01 retenue comme choix de
+            modélisation, article d'entrée en vigueur non relu), BO n° 5591 bis
+            du 31 décembre 2007, p. 1754
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 73-II-F-5°,
+            maintien du taux de 20 %), BO n° 7154 bis du 23 décembre 2022,
+            p. 2157
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=31
   values:
-    2026-01-01:
+    2008-01-01:
       value: 0.20

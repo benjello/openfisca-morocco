@@ -5,32 +5,40 @@
 # 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers — LF n° 60-24
 # pour 2025, BO n° 7362).
 #
-# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 des plafonds
-# de l'article 28 est un choix de modélisation correspondant à l'instantané 2026 ;
-# les dates d'effet législatives sont précisées dans chaque référence BO.
+# Décision de modélisation (RFC §3.1) : les plafonds de l'article 28 portent
+# les dates d'effet statutaires vérifiées (2007-01-01 et 2015-01-01). Pour un
+# contribuable à revenus salariaux uniquement, le taux salaire vaut 1 (déduction
+# de la totalité des primes dans la limite du salaire net) de 2007 à 2014 puis
+# 0,50 à compter de 2015. Pour des revenus mixtes, le modèle retient le maximum
+# entre la limite salaire et la limite du revenu global, ce qui traduit l'option
+# ouverte par l'article 28-III. Les garanties et conditions individuelles
+# (contrat d'assurance retraite, transfert de contrat en 2018, prêts logement
+# Mourabaha/Ijara) ne sont pas vérifiées.
 
 description: Déductions du revenu global imposable
 documentation: |-
   Plafonds et taux des déductions du revenu global (article 28) : intérêts de
-  prêt logement, primes d'assurance retraite, et option libératoire sur les
-  loyers (articles 64-IV et 73-II-F-12°). Le modèle applique ces taux au revenu
-  global ou au salaire net selon le texte ; les justificatifs et conditions
-  d'éligibilité individuelles ne sont pas vérifiés.
+  prêt logement (10 % du revenu global depuis 2007), primes d'assurance retraite
+  (6 % du revenu global de 2007 à 2014, 10 % à compter de 2015 ; salaire
+  uniquement : totalité du salaire net de 2007 à 2014, 50 % à compter de 2015),
+  et option libératoire sur les loyers (articles 64-IV et 73-II-F-12°). Le
+  modèle applique ces taux au revenu global ou au salaire net selon le texte ;
+  les justificatifs et conditions d'éligibilité individuelles ne sont pas
+  vérifiés.
 
 taux_plafond_logement:
   description: Plafond de la déduction des intérêts de prêt logement, en pourcentage du revenu global
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 28-II —
-            limite de 10 % à compter du 1er janvier 2007), BO n° 5487 bis du
-            1er janvier 2007, p. 22 (ancrage 2026-01-01 : choix de
-            modélisation)
+            Loi de finances n° 43-06 pour 2007 (CGI art. 28-II, limite de 10 %
+            du revenu global imposable pour les intérêts de prêt logement),
+            BO n° 5487 bis du 1er janvier 2007, p. 22
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=22
   values:
-    2026-01-01:
+    2007-01-01:
       value: 0.10
 
 taux_plafond_retraite:
@@ -40,15 +48,23 @@ taux_plafond_retraite:
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III —
-            limite de 10 % du revenu global à compter du 1er janvier 2015),
-            BO n° 6320 bis du 25 décembre 2014, p. 4861 (ancrage 2026-01-01 :
-            choix de modélisation)
+            Loi de finances n° 43-06 pour 2007 (CGI art. 28-III, limite de 6 %
+            du revenu global imposable pour les primes d'assurance retraite),
+            BO n° 5487 bis du 1er janvier 2007, p. 22
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=22
+      2015-01-01:
+        - title: >-
+            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III,
+            limite portée à 10 % du revenu global imposable ; entrée en
+            vigueur au 1er janvier 2015, art. 6-I p. 4861), BO n° 6320 bis du
+            25 décembre 2014, p. 4861
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6320-bis_Fr.pdf#page=7
   values:
-    2026-01-01:
+    2007-01-01:
+      value: 0.06
+    2015-01-01:
       value: 0.10
 
 taux_plafond_retraite_salaire:
@@ -58,15 +74,28 @@ taux_plafond_retraite_salaire:
   unit: /1
   metadata:
     reference:
-      2026-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III —
-            limite de 50 % du salaire net imposable à compter du 1er janvier
-            2015), BO n° 6320 bis du 25 décembre 2014, p. 4861 (ancrage
-            2026-01-01 : choix de modélisation)
+            Loi de finances n° 43-06 pour 2007 (CGI art. 28-III, contribuable
+            disposant uniquement de revenus salariaux : déduction de la
+            totalité des primes d'assurance retraite du salaire net imposable,
+            soit un facteur de 1 ; revenus mixtes : option entre ce mode et la
+            limite de 6 % du revenu global), BO n° 5487 bis du 1er janvier
+            2007, p. 22
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=22
+      2015-01-01:
+        - title: >-
+            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III,
+            contribuable disposant uniquement de revenus salariaux : limite de
+            50 % du salaire net imposable ; revenus mixtes : option entre 50 %
+            du salaire net et 10 % du revenu global ; entrée en vigueur au
+            1er janvier 2015, art. 6-I p. 4861), BO n° 6320 bis du 25 décembre
+            2014, p. 4861
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6320-bis_Fr.pdf#page=7
   values:
-    2026-01-01:
+    2007-01-01:
+      value: 1.0
+    2015-01-01:
       value: 0.50
 
 taux_foncier_liberatoire:

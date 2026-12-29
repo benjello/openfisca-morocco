@@ -186,3 +186,101 @@
       contribuable:
         deductions_revenu_global: 10000
         impot_sur_le_revenu: 9000
+
+# --- Repères historiques 2007-2025 -----------------------------------------
+
+- name: 2007 — intérêts de prêt logement plafonnés à 10 % du revenu global
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        revenu_professionnel_net: 100000
+        interets_pret_logement: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        deductions_revenu_global: 10000
+        revenu_imposable_apres_deductions: 90000
+        impot_sur_le_revenu: 21900
+
+- name: 2007 — primes d'assurance retraite plafonnées à 6 % du revenu global
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        revenu_professionnel_net: 100000
+        primes_assurance_retraite: 20000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        deductions_revenu_global: 6000
+
+- name: 2014 — primes d'assurance retraite encore plafonnées à 6 %
+  period: 2014
+  input:
+    persons:
+      contribuable:
+        revenu_professionnel_net: 100000
+        primes_assurance_retraite: 20000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        deductions_revenu_global: 6000
+
+- name: 2015 — primes d'assurance retraite portées à 10 % du revenu global
+  period: 2015
+  input:
+    persons:
+      contribuable:
+        revenu_professionnel_net: 100000
+        primes_assurance_retraite: 20000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        deductions_revenu_global: 10000
+
+- name: 2007 — salarié seul, primes déductibles à hauteur du salaire net entier
+  period: 2007
+  input:
+    persons:
+      contribuable:
+        salaire_brut_global: 100000
+        primes_assurance_retraite: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        salaire_net_imposable: 83000
+        deductions_revenu_global: 83000
+        impot_sur_le_revenu: 0
+
+- name: 2025 — option foncière libératoire de 20 %
+  period: 2025
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 100000
+        option_foncier_liberatoire: true
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_global_imposable: 0
+        impot_sur_le_revenu: 0
+        impot_foncier_liberatoire: 20000

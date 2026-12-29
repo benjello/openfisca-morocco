@@ -1,7 +1,8 @@
 """Plus-values immobilières et revenus de source étrangère.
 
-Sources : Code Général des Impôts (édition 2026), articles 25, 61-II, 63, 65 et
-73-II-C-2° / F-5° / F-6°.
+Sources : Code Général des Impôts, articles 25, 61-II, 63, 65 et 73-II-C-2° /
+F-5° / F-6° (lois de finances n° 43-06 pour 2007, n° 38-07 pour 2008, n° 43-10
+pour 2011, n° 22-12 pour 2012 et n° 50-22 pour 2023).
 
 Le profit net imposable est le prix de cession diminué des frais de cession,
 moins le prix d'acquisition augmenté des frais d'acquisition évalués
@@ -9,22 +10,31 @@ forfaitairement à 15 % et des dépenses d'investissement (article 65). Le
 coefficient de réévaluation du prix d'acquisition, publié annuellement par
 l'administration, n'est pas encodé : la réévaluation n'est donc pas appliquée.
 
-L'exonération de l'habitation principale exige cinq ans de détention
-(article 63-II-B) ; les cessions dont le total annuel ne dépasse pas 140 000 DH
-sont exonérées (article 63-II-A).
+L'exonération de l'habitation principale exige huit ans de détention de 2007 à
+2022 puis cinq ans à compter de 2023 (article 63-II-B) ; les cessions dont le
+total annuel ne dépasse pas 60 000 DH en 2007 puis 140 000 DH pour les
+cessions réalisées à compter du 17 mai 2012 sont exonérées (article 63-II-A).
+La période annuelle 2012 résout le seuil au 1er janvier 2012 et conserve donc
+60 000 DH (limite de modélisation annuelle).
 
 Les revenus étrangers autres que les capitaux mobiliers sont compris dans le
-revenu global pour leur montant brut (article 25). Les revenus et profits de
-capitaux mobiliers étrangers sont imposés aux taux spécifiques de 15 % et 20 %
-(article 73-II-C-2° et F-5°). Les conventions fiscales et les crédits d'impôt
-étrangers ne sont pas modélisés.
+revenu global pour leur montant brut (article 25) à compter de 2008 (date
+d'ancrage choisie : le schéma 2007 n'est pas vérifié). Les revenus et profits
+de capitaux mobiliers étrangers sont imposés à compter de 2008 (date d'ancrage
+choisie) aux taux spécifiques de 30 % puis 15 % à compter de 2011 pour les
+revenus, et de 20 % pour les profits ; avant 2008, une entrée non nulle lève
+une erreur. Les conventions fiscales et les crédits d'impôt étrangers ne sont
+pas modélisés.
 """
 
 from numpy import maximum as max_, where
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
 
-from openfisca_morocco.debuts_modelisation import DEBUT_PATRIMOINE
+from openfisca_morocco.debuts_modelisation import (
+    DEBUT_PATRIMOINE,
+    DEBUT_REVENUS_CAPITAUX_ETRANGERS,
+)
 from openfisca_morocco.entities import Person
 
 
@@ -111,7 +121,7 @@ class plus_value_immobiliere_imposable(Variable):
                 | (person("annees_detention_habitation", period) != 0)
             )
             if provided.any():
-                raise ValueError("Property gains are only modelled from 2026.")
+                raise ValueError("Property gains are only modelled from 2007.")
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.patrimoine
         prix = max_(person("prix_cession_immobilier", period), 0)
@@ -187,17 +197,17 @@ class impot_capitaux_etrangers(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
-        if period.start.year < DEBUT_PATRIMOINE:
-            provided = (person("revenus_capitaux_etrangers_bruts", period) != 0) | (
-                person("profits_capitaux_etrangers", period) != 0
-            )
-            if provided.any():
-                raise ValueError("Foreign capital income is only modelled from 2026.")
+        revenus = person("revenus_capitaux_etrangers_bruts", period)
+        profits = person("profits_capitaux_etrangers", period)
+        if period.start.year < DEBUT_REVENUS_CAPITAUX_ETRANGERS:
+            if ((revenus != 0) | (profits != 0)).any():
+                raise ValueError(
+                    "Foreign capital income is only modelled from 2008; no "
+                    "earlier rates are encoded."
+                )
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.patrimoine
         return (
-            max_(person("revenus_capitaux_etrangers_bruts", period), 0)
-            * params.taux_revenus_capitaux_etrangers
-            + max_(person("profits_capitaux_etrangers", period), 0)
-            * params.taux_profits_capitaux_etrangers
+            max_(revenus, 0) * params.taux_revenus_capitaux_etrangers
+            + max_(profits, 0) * params.taux_profits_capitaux_etrangers
         )
