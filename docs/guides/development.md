@@ -110,7 +110,11 @@ are summed over the requested calendar year; the annual expense thresholds,
 caps, tax brackets and family deduction are applied once to that total. The
 monthly withholding variables are a separate payroll calculation: the monthly
 barème and prorated deductions apply to the month's pay, and they do not
-change the annual `impot_sur_le_revenu`.
+change the annual `impot_sur_le_revenu`. The reconciliation variables
+(`ir_prelevement_source_annuel`, `credit_retenues_ir`,
+`remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues`) sum and credit
+the twelve monthly withholdings and the non-liberatory rental withholding
+against the annual tax (CGI art. 241 bis-I).
 
 ### Period conventions
 
@@ -126,8 +130,9 @@ The periods of every variable family are:
 | All other variables in `variables/cotisations_sociales.py` | `MONTH` | Monthly employee/employer contributions, pension AMO contributions and employer cost; CNSS ceilings and pension thresholds apply separately each month. |
 | `cotisations_pensions` | `YEAR` | Sum of the monthly AMO contributions withheld on CNSS and RCAR pensions (`cotisation_amo_pensions`, CGI art. 59-III), or an explicit input. |
 | `cotisations_sociales_obligatoires` | `YEAR` | Sum of monthly employee contributions, or an explicit annual deduction override (including other mandatory contributions). |
-| `nombre_personnes_a_charge` | `YEAR` | Count of spouse and dependent children used for the annual IR deduction; never divided by twelve. |
+| `nombre_personnes_a_charge` | `YEAR` | Count of spouse and dependent children used for the annual IR deduction, computed from the art. 74-II declarations (`conjoint_a_charge`, `enfant_legalement_recueilli`, `enfant_poursuit_etudes`, `enfant_handicape_ir`) unless supplied as an input; never divided by twelve. |
 | `salaire_brut_imposable`, `frais_professionnels`, `salaire_net_imposable`, `ir_brut`, `deduction_charges_famille`, `impot_sur_le_revenu` | `YEAR` | Annual IR bases, deductions and tax. |
+| `impot_revenu_annuel_avant_retenues`, `ir_prelevement_source_annuel`, `retenue_fonciere_imputable`, `total_retenues_ir_imputables`, `credit_retenues_ir`, `remboursement_retenues_ir`, `solde_ir_annuel_apres_retenues` | `YEAR` | Annual reconciliation of salary and non-liberatory rental withholdings (CGI art. 241 bis-I): credit up to the annual tax and refund of the excess. |
 | `salaire_brut_imposable_mensuel`, `frais_professionnels_mensuel`, `salaire_net_imposable_mensuel`, `ir_brut_mensuel`, `deduction_charges_famille_mensuelle`, `ir_prelevement_source_mensuel`, `salaire_net_a_payer` | `MONTH` | Payroll withholding from 2007: the monthly scale is the annual barème divided by twelve (modelling choice), and the expense ceiling and family amount are prorated to the month. |
 | `salaire_de_base`, `anciennete_annees`, `licenciement_sans_faute`, `representant_salaries_en_mandat`, `salarie_cadre`, `preavis_respecte`, `licenciement_abusif`, `droit_pension_vieillesse_art526`, `regime_plus_favorable_art60`, `assiette_indemnite_licenciement`, `heures_travail_mensuelles`, `jours_travail_mensuels`, `jours_conges_pris`, `fin_contrat`, `heures_supplementaires_*`, `assiette_heures_supplementaires` | `MONTH` | Labour-code inputs: article 353 base, seniority, dismissal flags, article 57 severance base, part-time hours/days, leave days taken and overtime hours/base. |
 | `prime_anciennete_legale`, `salaire_moyen_52_semaines`, `indemnite_licenciement_legale`, `exclusion_article_60`, `indemnite_preavis`, `dommages_interets_licenciement_abusif`, `salaire_conforme_smig`, `salaire_conforme_smag`, `heures_supplementaires_mensuelles`, `heures_supplementaires_excedees`, `heures_supplementaires_retenues`, `remuneration_heures_supplementaires`, `assiette_indemnite_conges_payes`, `indemnite_conges_payes`, `indemnite_conges_payes_solde_contrat` | `MONTH` | Labour-code outputs from July 2004 (notice from January 2005): seniority bonus, severance, termination pay, SMIG/SMAG compliance, retained overtime pay and paid-leave indemnity. |

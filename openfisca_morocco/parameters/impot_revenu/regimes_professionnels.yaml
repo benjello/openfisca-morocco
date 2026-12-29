@@ -9,7 +9,16 @@
 #
 # Dates d'effet BO : net simplifié 2007-01-01 (CGI 2007), auto-entrepreneur
 # 2014-01-01 (LF 2014) puis 2019-01-01 (LF 2019), CPU taux/seuils/droits
-# complémentaires 2021-01-01 (LF 2021) et coefficients 2022-01-01 (LF 2022).
+# complémentaires 2021-01-01 (LF 2021) et coefficients 2022-01-01 (LF 2022),
+# retenue sur le surplus de prestations de services pour un même client
+# 2023-01-01 (LF 50-22, seuil 80 000 DH, taux 30 %) puis 2027-01-01 (LF 60-26,
+# seuil 100 000 DH, taux 20 %).
+#
+# La retenue sur le surplus de prestations de services pour un même client
+# (CGI arts. 40-I dernier alinéa, 42 bis, 45 bis-II et 73-II-G-8°, puis
+# 73-II-F-17° à compter de 2027) est un prélèvement libératoire distinct des
+# droits CPU et auto-entrepreneur : elle n'entre ni dans le revenu global
+# imposable, ni dans le crédit d'impôt annuel de l'article 241 bis-I.
 
 description: Régimes de détermination du revenu professionnel
 documentation: |-
@@ -21,6 +30,16 @@ documentation: |-
   (net simplifié 2007, auto-entrepreneur 2014/2019, CPU 2021) sont également
   datés dans l'arbre de paramètres ; les cotisations sociales des indépendants ne sont pas incluses
   (issue #91).
+
+  La retenue libératoire sur le surplus annuel de prestations de services
+  réalisées avec un même client au-delà de 80 000 DH (100 000 DH à compter de
+  2027) est paramétrée séparément : seuil par client et taux sur le surplus
+  (30 % en 2023-2026, 20 % à compter de 2027). Elle est déclarée par le
+  contribuable via deux entrées scalaires (chiffre d'affaires et nombre de
+  clients dépassant le seuil) ; la retenue reste hors du revenu global
+  imposable et hors de la régularisation annuelle. Les taux transitoires de
+  l'article 247-XXXVIII (28 %, 26 %, 24 % et 22 % pour 2027-2030) ne sont pas
+  modélisés et restent un point à vérifier.
 
 net_simplifie:
   description: Régime du résultat net simplifié
@@ -576,3 +595,77 @@ auto_entrepreneur:
     values:
       2014-01-01:
         value: 200000.0
+
+services_client_unique:
+  description: >-
+    Retenue libératoire sur le surplus de prestations de services réalisées
+    avec un même client au-delà du seuil annuel (CGI arts. 40-I dernier alinéa,
+    42 bis, 45 bis-II et 73-II-G-8°, puis 73-II-F-17° à compter de 2027)
+
+  seuil_par_client:
+    description: >-
+      Seuil annuel de chiffre d'affaires de prestations de services par client
+      au-delà duquel le surplus supporte la retenue libératoire
+    unit: currency-MAD
+    metadata:
+      reference:
+        2023-01-01:
+          - title: >-
+              Loi de finances n° 50-22 pour l'année budgétaire 2023, art. 7-I
+              (CGI arts. 40-I dernier alinéa, 42 bis et 45 bis-II), BO
+              n° 7154 bis du 23 décembre 2022, p. 2154 — seuil de 80 000 DH par
+              client pour les prestations de services
+            href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=28
+        2027-01-01:
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+              n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI arts. 40-I, 42 bis
+              et 45 bis-II), BO n° 7568 bis du 11 décembre 2026 (texte arabe),
+              p. 9543 — seuil porté à 100 000 DH par client
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=15
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV
+              item 5 (entrée en vigueur des arts. 40, 42 bis, 45 bis-II,
+              73-II-F-17° et 82 quater au 1er janvier 2027), BO n° 7568 bis du
+              11 décembre 2026 (texte arabe), p. 9566
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
+    values:
+      2023-01-01:
+        value: 80000.0
+      2027-01-01:
+        value: 100000.0
+
+  taux_surplus:
+    description: >-
+      Taux de la retenue libératoire applicable au surplus annuel de
+      prestations de services par client (30 % en 2023-2026, 20 % à compter de
+      2027). Les taux transitoires de l'article 247-XXXVIII (28 %, 26 %, 24 %
+      et 22 % pour 2027-2030) ne sont pas modélisés.
+    unit: /1
+    metadata:
+      reference:
+        2023-01-01:
+          - title: >-
+              Loi de finances n° 50-22 pour l'année budgétaire 2023, art. 7-I
+              (CGI art. 73-II-G-8°, taux de 30 % sur le surplus), BO n° 7154
+              bis du 23 décembre 2022 — page exacte de l'art. 73-II-G-8°
+              point à vérifier (la page du seuil, p. 2154, a été vérifiée ;
+              p. 2167 n'a pas été relue)
+            href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=28
+        2027-01-01:
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027 (dahir
+              n° 1-26-95 du 10 décembre 2026), art. 7-I (CGI art. 73-II-F-17°,
+              taux de 20 % ; art. 73-II-G abrogé), BO n° 7568 bis du
+              11 décembre 2026 (texte arabe), p. 9545
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=17
+          - title: >-
+              Loi de finances n° 60-26 pour l'année budgétaire 2027, art. 7-IV
+              item 5 (entrée en vigueur de l'art. 73-II-F-17° au 1er janvier
+              2027), BO n° 7568 bis du 11 décembre 2026 (texte arabe), p. 9566
+            href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7568-bis_Ar.pdf#page=38
+    values:
+      2023-01-01:
+        value: 0.30
+      2027-01-01:
+        value: 0.20

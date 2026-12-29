@@ -36,6 +36,11 @@
         revenu_foncier_net: 60000
         revenu_global_imposable: 160000
         retenue_fonciere: 10000
+        retenue_fonciere_imputable: 10000
+        total_retenues_ir_imputables: 10000
+        credit_retenues_ir: 10000
+        remboursement_retenues_ir: 0
+        solde_ir_annuel_apres_retenues: 22400
         ir_brut: 32400
         impot_sur_le_revenu: 22400
 
@@ -192,7 +197,7 @@
         deduction_charges_famille: 3600
         impot_sur_le_revenu: 43000
 
-- name: Foncier à 42 000 DH — retenue de 4 200 DH, imputée sans restitution
+- name: Foncier à 42 000 DH — retenue de 4 200 DH, restituée en totalité
   period: 2026
   input:
     persons:
@@ -206,7 +211,100 @@
       contribuable:
         revenu_foncier_net: 25200
         retenue_fonciere: 4200
+        retenue_fonciere_imputable: 4200
+        total_retenues_ir_imputables: 4200
+        credit_retenues_ir: 0
+        remboursement_retenues_ir: 4200
+        solde_ir_annuel_apres_retenues: 0
         ir_brut: 0
+        impot_sur_le_revenu: 0
+
+- name: Foncier 2026 sous l'option libératoire — retenue hors crédit, impôt libératoire
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 42000
+        option_foncier_liberatoire: true
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        retenue_fonciere: 4200
+        retenue_fonciere_imputable: 0
+        total_retenues_ir_imputables: 0
+        credit_retenues_ir: 0
+        remboursement_retenues_ir: 0
+        solde_ir_annuel_apres_retenues: 0
+        impot_foncier_liberatoire: 8400
+        impot_sur_le_revenu: 0
+
+- name: Foncier 2027 à 60 000 DH exactement — dispense de retenue
+  period: 2027
+  absolute_error_margin: 0.02
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 60000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_foncier_net: 36000
+        retenue_fonciere: 0
+        retenue_fonciere_imputable: 0
+        total_retenues_ir_imputables: 0
+        credit_retenues_ir: 0
+        remboursement_retenues_ir: 0
+        impot_sur_le_revenu: 0
+
+- name: Foncier 2027 à 60 001 DH — retenue de 10 % restituée
+  period: 2027
+  absolute_error_margin: 0.05
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 60001
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_foncier_net: 36000.60
+        retenue_fonciere: 6000.10
+        retenue_fonciere_imputable: 6000.10
+        total_retenues_ir_imputables: 6000.10
+        credit_retenues_ir: 0
+        remboursement_retenues_ir: 6000.10
+        solde_ir_annuel_apres_retenues: 0
+        impot_sur_le_revenu: 0
+
+- name: Foncier 2027 à 120 000 DH — retenue de 15 000 DH, crédit partiel et restitution
+  period: 2027
+  absolute_error_margin: 0.02
+  input:
+    persons:
+      contribuable:
+        revenus_fonciers_bruts: 120000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        revenu_foncier_net: 72000
+        ir_brut: 1200
+        retenue_fonciere: 18000
+        retenue_fonciere_imputable: 18000
+        total_retenues_ir_imputables: 18000
+        credit_retenues_ir: 1200
+        remboursement_retenues_ir: 16800
+        solde_ir_annuel_apres_retenues: 0
         impot_sur_le_revenu: 0
 
 - name: Foncier à 120 000 DH exactement — taux de 15 %

@@ -102,6 +102,10 @@ LIES_A_UN_PARAMETRE = [
         "prestations_sociales.cotisations.independants.retraite.coefficient_droits",
     ),
     (
+        "DEBUT_SERVICES_CLIENT_UNIQUE",
+        "impot_revenu.regimes_professionnels.services_client_unique.seuil_par_client",
+    ),
+    (
         "DEBUT_ENREGISTREMENT",
         "enregistrement.droits.enregistrement.constitution_societe",
     ),

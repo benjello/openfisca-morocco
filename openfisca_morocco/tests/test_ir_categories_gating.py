@@ -416,3 +416,23 @@ def test_professional_regimes_backdated_from_2022_and_historical_parameters():
             ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_dividendes
             == pytest.approx(rate)
         )
+
+
+def test_rental_withholding_reconciliation_before_2026_raises():
+    simulation = simulate("2025", revenus_fonciers_bruts=42_000)
+    for variable in (
+        "retenue_fonciere_imputable",
+        "total_retenues_ir_imputables",
+        "remboursement_retenues_ir",
+    ):
+        with pytest.raises(ValueError, match="Rental income"):
+            simulation.calculate(variable, "2025")
+
+    simulation = simulate("2025")
+    for variable in (
+        "retenue_fonciere_imputable",
+        "total_retenues_ir_imputables",
+        "credit_retenues_ir",
+        "remboursement_retenues_ir",
+    ):
+        assert simulation.calculate(variable, "2025")[0] == 0

@@ -108,8 +108,9 @@ SIMULATE = notebook(
     ),
     markdown(
         "The annual scale is the article 73-I barème. The monthly withholding uses",
-        "the annual scale divided by twelve. The annual tax remains the reference:",
-        "no annual regularisation of the twelve withholdings is modelled.",
+        "the annual scale divided by twelve. The annual tax remains the reference;",
+        "the separate reconciliation variables sum the twelve monthly withholdings,",
+        "credit them up to the annual tax and refund any excess (art. 241 bis-I).",
         "",
         "See `docs/legislation/coverage.md` for the modelled perimeter and its limits.",
     ),

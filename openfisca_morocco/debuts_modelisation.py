@@ -138,6 +138,12 @@ DEBUT_REGIMES_PROFESSIONNELS = 2022
 Net simplifié (2007), auto-entrepreneur (2014/2019) and CPU rates/thresholds
 (2021) carry earlier BO dates in the parameter tree."""
 
+DEBUT_SERVICES_CLIENT_UNIQUE = 2023
+"""First year of the liberatory withholding on annual service turnover above
+the per-client threshold
+(``impot_revenu.regimes_professionnels.services_client_unique.seuil_par_client``,
+LF 50-22 pour 2023, 80 000 DH / 30 %; LF 60-26 pour 2027, 100 000 DH / 20 %)."""
+
 DEBUT_COTISATIONS_INDEPENDANTS = 2019
 """First year of the independent workers' AMO and pension contributions
 (``prestations_sociales.cotisations.independants.amo.taux_forfaitaire``)."""

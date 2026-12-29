@@ -314,7 +314,7 @@
     deduction_charges_famille: 700
     impot_sur_le_revenu: 2300
 
-- name: 2027 — frais professionnels à 45 % sous le plafond (taux de 25 % abrogé)
+- name: 2027 — frais professionnels à 45 % sous le plafond (taux de 25 % supprimé, forfait 59-I-B abrogé)
   period: 2027
   absolute_error_margin: 0.01
   input:
