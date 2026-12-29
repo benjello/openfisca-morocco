@@ -137,7 +137,19 @@
     # Loi 17-02, art. 60 nouveau : 50 % pour l'ensemble des orphelins de père et de mère.
     pension_survivants_cnss: 1500
 
-- name: CNSS survivants, plus de plafond de l'article 61 après la loi 17-02 (cas mixte, à vérifier)
+- name: CNSS survivants, orphelins des deux catégories après la loi 17-02 (50 % pour l'ensemble)
+  period: 2004-12
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_orphelins_pere_et_mere: 1
+    nombre_orphelins_pere_ou_mere: 2
+  output:
+    # Loi 17-02, art. 60 nouveau : 50 % « pour l'ensemble des orphelins » ; la
+    # limite de 25 % ne joue que si tous sont orphelins de père ou de mère.
+    pension_survivants_cnss: 1500
+
+- name: CNSS survivants, plus de plafond de l'article 61 après la loi 17-02 (cas mixte)
   period: 2026-01
   absolute_error_margin: 0.01
   input:
@@ -147,9 +159,10 @@
     nombre_orphelins_pere_ou_mere: 1
   output:
     # Loi 17-02, art. 3 : art. 61 abrogé, donc plus de plafond à la pension du
-    # défunt. 50 % + 50 % + 25 % = 125 % ; l'addition des deux catégories
-    # d'orphelins est un choix de modélisation (le texte ne tranche pas) : à vérifier.
-    pension_survivants_cnss: 3750
+    # défunt. Art. 60 nouveau, lecture littérale : 50 % « pour l'ensemble des
+    # orphelins » (un orphelin de père et de mère au moins), la part des orphelins
+    # de père ou de mère étant incluse, non ajoutée : 50 % + 50 % = 100 %.
+    pension_survivants_cnss: 3000
 
 - name: RCAR retraite normale, 30 ans de services
   period: 2026-01
@@ -374,7 +387,7 @@
     pension_reference_survivants_servie_avant_2002: true
     pension_reference_survivants_servie_avant_2020: true
   output:
-    pension_survivants_cnss: 4068.75  # 3 255 × 125 % (art. 61 abrogé par la loi 17-02, BO 5263 (AR) p. 3880)
+    pension_survivants_cnss: 3255  # 3 255 × (50 % + 50 %), art. 61 abrogé par la loi 17-02 (BO 5263 (AR) p. 3880)
 
 - name: RCAR taux annuel de revalorisation (deux tiers du salaire, plafonné par l'inflation)
   period: 2026

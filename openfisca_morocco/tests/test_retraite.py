@@ -658,9 +658,9 @@ def test_cnss_survivants_revalorisation_applies_before_shares():
     # Parts 0,75 : 3 255 × 0,75 = 2 441,25 (et non 2 467,50 si on revalorisait
     # après répartition).
     assert _value(before_shares, "pension_survivants_cnss") == pytest.approx(2441.25)
-    # Parts 125 % sans plafond (art. 61 abrogé par la loi 17-02, BO 5263
-    # (AR) p. 3880) : 3 255 × 125 %.
-    assert _value(capped, "pension_survivants_cnss") == pytest.approx(4068.75)
+    # Conjoint 50 % + orphelins 50 % (« pour l'ensemble des orphelins », loi
+    # 17-02, art. 60 nouveau) : 3 255 × 100 %, sans plafond (art. 61 abrogé).
+    assert _value(capped, "pension_survivants_cnss") == pytest.approx(3255)
 
 
 def test_revalorisation_2002_parameter_and_2020_unchanged():

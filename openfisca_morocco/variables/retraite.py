@@ -541,19 +541,21 @@ class pension_survivants_cnss(Variable):
 
         New art. 60: orphans' pension computed for all orphans together, at
         50 % (orphans of father and mother) or 25 % (orphans of father or
-        mother), i.e. one share per category, not per head; art. 3 repeals
-        art. 61, so there is no ceiling at the deceased's pension. The text
-        does not say how the two categories combine: both shares are added
-        (modelling choice, to be checked with the CNSS).
+        mother), i.e. one share for all orphans, not per head; art. 3 repeals
+        art. 61, so there is no ceiling at the deceased's pension. Literal
+        reading: the orphans' share is 50 % of the deceased's pension; it
+        cannot exceed 25 % when all orphans are orphans of father or mother.
+        So 50 % if there is at least one orphan of father and mother, else
+        25 % if there is at least one orphan of father or mother, else 0.
         """
         parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
         conjoints = max_(person("nombre_conjoints_survivants", period), 0)
         doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
         simples = max_(person("nombre_orphelins_pere_ou_mere", period), 0)
-        parts = (
-            where(conjoints > 0, parametres.part_conjoint, 0.0)
-            + where(doubles > 0, parametres.part_orphelin_pere_et_mere, 0.0)
-            + where(simples > 0, parametres.part_orphelin_pere_ou_mere, 0.0)
+        parts = where(conjoints > 0, parametres.part_conjoint, 0.0) + where(
+            doubles > 0,
+            parametres.part_orphelin_pere_et_mere,
+            where(simples > 0, parametres.part_orphelin_pere_ou_mere, 0.0),
         )
         reference = _reference_survivants_revalorisee(person, period, parameters)
         return reference * parts

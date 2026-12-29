@@ -523,10 +523,95 @@ survivants:
     8 novembre 2004, art. 1er, p. 3879, et art. 3, p. 3880) : la pension est
     de 50 % de la pension du défunt pour l'ensemble des orphelins, sans pouvoir
     dépasser 50 % pour les orphelins de père et de mère ni 25 % pour les
-    orphelins de père ou de mère ; l'art. 61 est abrogé. Le modèle applique les
-    taux par catégorie d'orphelins (et non par tête) et supprime le plafond à
+    orphelins de père ou de mère ; l'art. 61 est abrogé. Le modèle applique la
+    part des orphelins pour l'ensemble des orphelins (et non par tête) et supprime le plafond à
     partir du 8 novembre 2004 (date de publication au BO arabe ; la loi ne fixe
-    pas d'autre date d'effet). Le texte ne dit pas comment se combinent les
-    deux catégories : le modèle additionne 50 % (au moins un orphelin de père
-    et de mère) et 25 % (au moins un orphelin de père ou de mère) ; cas mixte à
-    vérifier auprès de la CNSS.
+    pas d'autre date d'effet). Lecture littérale : la part de l'ensemble des
+    orphelins est de 50 % de la pension du défunt et ne peut dépasser 25 % si
+    tous les orphelins sont orphelins de père ou de mère ; le modèle retient
+    donc 50 % s'il y a au moins un orphelin de père et de mère, sinon 25 % s'il
+    y a au moins un orphelin de père ou de mère, sinon 0 (les deux catégories
+    ne s'additionnent pas).
+  duree_minimum_jours:
+    description: Durée d'assurance minimale du défunt ouvrant droit à la pension de survivants (3 240 jours, ramenée à 1 320 jours par la loi n° 02-24)
+    unit: /1
+    metadata:
+      label_ar: مدة التأمين الدنيا للمتوفى المخولة للحق في راتب المتوفى عنهم (3240 يوما، خفضت إلى 1320 يوما بمقتضى القانون رقم 02.24)
+      reference:
+        1972-10-01:
+          - title: >-
+              Dahir portant loi n° 1-72-184, article 57 — au moins 3 240 jours
+              d'assurance, BO n° 3121 du 23 août 1972, p. 1155 (entrée en
+              vigueur le 1er octobre 1972, art. 87, p. 1156)
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+        2023-01-01:
+          - title: >-
+              Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025), art. 1
+              modifiant l'art. 57 du dahir n° 1-72-184, BO n° 7383 du 3 mars
+              2025, pp. 1525 et 1529 (entrée en vigueur le 1er avril 2025,
+              art. 14, avec éligibilité rétroactive pour les décès survenus à
+              compter du 1er janvier 2023, art. 11 ; exclusion pré-2023, art. 13)
+            href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=9
+    values:
+      1972-10-01:
+        value: 3240
+      2023-01-01:
+        value: 1320
+  part_conjoint:
+    description: Part de la pension attribuée à l'ensemble des conjoints survivants (50 %)
+    unit: /1
+    metadata:
+      label_ar: حصة المعاش الممنوحة لمجموع الأزواج المتوفى عنهم (50 %)
+      reference:
+        1972-10-01:
+          - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+    values:
+      1972-10-01:
+        value: 0.5
+  part_orphelin_pere_et_mere:
+    description: Part de la pension du défunt des orphelins de père et de mère (50 %, par orphelin jusqu'au 7 novembre 2004, pour l'ensemble des orphelins ensuite ; la part de 25 % ne joue que si aucun orphelin n'est de père et de mère)
+    unit: /1
+    metadata:
+      label_ar: الحصة عن كل يتيم الأب والأم (50 %)
+      reference:
+        1972-10-01:
+          - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+        2004-11-08:
+          - title: >-
+              Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004), art. 1er
+              réécrivant l'art. 60 du dahir n° 1-72-184 : pension calculée pour
+              l'ensemble des orphelins (50 % pour les orphelins de père et de mère), BO n° 5263 (AR) du
+              8 novembre 2004, p. 3879 ; BO n° 5266 (FR) du 18 novembre 2004,
+              p. 2057 (aucune date d'effet propre : date de publication au BO
+              arabe, modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=5
+    values:
+      1972-10-01:
+        value: 0.5
+      2004-11-08:
+        value: 0.5
+  part_orphelin_pere_ou_mere:
+    description: Part de la pension du défunt des orphelins de père ou de mère (25 %, par orphelin jusqu'au 7 novembre 2004, pour l'ensemble des orphelins ensuite ; la part de 25 % ne joue que si aucun orphelin n'est de père et de mère)
+    unit: /1
+    metadata:
+      label_ar: الحصة عن كل يتيم الأب أو الأم (25 %)
+      reference:
+        1972-10-01:
+          - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
+        2004-11-08:
+          - title: >-
+              Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004), art. 1er
+              réécrivant l'art. 60 du dahir n° 1-72-184 : pension calculée pour
+              l'ensemble des orphelins (25 % pour les orphelins de père ou de mère), BO n° 5263 (AR) du
+              8 novembre 2004, p. 3879 ; BO n° 5266 (FR) du 18 novembre 2004,
+              p. 2057 (aucune date d'effet propre : date de publication au BO
+              arabe, modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_ar/2004/BO_5263_ar.pdf#page=5
+    values:
+      1972-10-01:
+        value: 0.25
+      2004-11-08:
+        value: 0.25
