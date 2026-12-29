@@ -149,7 +149,7 @@
     # limite de 25 % ne joue que si tous sont orphelins de père ou de mère.
     pension_survivants_cnss: 1500
 
-- name: CNSS survivants, plus de plafond de l'article 61 après la loi 17-02 (cas mixte)
+- name: CNSS survivants, conjoint et orphelins des deux catégories après la loi 17-02 (100 %)
   period: 2026-01
   absolute_error_margin: 0.01
   input:
@@ -376,7 +376,7 @@
   output:
     pension_survivants_cnss: 2441.25  # 3 255 × 75 %
 
-- name: CNSS survivants, pas de plafond après revalorisation
+- name: CNSS survivants, conjoint et orphelins des deux catégories après revalorisation (100 %)
   period: 2026-01
   absolute_error_margin: 0.01
   input:
