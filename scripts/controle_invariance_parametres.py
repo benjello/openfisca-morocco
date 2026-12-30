@@ -3,7 +3,7 @@
     uv run python scripts/controle_invariance_parametres.py instantane AVANT.json
     # ... renommage ...
     uv run python scripts/controle_invariance_parametres.py comparer AVANT.json \
-        docs/legislation/correspondance-parametres-out03.csv
+        docs/api/correspondance-parametres-out03.csv
 
 `instantane` charge tous les paramètres du modèle et écrit, pour chaque feuille (paramètre
 ou tranche de barème), toutes les valeurs à toutes les dates de début, ainsi que les
