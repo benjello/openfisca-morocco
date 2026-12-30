@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from openfisca_morocco.variables.ir_deductions_globales import (
+from openfisca_morocco.variables.prelevements_obligatoires.impot_revenu.deductions import (
     plafond_assurance_retraite,
 )
 

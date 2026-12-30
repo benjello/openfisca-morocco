@@ -260,7 +260,7 @@ def test_variable_metadata_and_descriptions():
     from openfisca_core.periods import MONTH
 
     from openfisca_morocco.entities import Person
-    from openfisca_morocco.variables.cotisations_sociales import (
+    from openfisca_morocco.variables.prelevements_obligatoires.cotisations_sociales import (
         cotisation_amo_pension_cnss,
         cotisation_amo_pension_rcar,
         cotisation_amo_pensions,

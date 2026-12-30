@@ -1,0 +1,1 @@
+"""Variables: impot revenu."""

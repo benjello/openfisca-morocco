@@ -2,7 +2,7 @@
 
 The Explorer groups variables by domain using a map generated at Docker build
 time from ``explorer/module_categories.json`` and the variable classes in
-``openfisca_morocco/variables/*.py`` (via ``explorer/generate_variable_categories.js``).
+``openfisca_morocco/variables/**/*.py`` (via ``explorer/generate_variable_categories.js``).
 This avoids maintaining a giant hardcoded variable list inside the unified diff
 ``explorer/patches/legislation-explorer.patch``.
 """
@@ -43,7 +43,7 @@ def _generated_categories():
     overrides = data.get("overrides", {})
 
     stems = {
-        path.stem for path in VARIABLES_DIR.glob("*.py") if path.name != "__init__.py"
+        path.stem for path in VARIABLES_DIR.rglob("*.py") if path.name != "__init__.py"
     }
     assert not stems - set(modules), (
         f"unmapped variable modules: {sorted(stems - set(modules))}"
@@ -53,7 +53,7 @@ def _generated_categories():
     )
 
     result = {}
-    for path in sorted(VARIABLES_DIR.glob("*.py")):
+    for path in sorted(VARIABLES_DIR.rglob("*.py")):
         if path.name == "__init__.py":
             continue
         mod_cat = modules[path.stem]
